@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4731",
     "build": "astro build",
-    "test": "node --test test/model.test.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
     "measure": "node measure/rebuild.mjs"
   },
   "type": "module",
@@ -27,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "puppeteer-core": "^25.19.0",
+    "tldts": "^7.6.4",
     "typescript": "^6.0.3"
   }
 }

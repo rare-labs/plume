@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { RequestLedger } from "../measure/ledger.mjs";
+import { summarizePasses, waitForQuiet } from "../measure/pass.mjs";
+import {
+  END_OF_LOAD,
+  PASSES,
+  PROTOCOL,
+  decideCutoff,
+  median,
+  needsExtraPasses,
+  spread,
+  userAgentFor,
+} from "../measure/protocol.mjs";
+import { isAllowed, parseRobots } from "../measure/robots.mjs";
+
+function fakeClock(start = 0) {
+  const clock = { t: start, now: () => clock.t, sleep: async (ms) => void (clock.t += ms) };
+  return clock;
+}
+
+test("protocol is versioned", () => {
+  assert.equal(PROTOCOL, "PLv1");
+});
+
+test("median of 3 and of 5", () => {
+  assert.equal(median([300, 100, 200]), 200);
+  assert.equal(median([5, 1, 4, 2, 3]), 3);
+  assert.equal(median([]), null);
+});
+
+test("spread is (max − min) / median", () => {
+  assert.equal(spread([90, 100, 110]), 0.2);
+  assert.equal(spread([100, 100, 100]), 0);
+});
+
+test("spread above 0.15 triggers two extra passes and marks the page unstable", () => {
+  assert.equal(needsExtraPasses([100, 100, 115]), false);
+  assert.equal(needsExtraPasses([100, 100, 116]), true);
+  const pass = (total) => ({ ok: true, total, mediaBytes: 0, thirdPartyBytes: 0, requests: 1, cutoff: "quiet" });
+  const summary = summarizePasses(
+    "https://a.test/",
+    [100, 100, 150, 101, 99].map((total) => pass(total * 1000)),
+    true,
+  );
+  assert.equal(summary.passCount, PASSES.base + PASSES.extra);
+  assert.equal(summary.total, 100_000);
+  assert.equal(summary.unstable, true);
+});
+
+test("cut-off reasons", () => {
+  assert.equal(decideCutoff({ settle: "quiet", afterScroll: "quiet" }), "quiet");
+  assert.equal(decideCutoff({ settle: "cap", afterScroll: "quiet" }), "cap20");
+  assert.equal(decideCutoff({ settle: "cap", afterScroll: "cap30" }), "cap20");
+  assert.equal(decideCutoff({ settle: "quiet", afterScroll: "cap10" }), "cap30");
+  assert.equal(decideCutoff({ settle: "quiet", afterScroll: "cap30" }), "cap30");
+});
+
+test("network quiet needs 2 s with nothing in flight", async () => {
+  const ledger = new RequestLedger();
+  const clock = fakeClock();
+  ledger.onRequestWillBeSent({ requestId: "1", type: "Script", request: { url: "https://a.test/a.js" } });
+  const finishAt = 700;
+  const original = clock.sleep;
+  clock.sleep = async (ms) => {
+    await original(ms);
+    if (clock.t >= finishAt) ledger.onLoadingFinished({ requestId: "1", encodedDataLength: 10 });
+  };
+  const result = await waitForQuiet(ledger, { until: END_OF_LOAD.settleCapMs, clock });
+  assert.equal(result, "quiet");
+  assert.equal(clock.t, finishAt + END_OF_LOAD.quietMs);
+});
+
+test("a request that never completes ends the wait at the cap", async () => {
+  const ledger = new RequestLedger();
+  const clock = fakeClock();
+  ledger.onRequestWillBeSent({ requestId: "1", type: "Fetch", request: { url: "https://a.test/never" } });
+  const result = await waitForQuiet(ledger, { until: END_OF_LOAD.settleCapMs, clock });
+  assert.equal(result, "cap");
+  assert.equal(clock.t, END_OF_LOAD.settleCapMs);
+});
+
+test("PlumeBot appends its token to the Chrome user agent", () => {
+  assert.match(userAgentFor("desktop", "chrome", "Chrome/157.0.8103.50"), /Chrome\/157\.0\.0\.0 Safari\/537\.36$/);
+  assert.match(
+    userAgentFor("mobile", "plumebot", "Chrome/157.0.8103.50"),
+    /Mobile Safari\/537\.36 PlumeBot\/1\.0 \(\+https:\/\/plume-overload8\.vercel\.app\/bot\)$/,
+  );
+});
+
+test("robots.txt: specific group wins, longest rule wins, Allow wins ties", () => {
+  const robots = parseRobots(`
+User-agent: *
+Disallow: /private
+Allow: /private/press
+
+User-agent: PlumeBot
+Disallow: /search$
+Disallow: /*.pdf
+`);
+  const plume = "Mozilla/5.0 Chrome/157.0.0.0 PlumeBot/1.0";
+  assert.equal(isAllowed(robots, plume, "https://a.test/private/x"), true);
+  assert.equal(isAllowed(robots, plume, "https://a.test/search"), false);
+  assert.equal(isAllowed(robots, plume, "https://a.test/search/results"), true);
+  assert.equal(isAllowed(robots, plume, "https://a.test/report.pdf"), false);
+  const other = "Mozilla/5.0 Chrome/157.0.0.0";
+  assert.equal(isAllowed(robots, other, "https://a.test/private/x"), false);
+  assert.equal(isAllowed(robots, other, "https://a.test/private/press"), true);
+  assert.equal(isAllowed(parseRobots(""), plume, "https://a.test/"), true);
+});
