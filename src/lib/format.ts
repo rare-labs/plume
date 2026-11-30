@@ -19,10 +19,10 @@ export function formatMeasure(value: number | null): string {
   return new Intl.NumberFormat("en-CA", { maximumSignificantDigits: 3 }).format(value);
 }
 
-export function formatCad(value: number): string {
-  return `CA$${new Intl.NumberFormat("en-CA", { maximumFractionDigits: 0 }).format(Math.round(value))}`;
-}
-
-export function hostingLabel(hosting: "cdn" | "quebec"): string {
-  return hosting === "quebec" ? "Confirmed Québec" : "Hidden behind a CDN";
+export function money(value: number, lang: "en" | "fr"): string {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 0,
+  }).format(value);
 }

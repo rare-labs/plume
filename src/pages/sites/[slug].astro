@@ -1,64 +1,11 @@
 ---
-import Base from "../../layouts/Base.astro";
-import "../../styles/global.css";
+import Shell from "../../components/Shell.astro";
 import results from "../../../data/public/results.json";
-import { formatCad, formatMeasure } from "../../lib/format";
 
 export function getStaticPaths() {
   return results.sites.map((site) => ({ params: { slug: site.slug }, props: { site } }));
 }
 
 const { site } = Astro.props;
-const mb = site.bytesMedian == null ? null : site.bytesMedian / 1e6;
 ---
-<Base title={`${site.name} · Plume`}>
-  <header class="top">
-    <div class="brand">
-      <strong>Plume</strong>
-      <span>Québec</span>
-    </div>
-    <nav>
-      <div class="seg">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="fr">FR</button>
-      </div>
-      <a href="/methods" data-i18n="methods">Methods</a>
-    </nav>
-  </header>
-  <article class="page">
-    <a class="back" href={`/?site=${site.slug}`}>← <span data-i18n="back">Map</span></a>
-    <h1>{site.name}</h1>
-    <p class="meta">{site.city} · {site.sector}</p>
-    <p class="host"><i class:list={["dot", "sm", { hollow: site.hosting === "quebec" }]}></i> <span data-host={site.hosting}></span></p>
-    <div class="sheet">
-      <div>
-        <strong>{formatMeasure(site.mwh)}</strong>
-        <span>MWh</span>
-      </div>
-      <div>
-        <strong>{formatMeasure(site.tonnes)}</strong>
-        <span>t</span>
-      </div>
-      <div>
-        <strong>{site.orgCad == null ? "—" : formatCad(site.orgCad)}</strong>
-        <span data-i18n="org">Company</span>
-      </div>
-      <div>
-        <strong>{site.visitorCad == null ? "—" : formatCad(site.visitorCad)}</strong>
-        <span data-i18n="visitors">Visitors</span>
-      </div>
-    </div>
-    <p>{site.grade ?? "—"}{mb == null ? "" : ` · ${mb.toFixed(2)} MB`}</p>
-    <section id="detail" data-slug={site.slug}>
-      <p class="status" data-i18n="detailLocked">Sign in to see the measured pages.</p>
-      <form>
-        <input name="email" type="email" required placeholder="email" aria-label="email" />
-        <button type="submit" data-i18n="detailSend">Send link</button>
-      </form>
-      <div class="pages"></div>
-    </section>
-  </article>
-</Base>
-<script>
-  import "../../scripts/admin";
-</script>
+<Shell title={`${site.name} · Plume`} />

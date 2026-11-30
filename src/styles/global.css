@@ -52,12 +52,11 @@ button { cursor: pointer; }
   background: var(--paper);
   z-index: 2;
 }
-.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; text-decoration: none; }
 .brand strong { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
-.brand span { color: var(--muted); font-size: 13px; }
 .top nav { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 13px; }
-.top a { text-decoration: none; }
-.top a:hover { color: var(--ink); }
+.top button.link { border: 0; background: transparent; color: var(--muted); padding: 0; font-size: 13px; }
+.top button.link:hover, .top button.link[aria-current="true"] { color: var(--ink); }
 
 .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 392px; }
 
@@ -108,9 +107,18 @@ button { cursor: pointer; }
   position: relative;
 }
 .panel-body { padding: 22px 22px 12px; overflow: auto; min-height: 0; }
-.panel h1 { font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
-.lede { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
-.tag { margin: 12px 0 0; font-size: 14px; }
+.panel h1 { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.04em; margin: 18px 0 0; }
+.hero { margin-top: 22px; }
+.hero strong { display: block; font-size: 72px; line-height: 0.88; font-weight: 560; letter-spacing: -0.055em; }
+.hero span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.human { margin: 18px 0 0; font-size: 18px; letter-spacing: -0.02em; line-height: 1.25; }
+.why-line { margin: 0 0 22px; font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; }
+.money { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.money strong { display: block; font-size: 22px; letter-spacing: -0.03em; font-weight: 600; }
+.money span { color: var(--muted); font-size: 13px; }
+.fine { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+.back { border: 0; background: transparent; padding: 0; color: var(--muted); font-size: 13px; }
+.back:hover { color: var(--ink); }
 .search {
   width: 100%;
   margin-top: 14px;
