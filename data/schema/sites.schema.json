@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plume-overload8.vercel.app/schema/sites.schema.json",
+  "title": "Plume measured organizations",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "slug",
+      "name",
+      "url",
+      "origin",
+      "sector",
+      "city",
+      "corridor",
+      "lat",
+      "lng",
+      "place",
+      "cruxRank",
+      "confirmedQuebec"
+    ],
+    "properties": {
+      "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "name": { "type": "string", "minLength": 1 },
+      "url": { "type": "string", "pattern": "^https://" },
+      "origin": { "type": "string", "pattern": "^https://[^/]+$" },
+      "sector": { "type": "string", "minLength": 1 },
+      "city": { "type": "string", "minLength": 1 },
+      "corridor": { "type": "string", "minLength": 1 },
+      "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+      "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+      "place": { "type": "string" },
+      "cruxRank": { "type": "integer", "minimum": 1 },
+      "confirmedQuebec": { "type": "boolean" }
+    }
+  }
+}
