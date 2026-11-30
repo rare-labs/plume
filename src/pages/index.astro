@@ -11,8 +11,12 @@ import results from "../../data/public/results.json";
         <span>Québec</span>
       </div>
       <nav>
-        <span class="quiet">{results.totals.measured} of {results.totals.sites} sites · measured {results.measuredLabel}</span>
-        <a href="/methods">Methods</a>
+        <span class="quiet">{results.measuredLabel}</span>
+        <div class="seg">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr">FR</button>
+        </div>
+        <a href="/methods" data-i18n="methods">Methods</a>
       </nav>
     </header>
     <div class="stage">

@@ -39,12 +39,7 @@ const sites = crawl.map((site) => {
     grams: annual?.regionalGrams ?? null,
     bytesMedian: medianBytes,
     bytesHome: home?.ok ? home.bytes : null,
-    pages: site.pages.map((page) => ({
-      role: page.role,
-      url: page.url,
-      ok: page.ok,
-      bytes: page.ok ? page.bytes : null,
-    })),
+    pageCount: okPages.length,
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,
   };

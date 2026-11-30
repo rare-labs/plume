@@ -60,38 +60,7 @@
       "grams": 0.53082878256,
       "bytesMedian": 4741236,
       "bytesHome": 5124503,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://ici.radio-canada.ca/",
-          "ok": true,
-          "bytes": 5124503
-        },
-        {
-          "role": "interior",
-          "url": "https://ici.radio-canada.ca/accessibilite-web",
-          "ok": true,
-          "bytes": 4329912
-        },
-        {
-          "role": "interior",
-          "url": "https://ici.radio-canada.ca/autochtones",
-          "ok": true,
-          "bytes": 4780796
-        },
-        {
-          "role": "interior",
-          "url": "https://ici.radio-canada.ca/jeunesse",
-          "ok": true,
-          "bytes": 4104241
-        },
-        {
-          "role": "interior",
-          "url": "https://ici.radio-canada.ca/en-bref",
-          "ok": true,
-          "bytes": 4741236
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -116,38 +85,7 @@
       "grams": 0.37200031128,
       "bytesMedian": 3322618,
       "bytesHome": 5601988,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.lapresse.ca/",
-          "ok": true,
-          "bytes": 5601988
-        },
-        {
-          "role": "interior",
-          "url": "https://www.lapresse.ca/meteo/ville/1827",
-          "ok": true,
-          "bytes": 2298980
-        },
-        {
-          "role": "interior",
-          "url": "https://www.lapresse.ca/renseignements/2023-08-02/fin-de-l-acces-aux-nouvelles-sur-facebook-instagram-et-google/comment-continuer-de-vous-informer-efficacement-et-gratuitement.php",
-          "ok": true,
-          "bytes": 3526876
-        },
-        {
-          "role": "interior",
-          "url": "https://www.lapresse.ca/contribution?utm_campaign=jesoutiens&utm_source=lpca&utm_medium=boutonSectionAccueil&utm_content=",
-          "ok": true,
-          "bytes": 2038776
-        },
-        {
-          "role": "interior",
-          "url": "https://www.lapresse.ca/actualites/",
-          "ok": true,
-          "bytes": 3322618
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -172,38 +110,7 @@
       "grams": 0.33558061895999997,
       "bytesMedian": 2997326,
       "bytesHome": 3798629,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.ledevoir.com/",
-          "ok": true,
-          "bytes": 3798629
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ledevoir.com/auth/login",
-          "ok": true,
-          "bytes": 2892260
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ledevoir.com/opinion",
-          "ok": true,
-          "bytes": 3016082
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ledevoir.com/opinion/chroniques",
-          "ok": true,
-          "bytes": 2997326
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ledevoir.com/opinion/editoriaux",
-          "ok": true,
-          "bytes": 2891465
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -228,38 +135,7 @@
       "grams": 0.16157473812,
       "bytesMedian": 1443147,
       "bytesHome": 1582466,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.desjardins.com/",
-          "ok": true,
-          "bytes": 1582466
-        },
-        {
-          "role": "interior",
-          "url": "https://www.desjardins.com/a-propos/index.jsp?navigMW=mm",
-          "ok": true,
-          "bytes": 1364901
-        },
-        {
-          "role": "interior",
-          "url": "https://www.desjardins.com/fr/carriere.html?navigMW=mm",
-          "ok": true,
-          "bytes": 1443147
-        },
-        {
-          "role": "interior",
-          "url": "https://www.desjardins.com/fr/conseils.html?navigMW=mm",
-          "ok": true,
-          "bytes": 1451993
-        },
-        {
-          "role": "interior",
-          "url": "https://www.desjardins.com/nous-joindre/index.jsp?idSectionRacine=0&niveauSectionRacine=1&idSectionFocus=0&niveauSectionFocus=2&navigMW=mm",
-          "ok": true,
-          "bytes": 1398140
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -284,38 +160,7 @@
       "grams": 0.66586888872,
       "bytesMedian": 5947382,
       "bytesHome": 6313049,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://montreal.ca/",
-          "ok": true,
-          "bytes": 6313049
-        },
-        {
-          "role": "interior",
-          "url": "https://montreal.ca/en",
-          "ok": true,
-          "bytes": 4739716
-        },
-        {
-          "role": "interior",
-          "url": "https://montreal.ca/affaires",
-          "ok": true,
-          "bytes": 5949561
-        },
-        {
-          "role": "interior",
-          "url": "https://montreal.ca/amenagement-et-urbanisme",
-          "ok": true,
-          "bytes": 5947382
-        },
-        {
-          "role": "interior",
-          "url": "https://montreal.ca/animaux",
-          "ok": true,
-          "bytes": 5947117
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 5000,
       "visitsPerMonth": 1000000
     },
@@ -340,38 +185,7 @@
       "grams": 0.15780515688,
       "bytesMedian": 1409478,
       "bytesHome": 1409478,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.quebec.ca/",
-          "ok": true,
-          "bytes": 1409478
-        },
-        {
-          "role": "interior",
-          "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/obtenir-renseignements-entreprise/recherche-registre-entreprises/acceder-registre-entreprises",
-          "ok": true,
-          "bytes": 1384245
-        },
-        {
-          "role": "interior",
-          "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences",
-          "ok": true,
-          "bytes": 1441528
-        },
-        {
-          "role": "interior",
-          "url": "https://www.quebec.ca/sante/conseils-et-prevention/vaccination/vaccination-contre-infections-respiratoires",
-          "ok": true,
-          "bytes": 1992484
-        },
-        {
-          "role": "interior",
-          "url": "https://www.quebec.ca/sante/trouver-une-ressource/medecin-de-famille-prendre-rendez-vous-en-ligne",
-          "ok": true,
-          "bytes": 1381992
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -396,38 +210,7 @@
       "grams": 0.12189443472,
       "bytesMedian": 1088732,
       "bytesHome": 1088732,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.mcgill.ca/",
-          "ok": true,
-          "bytes": 1088732
-        },
-        {
-          "role": "interior",
-          "url": "https://www.mcgill.ca/undergraduate-admissions/programs",
-          "ok": true,
-          "bytes": 1279428
-        },
-        {
-          "role": "interior",
-          "url": "https://www.mcgill.ca/undergraduate-admissions/",
-          "ok": true,
-          "bytes": 5029714
-        },
-        {
-          "role": "interior",
-          "url": "https://www.mcgill.ca/gradapplicants/programs",
-          "ok": true,
-          "bytes": 389550
-        },
-        {
-          "role": "interior",
-          "url": "https://www.mcgill.ca/gradapplicants/how-apply",
-          "ok": true,
-          "bytes": 372664
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 1000,
       "visitsPerMonth": 5000000
     },
@@ -452,38 +235,7 @@
       "grams": 0.172429616625,
       "bytesMedian": 1980925,
       "bytesHome": 2157264,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.ulaval.ca/",
-          "ok": true,
-          "bytes": 2157264
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ulaval.ca/nous-joindre",
-          "ok": true,
-          "bytes": 1766336
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ulaval.ca/experience-ulaval",
-          "ok": true,
-          "bytes": 2481861
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ulaval.ca/espace-etudiant",
-          "ok": true,
-          "bytes": 1980925
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ulaval.ca/etudes",
-          "ok": true,
-          "bytes": 1427987
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 5000,
       "visitsPerMonth": 1000000
     },
@@ -508,38 +260,7 @@
       "grams": 0.29480389128,
       "bytesMedian": 2633118,
       "bytesHome": 2351894,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.ville.quebec.qc.ca/",
-          "ok": true,
-          "bytes": 2351894
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ville.quebec.qc.ca/index.aspx",
-          "ok": true,
-          "bytes": 2312672
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ville.quebec.qc.ca/citoyens/index.aspx",
-          "ok": true,
-          "bytes": 5008218
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ville.quebec.qc.ca/gens_affaires/index.aspx",
-          "ok": true,
-          "bytes": 2633118
-        },
-        {
-          "role": "interior",
-          "url": "https://www.ville.quebec.qc.ca/touristes/index.aspx",
-          "ok": true,
-          "bytes": 2697228
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 5000,
       "visitsPerMonth": 1000000
     },
@@ -564,38 +285,7 @@
       "grams": 0.4539518964,
       "bytesMedian": 4054590,
       "bytesHome": 4054590,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://bombardier.com/",
-          "ok": true,
-          "bytes": 4054590
-        },
-        {
-          "role": "interior",
-          "url": "https://bombardier.com/en",
-          "ok": true,
-          "bytes": 4095662
-        },
-        {
-          "role": "interior",
-          "url": "https://bombardier.com/fr/page-daccueil",
-          "ok": true,
-          "bytes": 4079394
-        },
-        {
-          "role": "interior",
-          "url": "https://bombardier.com/en/investors",
-          "ok": true,
-          "bytes": 3901383
-        },
-        {
-          "role": "interior",
-          "url": "https://bombardier.com/en/about",
-          "ok": true,
-          "bytes": 3679488
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 50000,
       "visitsPerMonth": 100000
     },
@@ -620,38 +310,7 @@
       "grams": 0.17143930565999999,
       "bytesMedian": 1969548,
       "bytesHome": 2656427,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.umontreal.ca/",
-          "ok": true,
-          "bytes": 2656427
-        },
-        {
-          "role": "interior",
-          "url": "https://www.umontreal.ca/en/",
-          "ok": true,
-          "bytes": 1969548
-        },
-        {
-          "role": "interior",
-          "url": "https://www.umontreal.ca/l-udem/",
-          "ok": true,
-          "bytes": 2359893
-        },
-        {
-          "role": "interior",
-          "url": "https://www.umontreal.ca/admission/",
-          "ok": true,
-          "bytes": 1836426
-        },
-        {
-          "role": "interior",
-          "url": "https://www.umontreal.ca/etudes/",
-          "ok": true,
-          "bytes": 1625119
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 10000,
       "visitsPerMonth": 500000
     },
@@ -676,38 +335,7 @@
       "grams": 0.23461766604,
       "bytesMedian": 2095549,
       "bytesHome": 2636170,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.dialogue.co/",
-          "ok": true,
-          "bytes": 2636170
-        },
-        {
-          "role": "interior",
-          "url": "https://www.dialogue.co/en/",
-          "ok": true,
-          "bytes": 2615765
-        },
-        {
-          "role": "interior",
-          "url": "https://www.dialogue.co/en/integrated-health-platform",
-          "ok": true,
-          "bytes": 2095549
-        },
-        {
-          "role": "interior",
-          "url": "https://www.dialogue.co/en/why-dialogue",
-          "ok": true,
-          "bytes": 1032582
-        },
-        {
-          "role": "interior",
-          "url": "https://www.dialogue.co/en/our-clients",
-          "ok": true,
-          "bytes": 1766625
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 50000,
       "visitsPerMonth": 100000
     },
@@ -732,38 +360,7 @@
       "grams": 0.5109720047999999,
       "bytesMedian": 4563880,
       "bytesHome": 6909599,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.hopper.com/",
-          "ok": true,
-          "bytes": 6909599
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hopper.com/trips?platform=hts",
-          "ok": true,
-          "bytes": 2292773
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hopper.com/ai",
-          "ok": true,
-          "bytes": 3637037
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hopper.com/deals",
-          "ok": true,
-          "bytes": 5082588
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hopper.com/deals/flights",
-          "ok": true,
-          "bytes": 4563880
-        }
-      ],
+      "pageCount": 5,
       "cruxRank": 500000,
       "visitsPerMonth": 10000
     },
@@ -788,32 +385,7 @@
       "grams": null,
       "bytesMedian": null,
       "bytesHome": null,
-      "pages": [
-        {
-          "role": "homepage",
-          "url": "https://www.hydroquebec.com/",
-          "ok": false,
-          "bytes": null
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hydroquebec.com/residentiel/",
-          "ok": false,
-          "bytes": null
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hydroquebec.com/residential/",
-          "ok": false,
-          "bytes": null
-        },
-        {
-          "role": "interior",
-          "url": "https://www.hydroquebec.com/tous-nos-sites/",
-          "ok": false,
-          "bytes": null
-        }
-      ],
+      "pageCount": 0,
       "cruxRank": 1000,
       "visitsPerMonth": null
     }

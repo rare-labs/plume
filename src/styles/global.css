@@ -111,6 +111,15 @@ button { cursor: pointer; }
 .panel h1 { font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
 .lede { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .tag { margin: 12px 0 0; font-size: 14px; }
+.search {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.empty { color: var(--muted); padding: 12px 8px; }
 .lead {
   display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap;
 }
@@ -191,6 +200,16 @@ button { cursor: pointer; }
 .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 28px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sheet strong { display: block; font-size: 26px; letter-spacing: -0.03em; }
 .sheet span { color: var(--muted); font-size: 12px; }
+#detail { margin-top: 28px; }
+#detail form { display: flex; gap: 8px; margin-top: 8px; }
+#detail input, #detail button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+}
+#detail .pages ul { padding-left: 18px; }
+#detail .pages li { margin: 4px 0; font-size: 13px; word-break: break-all; }
 .note {
   background: var(--wash); border-radius: 8px; padding: 14px 16px; margin-top: 22px;
 }

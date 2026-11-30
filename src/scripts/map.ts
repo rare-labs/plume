@@ -4,7 +4,8 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
 maplibregl.setWorkerUrl(workerUrl);
 import type { PreviewData, PreviewSite } from "../data/preview";
-import { formatCad, formatMeasure, hostingLabel } from "../lib/format";
+import { formatCad, formatMeasure } from "../lib/format";
+import { copy, getLang, hostText, setLang, t, type Key, type Lang } from "../i18n";
 
 type Lead = "climate" | "energy";
 
@@ -14,6 +15,9 @@ export function boot(data: PreviewData) {
   const params = new URLSearchParams(location.search);
   let lead: Lead = params.get("lead") === "energy" ? "energy" : "climate";
   let selected = params.get("site");
+  let lang: Lang = getLang();
+  let query = "";
+  setLang(lang);
   const panel = document.querySelector<HTMLElement>("#panel");
   const mapEl = document.querySelector<HTMLElement>("#map");
   if (!panel || !mapEl) return;
@@ -29,6 +33,14 @@ export function boot(data: PreviewData) {
     attributionControl: true,
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+  document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((button) => {
+    button.onclick = () => {
+      lang = button.dataset.lang === "fr" ? "fr" : "en";
+      setLang(lang);
+      renderPanel();
+      draw();
+    };
+  });
   renderPanel();
 
   const markers: maplibregl.Marker[] = [];
@@ -39,48 +51,57 @@ export function boot(data: PreviewData) {
 
   function renderPanel() {
     const ranked = [...data.sites].sort((a, b) => (valueOf(b) ?? -1) - (valueOf(a) ?? -1));
+    const needle = query.trim().toLowerCase();
+    const shown = needle
+      ? ranked.filter((site) => `${site.name} ${site.city} ${site.sector}`.toLowerCase().includes(needle))
+      : ranked;
     const max = Math.max(...ranked.map((site) => valueOf(site) ?? 0), 0.001);
-    const unit = lead === "climate" ? "t" : "MWh";
     const headline = lead === "climate" ? data.totals.tonnes : data.totals.mwh;
-    const headlineUnit = lead === "climate" ? `t CO2e / year, ${data.totals.measured} sites` : `MWh / year, ${data.totals.measured} sites`;
+    const headlineUnit = lead === "climate" ? `t / ${t(lang, "perYear")}` : `MWh / ${t(lang, "perYear")}`;
     const current = data.sites.find((site) => site.slug === selected) ?? null;
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((node) => {
+      const key = node.dataset.i18n;
+      if (key && key in copy.en) node.textContent = t(lang, key as Key);
+    });
 
     panel.innerHTML = `
       <div class="panel-body">
-        <h1>${lead === "climate" ? "Climate" : "Operational energy"}</h1>
-        <p class="lede">${
-          data.method?.compare ??
-          "Yearly total for the median page in a small basket, weighted by the origin's CrUX Canada rank. Not a measured audience."
-        }</p>
-        <p class="tag">Clean power wasted is still waste.</p>
+        <h1>${lead === "climate" ? t(lang, "climate") : t(lang, "energy")}</h1>
+        <p class="lede">${t(lang, "lede")}</p>
+        <p class="tag">${t(lang, "tag")}</p>
         <div class="lead">
-          <em>Lead with</em>
-          <div class="seg" role="group" aria-label="Lead with">
-            <button type="button" data-lead="climate" aria-pressed="${lead === "climate"}">Climate (CO2e)</button>
-            <button type="button" data-lead="energy" aria-pressed="${lead === "energy"}">Energy &amp; $</button>
+          <div class="seg" role="group">
+            <button type="button" data-lead="climate" aria-pressed="${lead === "climate"}">${t(lang, "climate")}</button>
+            <button type="button" data-lead="energy" aria-pressed="${lead === "energy"}">${t(lang, "energy")}</button>
           </div>
         </div>
         <div class="stats">
           <div><strong>${formatMeasure(headline)}</strong><span>${headlineUnit}</span></div>
-          <div><strong>${formatMeasure(data.totals.houses)}</strong><span>Houses heated for a year, or ${formatMeasure(data.totals.panels)} panels</span></div>
+          <div><strong>${formatMeasure(data.totals.houses)}</strong><span>${t(lang, "houses")}<br>${formatMeasure(data.totals.panels)} ${t(lang, "panels")}</span></div>
         </div>
+        <input class="search" type="search" value="${escapeAttr(query)}" placeholder="${t(lang, "search")}" aria-label="${t(lang, "search")}" />
         <ol class="list">
-          ${ranked
-            .map((site, index) => {
-              const value = valueOf(site);
-              const width = value == null ? 0 : Math.max(2, (value / max) * 100);
-              return `<li><button type="button" data-site="${site.slug}" aria-current="${site.slug === selected}">
-                <span class="rank">${index + 1}</span>
-                <span class="name">${site.name}</span>
-                <span class="value">${formatMeasure(value)}</span>
-                <span class="grade ${site.grade === "A+" ? "Ap" : site.grade}">${site.grade}</span>
-                <span class="bar ${site.grade}"><i style="width:${width}%"></i></span>
-              </button></li>`;
-            })
-            .join("")}
+          ${
+            shown.length
+              ? shown
+                  .map((site) => {
+                    const value = valueOf(site);
+                    const width = value == null ? 0 : Math.max(2, (value / max) * 100);
+                    const rank = ranked.findIndex((item) => item.slug === site.slug) + 1;
+                    return `<li><button type="button" data-site="${site.slug}" aria-current="${site.slug === selected}">
+                      <span class="rank">${rank}</span>
+                      <span class="name">${site.name}</span>
+                      <span class="value">${formatMeasure(value)}</span>
+                      <span class="grade ${site.grade === "A+" ? "Ap" : site.grade ?? ""}">${site.grade ?? "—"}</span>
+                      <span class="bar ${site.grade}"><i style="width:${width}%"></i></span>
+                    </button></li>`;
+                  })
+                  .join("")
+              : `<li class="empty">${t(lang, "noMatch")}</li>`
+          }
         </ol>
       </div>
-      ${current ? drawer(current, unit) : ""}
+      ${current ? drawer(current) : ""}
     `;
 
     panel.querySelectorAll<HTMLButtonElement>("[data-lead]").forEach((button) => {
@@ -95,47 +116,42 @@ export function boot(data: PreviewData) {
       button.onclick = () => select(button.dataset.site ?? null, true);
     });
     panel.querySelector<HTMLButtonElement>("[data-close]")?.addEventListener("click", () => select(null, false));
+    const search = panel.querySelector<HTMLInputElement>(".search");
+    if (search) {
+      search.addEventListener("input", () => {
+        query = search.value;
+        const caret = search.selectionStart;
+        renderPanel();
+        const next = panel.querySelector<HTMLInputElement>(".search");
+        next?.focus();
+        if (caret != null) next?.setSelectionRange(caret, caret);
+      });
+    }
   }
 
-  function drawer(site: PreviewSite, unit: string) {
-    const money =
-      site.orgCad == null
-        ? `<div><strong>—</strong><span>Organization / year</span></div>`
-        : `<div><strong>${formatCad(site.orgCad)}</strong><span>Organization / year</span></div>
-           <div><strong>${formatCad(site.visitorCad ?? 0)}</strong><span>Visitors / year</span></div>`;
-    const houses = site.mwh == null ? null : (site.mwh * 1000) / 12540;
-    const panels = site.mwh == null ? null : Math.round((site.mwh * 1000) / 476);
-    const roofs = site.mwh == null ? null : (site.mwh * 1000) / 11900;
+  function drawer(site: PreviewSite) {
+    const mb = site.bytesMedian == null ? null : site.bytesMedian / 1e6;
     return `<div class="drawer">
       <header>
         <div>
           <h2>${site.name}</h2>
-          <p class="meta">${site.url.replace("https://", "")} · ${site.sector} · ${site.city}</p>
+          <p class="meta">${site.city} · ${site.sector}</p>
         </div>
-        <button type="button" data-close aria-label="Close">×</button>
+        <button type="button" data-close aria-label="${t(lang, "close")}">×</button>
       </header>
-      <p class="host"><i class="dot sm ${site.hosting === "quebec" ? "hollow" : ""}"></i> ${hostingLabel(site.hosting)}</p>
+      <p class="host"><i class="dot sm ${site.hosting === "quebec" ? "hollow" : ""}"></i> ${hostText(lang, site.hosting)}</p>
       <div class="figures">
-        <div><strong>${formatMeasure(site.mwh)}</strong><span>${unit === "t" ? "MWh / year" : "MWh / year"}</span></div>
-        ${money}
+        <div><strong>${formatMeasure(site.mwh)}</strong><span>MWh / ${t(lang, "perYear")}</span></div>
+        <div><strong>${site.orgCad == null ? "—" : formatCad(site.orgCad)}</strong><span>${t(lang, "org")}</span></div>
+        <div><strong>${site.visitorCad == null ? "—" : formatCad(site.visitorCad)}</strong><span>${t(lang, "visitors")}</span></div>
       </div>
       <div class="fine">
-        <span><strong>${formatMeasure(site.tonnes)} t</strong> CO2e / year</span>
-        <span class="grade ${site.grade === "A+" ? "Ap" : site.grade}">${site.grade}</span>
-        <span>${site.mb == null ? "Page weight not in this frame" : `${site.mb} MB`}</span>
+        <span><strong>${formatMeasure(site.tonnes)} t</strong></span>
+        <span class="grade ${site.grade === "A+" ? "Ap" : site.grade ?? ""}">${site.grade ?? "—"}</span>
+        <span>${mb == null ? t(lang, "notMeasured") : `${mb.toFixed(2)} MB`}</span>
       </div>
-      ${
-        houses == null
-          ? ""
-          : `<p class="equiv">Operational energy is the space heating of about ${houses.toFixed(1)} electrically heated Québec houses for a year, or the yearly output of about ${panels} panels of 400 W in Montréal (about ${roofs?.toFixed(1)} typical 10 kW rooftop systems).</p>`
-      }
-      ${
-        site.wh == null
-          ? `<p class="visit">Per-visit detail for this row was not in the 28 November frame.</p>`
-          : `<p class="visit">${site.wh} Wh per first visit, at ${site.visits} visits a month (scenario).</p>`
-      }
-      <p class="ask">What makes this page heavy, and its history, is <a href="/sites/${site.slug}">available on request</a>.</p>
-      <a class="fiche-link" href="/sites/${site.slug}">Open the fiche</a>
+      <p class="visit">${site.visitsPerMonth == null ? "" : `${formatMeasure(site.visitsPerMonth / 1e6)}M ${t(lang, "visits")}`}</p>
+      <a class="fiche-link" href="/sites/${site.slug}">${t(lang, "open")}</a>
     </div>`;
   }
 
@@ -219,6 +235,8 @@ export function boot(data: PreviewData) {
       cities ? 36 : 22,
     ]);
     clearMarkers();
+    const edition = document.querySelector(".chip");
+    if (edition) edition.textContent = t(lang, "zoomed");
     const legend = document.querySelector("#legend");
     if (cities) {
       data.cities.forEach((city) => {
@@ -226,21 +244,22 @@ export function boot(data: PreviewData) {
         label(city.name, `${city.sites} sites · ${shown}`, city.lng, city.lat);
       });
       if (legend) {
-        legend.innerHTML = `<p class="kicker">City totals</p>
+        legend.innerHTML = `<p class="kicker">${t(lang, "cities")}</p>
           ${data.cities
             .map(
               (city) =>
                 `<p class="row"><i class="dot ${city.mwh > 100 ? "lg" : "md"}"></i> ${city.name}<b>${formatMeasure(lead === "climate" ? (city.mwh * data.totals.tonnes) / data.totals.mwh : city.mwh)}</b></p>`,
             )
             .join("")}
-          <p class="note">Size is the yearly total for every measured homepage in that city. Click a city or a row to see each site.</p>`;
+          <p class="note">${t(lang, "cityNote")}</p>`;
       }
     } else if (legend) {
-      legend.innerHTML = `<p class="kicker">Each website</p>
-        <p class="row"><i class="dot lg"></i><i class="dot md"></i><i class="dot sm"></i> <span>Yearly total</span></p>
-        <p class="row"><i class="swatch C"></i><i class="swatch D"></i><i class="swatch F"></i> Grade per first visit</p>
-        <p class="row"><i class="dot hollow"></i> Confirmed Québec</p>
-        <p class="row"><i class="dot sm"></i> Hidden behind a CDN</p>`;
+      legend.innerHTML = `<p class="kicker">${t(lang, "sites")}</p>
+        <p class="row"><i class="dot lg"></i><i class="dot md"></i><i class="dot sm"></i> <span>${t(lang, "size")}</span></p>
+        <p class="row"><i class="swatch C"></i><i class="swatch D"></i><i class="swatch F"></i> ${t(lang, "grade")}</p>
+        <p class="row"><i class="dot hollow"></i> ${t(lang, "inQuebec")}</p>
+        <p class="row"><i class="dot sm"></i> ${t(lang, "hidden")}</p>
+        <p class="note">${t(lang, "legendNote")}</p>`;
       const site = data.sites.find((item) => item.slug === selected);
       if (site) {
         const shown = lead === "climate" ? `${formatMeasure(site.tonnes)} t/year` : `${formatMeasure(site.mwh)} MWh/year`;
@@ -286,16 +305,16 @@ export function boot(data: PreviewData) {
     mapEl.appendChild(legend);
     const chip = document.createElement("div");
     chip.className = "chip";
-    chip.textContent = "Zoomed to Québec · first edition";
+    chip.textContent = t(lang, "zoomed");
     mapEl.appendChild(chip);
     const weight = document.createElement("div");
     weight.className = "weight";
     weight.id = "page-weight";
-    weight.textContent = "This page";
+    weight.textContent = t(lang, "thisPage");
     mapEl.appendChild(weight);
     requestAnimationFrame(() => {
       const bytes = new Blob([document.documentElement.outerHTML]).size;
-      weight.textContent = `This page · ${Math.round(bytes / 1000)} KB HTML`;
+      weight.textContent = `${t(lang, "thisPage")} · ${Math.round(bytes / 1000)} KB`;
     });
     renderPanel();
     draw();
@@ -304,6 +323,10 @@ export function boot(data: PreviewData) {
       if (site) map.jumpTo({ center: [site.lng, site.lat], zoom: 12.2 });
     }
   });
+}
+
+function escapeAttr(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 }
 
 function gradeColor(grade: string): string {

@@ -21,13 +21,15 @@ export type PreviewSite = {
   hosting: Hosting;
   /** Street or postal placement. City means the dot is the city, not an office. */
   place: string;
-  grade: "A+" | "A" | "B" | "C" | "D" | "E" | "F";
+  grade: "A+" | "A" | "B" | "C" | "D" | "E" | "F" | null;
   mwh: number | null;
   tonnes: number | null;
+  bytesMedian?: number | null;
+  visitsPerMonth?: number | null;
+  orgCad?: number | null;
+  visitorCad?: number | null;
   wh?: number;
   mb?: number;
-  orgCad?: number;
-  visitorCad?: number;
   visits?: string;
 };
 
