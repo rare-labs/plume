@@ -341,9 +341,7 @@ export function boot(data: PreviewData) {
     const el = document.createElement("div");
     el.className = "map-label";
     el.innerHTML = `<b>${title}</b><span>${sub}</span>`;
-    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset })
-      .setLngLat([lng, lat])
-      .addTo(map);
+    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset }).setLngLat([lng, lat]).addTo(map);
     markers.push(marker);
   }
 
