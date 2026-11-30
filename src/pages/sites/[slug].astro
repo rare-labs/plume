@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/global.css";
+import results from "../../../data/public/results.json";
+import { formatCad, formatMeasure, hostingLabel } from "../../lib/format";
+
+export function getStaticPaths() {
+  return results.sites.map((site) => ({ params: { slug: site.slug }, props: { site } }));
+}
+
+const { site } = Astro.props;
+const houses = site.mwh == null ? null : (site.mwh * 1000) / 12540;
+const panels = site.mwh == null ? null : (site.mwh * 1000) / 476;
+---
+<Base title={`${site.name} · Plume`}>
+  <header class="top">
+    <div class="brand">
+      <strong>Plume</strong>
+      <span>Québec</span>
+    </div>
+    <nav>
+      <a href="/methods">Methods</a>
+    </nav>
+  </header>
+  <article class="page">
+    <a class="back" href={`/?site=${site.slug}`}>← Map</a>
+    <p class="banner">Median of {site.pages?.filter((page) => page.ok).length ?? 0} pages, weighted by CrUX rank {site.cruxRank?.toLocaleString("en-CA")}. Single pass, {results.measuredLabel}.</p>
+    <h1>{site.name}</h1>
+    <p class="meta">
+      {site.url.replace("https://", "")} · {site.sector} · {site.city}
+    </p>
+    <p class="host"><i class:list={["dot", "sm", { hollow: site.hosting === "quebec" }]}></i> {hostingLabel(site.hosting)}</p>
+    <div class="sheet">
+      <div>
+        <strong>{formatMeasure(site.mwh)}</strong>
+        <span>MWh / year</span>
+      </div>
+      <div>
+        <strong>{formatMeasure(site.tonnes)}</strong>
+        <span>t CO2e / year</span>
+      </div>
+      <div>
+        <strong>{site.orgCad == null ? "—" : formatCad(site.orgCad)}</strong>
+        <span>Organization / year</span>
+      </div>
+      <div>
+        <strong>{site.visitorCad == null ? "—" : formatCad(site.visitorCad)}</strong>
+        <span>Visitors / year</span>
+      </div>
+    </div>
+    <p>
+      Grade {site.grade}{site.mb != null ? ` · ${site.mb} MB on the first visit` : ""}.
+      {houses != null ? ` About ${houses.toFixed(1)} electrically heated Québec houses, or ${Math.round(panels ?? 0)} panels of 400 W in Montréal.` : ""}
+    </p>
+    <div class="note">
+      <p>What makes this page heavy, and the history of these measurements, is available on request. It is not on this page.</p>
+    </div>
+    <p class="sources">
+      {site.place}.
+      {site.bytesMedian == null
+        ? "This pass did not receive a page large enough to measure."
+        : "The yearly figure is the median page multiplied by a CrUX scenario, not a count of visitors."}
+    </p>
+  </article>
+</Base>

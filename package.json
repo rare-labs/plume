@@ -1,0 +1,31 @@
+{
+  "name": "plume",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4731",
+    "build": "astro build",
+    "test": "node --test test/model.test.mjs",
+    "measure": "node measure/rebuild.mjs"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/vercel": "^11.0.22",
+    "@fontsource/inter": "^5.3.0",
+    "@tgwf/co2": "^0.19.0",
+    "astro": "^7.4.13",
+    "maplibre-gl": "^6.20.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^6.0.3"
+  }
+}

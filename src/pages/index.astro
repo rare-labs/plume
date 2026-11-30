@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/global.css";
+import results from "../../data/public/results.json";
+---
+<Base title="Plume · Québec">
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <strong>Plume</strong>
+        <span>Québec</span>
+      </div>
+      <nav>
+        <span class="quiet">{results.totals.measured} of {results.totals.sites} sites · measured {results.measuredLabel}</span>
+        <a href="/methods">Methods</a>
+      </nav>
+    </header>
+    <div class="stage">
+      <div id="map"></div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+</Base>
+<script>
+  import { boot } from "../scripts/map";
+  import results from "../../data/public/results.json";
+  boot(results);
+</script>

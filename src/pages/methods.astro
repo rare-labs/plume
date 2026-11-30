@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/global.css";
+import results from "../../data/public/results.json";
+---
+<Base title="Methods · Plume">
+  <header class="top">
+    <div class="brand">
+      <strong>Plume</strong>
+      <span>Québec</span>
+    </div>
+    <nav>
+      <a href="/">Map</a>
+    </nav>
+  </header>
+  <article class="page">
+    <a class="back" href="/">← Map</a>
+    <h1>Methods</h1>
+    <p>{results.method.compare}</p>
+    <p>
+      Bytes are what Chrome transferred on one cold load, measured {results.measuredLabel}. CO2.js {results.method.co2js} applies Sustainable Web Design v4. The device uses Electricity Maps 2025 for Québec, {results.method.quebecGridGPerKwh} g/kWh, from that release. A confirmed Québec server uses the same factor. The network and manufacturing stay on the model’s global factor. The grade uses the published global scale, so a heavy page is still an F.
+    </p>
+    <p>
+      CrUX Canada, October 2026, supplies the rank. A top-1,000 origin is weighted at {results.method.anchorVisitsPerMonth.toLocaleString("en-CA")} first visits a month. Coarser buckets are weighted by 1,000 divided by the rank. That anchor sets the scale of the yearly totals. It is not a measured audience. The order of the list is the median page times one over the rank.
+    </p>
+    <p>
+      Hydro-Québec’s homepage returned only a few kilobytes on this pass, so it is listed and not measured. What makes a page heavy, and the history of later runs, is available on request.
+    </p>
+  </article>
+</Base>

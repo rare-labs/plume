@@ -1,0 +1,821 @@
+{
+  "product": "Plume",
+  "edition": "Québec",
+  "measuredLabel": "2026-11-30",
+  "preview": false,
+  "method": {
+    "co2js": "0.19.0",
+    "compare": "Median transferred bytes across the homepage and a small basket of interior pages, multiplied by a visit scenario set by the origin's CrUX Canada rank.",
+    "quebecGridGPerKwh": 41,
+    "quebecGridSource": "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
+    "anchorRank": 1000,
+    "anchorVisitsPerMonth": 5000000,
+    "crux": "Chrome UX Report, Canada, October 2026, Internet Health Report country list"
+  },
+  "totals": {
+    "mwh": 203.0470814376,
+    "tonnes": 116.29450726016398,
+    "houses": 16.191952267751198,
+    "panels": 426.56949881848743,
+    "sites": 14,
+    "measured": 13
+  },
+  "cities": [
+    {
+      "id": "montreal",
+      "name": "Montréal",
+      "lat": 45.5,
+      "lng": -73.62,
+      "sites": 9,
+      "mwh": 159.1010343336
+    },
+    {
+      "id": "quebec",
+      "name": "Québec / Lévis",
+      "lat": 46.81,
+      "lng": -71.21,
+      "sites": 4,
+      "mwh": 43.946047103999994
+    }
+  ],
+  "sites": [
+    {
+      "slug": "radio-canada",
+      "name": "Radio-Canada (ICI)",
+      "url": "https://ici.radio-canada.ca/",
+      "sector": "Media",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.5182,
+      "lng": -73.55092,
+      "place": "Maison de Radio-Canada",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "F",
+      "mwh": 55.18798704000001,
+      "tonnes": 31.8497269536,
+      "orgCad": 31824.852860160005,
+      "visitorCad": 2535.6888725760004,
+      "wh": 0.9197997840000002,
+      "grams": 0.53082878256,
+      "bytesMedian": 4741236,
+      "bytesHome": 5124503,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://ici.radio-canada.ca/",
+          "ok": true,
+          "bytes": 5124503
+        },
+        {
+          "role": "interior",
+          "url": "https://ici.radio-canada.ca/accessibilite-web",
+          "ok": true,
+          "bytes": 4329912
+        },
+        {
+          "role": "interior",
+          "url": "https://ici.radio-canada.ca/autochtones",
+          "ok": true,
+          "bytes": 4780796
+        },
+        {
+          "role": "interior",
+          "url": "https://ici.radio-canada.ca/jeunesse",
+          "ok": true,
+          "bytes": 4104241
+        },
+        {
+          "role": "interior",
+          "url": "https://ici.radio-canada.ca/en-bref",
+          "ok": true,
+          "bytes": 4741236
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "la-presse",
+      "name": "La Presse",
+      "url": "https://www.lapresse.ca/",
+      "sector": "Media",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50663,
+      "lng": -73.5571,
+      "place": "750, boulevard Saint-Laurent",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "F",
+      "mwh": 38.675273520000005,
+      "tonnes": 22.320018676799997,
+      "orgCad": 22123.548550080002,
+      "visitorCad": 1776.9892682880004,
+      "wh": 0.644587892,
+      "grams": 0.37200031128,
+      "bytesMedian": 3322618,
+      "bytesHome": 5601988,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.lapresse.ca/",
+          "ok": true,
+          "bytes": 5601988
+        },
+        {
+          "role": "interior",
+          "url": "https://www.lapresse.ca/meteo/ville/1827",
+          "ok": true,
+          "bytes": 2298980
+        },
+        {
+          "role": "interior",
+          "url": "https://www.lapresse.ca/renseignements/2023-08-02/fin-de-l-acces-aux-nouvelles-sur-facebook-instagram-et-google/comment-continuer-de-vous-informer-efficacement-et-gratuitement.php",
+          "ok": true,
+          "bytes": 3526876
+        },
+        {
+          "role": "interior",
+          "url": "https://www.lapresse.ca/contribution?utm_campaign=jesoutiens&utm_source=lpca&utm_medium=boutonSectionAccueil&utm_content=",
+          "ok": true,
+          "bytes": 2038776
+        },
+        {
+          "role": "interior",
+          "url": "https://www.lapresse.ca/actualites/",
+          "ok": true,
+          "bytes": 3322618
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "le-devoir",
+      "name": "Le Devoir",
+      "url": "https://www.ledevoir.com/",
+      "sector": "Media",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.51461,
+      "lng": -73.55893,
+      "place": "1265, rue Berri",
+      "hosting": "cdn",
+      "hostingMeasured": "unknown",
+      "grade": "F",
+      "mwh": 34.88887464,
+      "tonnes": 20.134837137599998,
+      "orgCad": 19899.01969056,
+      "visitorCad": 1603.0179020159999,
+      "wh": 0.581481244,
+      "grams": 0.33558061895999997,
+      "bytesMedian": 2997326,
+      "bytesHome": 3798629,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.ledevoir.com/",
+          "ok": true,
+          "bytes": 3798629
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ledevoir.com/auth/login",
+          "ok": true,
+          "bytes": 2892260
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ledevoir.com/opinion",
+          "ok": true,
+          "bytes": 3016082
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ledevoir.com/opinion/chroniques",
+          "ok": true,
+          "bytes": 2997326
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ledevoir.com/opinion/editoriaux",
+          "ok": true,
+          "bytes": 2891465
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "desjardins",
+      "name": "Mouvement Desjardins",
+      "url": "https://www.desjardins.com/",
+      "sector": "Finance",
+      "city": "Lévis",
+      "corridor": "Québec / Lévis",
+      "lat": 46.8017,
+      "lng": -71.1698,
+      "place": "100, rue des Commandeurs",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "D",
+      "mwh": 16.79823108,
+      "tonnes": 9.6944842872,
+      "orgCad": 9032.668807590002,
+      "visitorCad": 771.8181059520001,
+      "wh": 0.27997051800000006,
+      "grams": 0.16157473812,
+      "bytesMedian": 1443147,
+      "bytesHome": 1582466,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.desjardins.com/",
+          "ok": true,
+          "bytes": 1582466
+        },
+        {
+          "role": "interior",
+          "url": "https://www.desjardins.com/a-propos/index.jsp?navigMW=mm",
+          "ok": true,
+          "bytes": 1364901
+        },
+        {
+          "role": "interior",
+          "url": "https://www.desjardins.com/fr/carriere.html?navigMW=mm",
+          "ok": true,
+          "bytes": 1443147
+        },
+        {
+          "role": "interior",
+          "url": "https://www.desjardins.com/fr/conseils.html?navigMW=mm",
+          "ok": true,
+          "bytes": 1451993
+        },
+        {
+          "role": "interior",
+          "url": "https://www.desjardins.com/nous-joindre/index.jsp?idSectionRacine=0&niveauSectionRacine=1&idSectionFocus=0&niveauSectionFocus=2&navigMW=mm",
+          "ok": true,
+          "bytes": 1398140
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "ville-de-montreal",
+      "name": "Ville de Montréal",
+      "url": "https://montreal.ca/",
+      "sector": "City",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50884,
+      "lng": -73.55414,
+      "place": "Hôtel de ville",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "F",
+      "mwh": 13.845505296,
+      "tonnes": 7.99042666464,
+      "orgCad": 7189.505838108002,
+      "visitorCad": 636.1510103424001,
+      "wh": 1.153792108,
+      "grams": 0.66586888872,
+      "bytesMedian": 5947382,
+      "bytesHome": 6313049,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://montreal.ca/",
+          "ok": true,
+          "bytes": 6313049
+        },
+        {
+          "role": "interior",
+          "url": "https://montreal.ca/en",
+          "ok": true,
+          "bytes": 4739716
+        },
+        {
+          "role": "interior",
+          "url": "https://montreal.ca/affaires",
+          "ok": true,
+          "bytes": 5949561
+        },
+        {
+          "role": "interior",
+          "url": "https://montreal.ca/amenagement-et-urbanisme",
+          "ok": true,
+          "bytes": 5947382
+        },
+        {
+          "role": "interior",
+          "url": "https://montreal.ca/animaux",
+          "ok": true,
+          "bytes": 5947117
+        }
+      ],
+      "cruxRank": 5000,
+      "visitsPerMonth": 1000000
+    },
+    {
+      "slug": "gouvernement-du-quebec",
+      "name": "Gouvernement du Québec",
+      "url": "https://www.quebec.ca/",
+      "sector": "Government",
+      "city": "Québec",
+      "corridor": "Québec / Lévis",
+      "lat": 46.80868,
+      "lng": -71.2142,
+      "place": "Hôtel du Parlement",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "C",
+      "mwh": 16.40632392,
+      "tonnes": 9.468309412799998,
+      "orgCad": 8788.030863660002,
+      "visitorCad": 753.811386048,
+      "wh": 0.27343873199999996,
+      "grams": 0.15780515688,
+      "bytesMedian": 1409478,
+      "bytesHome": 1409478,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.quebec.ca/",
+          "ok": true,
+          "bytes": 1409478
+        },
+        {
+          "role": "interior",
+          "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/obtenir-renseignements-entreprise/recherche-registre-entreprises/acceder-registre-entreprises",
+          "ok": true,
+          "bytes": 1384245
+        },
+        {
+          "role": "interior",
+          "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences",
+          "ok": true,
+          "bytes": 1441528
+        },
+        {
+          "role": "interior",
+          "url": "https://www.quebec.ca/sante/conseils-et-prevention/vaccination/vaccination-contre-infections-respiratoires",
+          "ok": true,
+          "bytes": 1992484
+        },
+        {
+          "role": "interior",
+          "url": "https://www.quebec.ca/sante/trouver-une-ressource/medecin-de-famille-prendre-rendez-vous-en-ligne",
+          "ok": true,
+          "bytes": 1381992
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "mcgill",
+      "name": "Université McGill",
+      "url": "https://www.mcgill.ca/",
+      "sector": "University",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50689,
+      "lng": -73.57871,
+      "place": "845, rue Sherbrooke Ouest",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "C",
+      "mwh": 12.672840480000001,
+      "tonnes": 7.3136660832,
+      "orgCad": 6457.50005004,
+      "visitorCad": 582.271293312,
+      "wh": 0.211214008,
+      "grams": 0.12189443472,
+      "bytesMedian": 1088732,
+      "bytesHome": 1088732,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.mcgill.ca/",
+          "ok": true,
+          "bytes": 1088732
+        },
+        {
+          "role": "interior",
+          "url": "https://www.mcgill.ca/undergraduate-admissions/programs",
+          "ok": true,
+          "bytes": 1279428
+        },
+        {
+          "role": "interior",
+          "url": "https://www.mcgill.ca/undergraduate-admissions/",
+          "ok": true,
+          "bytes": 5029714
+        },
+        {
+          "role": "interior",
+          "url": "https://www.mcgill.ca/gradapplicants/programs",
+          "ok": true,
+          "bytes": 389550
+        },
+        {
+          "role": "interior",
+          "url": "https://www.mcgill.ca/gradapplicants/how-apply",
+          "ok": true,
+          "bytes": 372664
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": 5000000
+    },
+    {
+      "slug": "universite-laval",
+      "name": "Université Laval",
+      "url": "https://www.ulaval.ca/",
+      "sector": "University",
+      "city": "Québec",
+      "corridor": "Québec / Lévis",
+      "lat": 46.78117,
+      "lng": -71.27414,
+      "place": "Cité-Universitaire",
+      "hosting": "quebec",
+      "hostingMeasured": "quebec",
+      "grade": "E",
+      "mwh": 4.611593399999999,
+      "tonnes": 2.0691553994999996,
+      "orgCad": 1507.7365931100005,
+      "visitorCad": 211.88607696,
+      "wh": 0.38429945,
+      "grams": 0.172429616625,
+      "bytesMedian": 1980925,
+      "bytesHome": 2157264,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.ulaval.ca/",
+          "ok": true,
+          "bytes": 2157264
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ulaval.ca/nous-joindre",
+          "ok": true,
+          "bytes": 1766336
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ulaval.ca/experience-ulaval",
+          "ok": true,
+          "bytes": 2481861
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ulaval.ca/espace-etudiant",
+          "ok": true,
+          "bytes": 1980925
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ulaval.ca/etudes",
+          "ok": true,
+          "bytes": 1427987
+        }
+      ],
+      "cruxRank": 5000,
+      "visitsPerMonth": 1000000
+    },
+    {
+      "slug": "ville-de-quebec",
+      "name": "Ville de Québec",
+      "url": "https://www.ville.quebec.qc.ca/",
+      "sector": "City",
+      "city": "Québec",
+      "corridor": "Québec / Lévis",
+      "lat": 46.81388,
+      "lng": -71.20797,
+      "place": "Hôtel de ville",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "F",
+      "mwh": 6.129898704,
+      "tonnes": 3.53764669536,
+      "orgCad": 2373.2372788920006,
+      "visitorCad": 281.6467272576,
+      "wh": 0.510824892,
+      "grams": 0.29480389128,
+      "bytesMedian": 2633118,
+      "bytesHome": 2351894,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.ville.quebec.qc.ca/",
+          "ok": true,
+          "bytes": 2351894
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ville.quebec.qc.ca/index.aspx",
+          "ok": true,
+          "bytes": 2312672
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ville.quebec.qc.ca/citoyens/index.aspx",
+          "ok": true,
+          "bytes": 5008218
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ville.quebec.qc.ca/gens_affaires/index.aspx",
+          "ok": true,
+          "bytes": 2633118
+        },
+        {
+          "role": "interior",
+          "url": "https://www.ville.quebec.qc.ca/touristes/index.aspx",
+          "ok": true,
+          "bytes": 2697228
+        }
+      ],
+      "cruxRank": 5000,
+      "visitsPerMonth": 1000000
+    },
+    {
+      "slug": "bombardier",
+      "name": "Bombardier",
+      "url": "https://bombardier.com/",
+      "sector": "Industry",
+      "city": "Dorval",
+      "corridor": "Montréal",
+      "lat": 45.47602,
+      "lng": -73.72874,
+      "place": "Registered office, Dorval H4S 1Y9",
+      "hosting": "cdn",
+      "hostingMeasured": "unknown",
+      "grade": "F",
+      "mwh": 0.9439085520000001,
+      "tonnes": 0.54474227568,
+      "orgCad": 0,
+      "visitorCad": 43.3691921088,
+      "wh": 0.7865904600000001,
+      "grams": 0.4539518964,
+      "bytesMedian": 4054590,
+      "bytesHome": 4054590,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://bombardier.com/",
+          "ok": true,
+          "bytes": 4054590
+        },
+        {
+          "role": "interior",
+          "url": "https://bombardier.com/en",
+          "ok": true,
+          "bytes": 4095662
+        },
+        {
+          "role": "interior",
+          "url": "https://bombardier.com/fr/page-daccueil",
+          "ok": true,
+          "bytes": 4079394
+        },
+        {
+          "role": "interior",
+          "url": "https://bombardier.com/en/investors",
+          "ok": true,
+          "bytes": 3901383
+        },
+        {
+          "role": "interior",
+          "url": "https://bombardier.com/en/about",
+          "ok": true,
+          "bytes": 3679488
+        }
+      ],
+      "cruxRank": 50000,
+      "visitsPerMonth": 100000
+    },
+    {
+      "slug": "udem",
+      "name": "Université de Montréal",
+      "url": "https://www.umontreal.ca/",
+      "sector": "University",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50476,
+      "lng": -73.61454,
+      "place": "2900, boulevard Édouard-Montpetit",
+      "hosting": "quebec",
+      "hostingMeasured": "quebec",
+      "grade": "E",
+      "mwh": 2.2925538719999996,
+      "tonnes": 1.02863583396,
+      "orgCad": 40.8949068528,
+      "visitorCad": 105.33457831679999,
+      "wh": 0.38209231199999993,
+      "grams": 0.17143930565999999,
+      "bytesMedian": 1969548,
+      "bytesHome": 2656427,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.umontreal.ca/",
+          "ok": true,
+          "bytes": 2656427
+        },
+        {
+          "role": "interior",
+          "url": "https://www.umontreal.ca/en/",
+          "ok": true,
+          "bytes": 1969548
+        },
+        {
+          "role": "interior",
+          "url": "https://www.umontreal.ca/l-udem/",
+          "ok": true,
+          "bytes": 2359893
+        },
+        {
+          "role": "interior",
+          "url": "https://www.umontreal.ca/admission/",
+          "ok": true,
+          "bytes": 1836426
+        },
+        {
+          "role": "interior",
+          "url": "https://www.umontreal.ca/etudes/",
+          "ok": true,
+          "bytes": 1625119
+        }
+      ],
+      "cruxRank": 10000,
+      "visitsPerMonth": 500000
+    },
+    {
+      "slug": "dialogue",
+      "name": "Dialogue",
+      "url": "https://www.dialogue.co/",
+      "sector": "Health",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50054,
+      "lng": -73.57703,
+      "place": "2200, rue Stanley",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": "E",
+      "mwh": 0.48784380720000003,
+      "tonnes": 0.281541199248,
+      "orgCad": 0,
+      "visitorCad": 22.414662679679996,
+      "wh": 0.40653650599999996,
+      "grams": 0.23461766604,
+      "bytesMedian": 2095549,
+      "bytesHome": 2636170,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.dialogue.co/",
+          "ok": true,
+          "bytes": 2636170
+        },
+        {
+          "role": "interior",
+          "url": "https://www.dialogue.co/en/",
+          "ok": true,
+          "bytes": 2615765
+        },
+        {
+          "role": "interior",
+          "url": "https://www.dialogue.co/en/integrated-health-platform",
+          "ok": true,
+          "bytes": 2095549
+        },
+        {
+          "role": "interior",
+          "url": "https://www.dialogue.co/en/why-dialogue",
+          "ok": true,
+          "bytes": 1032582
+        },
+        {
+          "role": "interior",
+          "url": "https://www.dialogue.co/en/our-clients",
+          "ok": true,
+          "bytes": 1766625
+        }
+      ],
+      "cruxRank": 50000,
+      "visitsPerMonth": 100000
+    },
+    {
+      "slug": "hopper",
+      "name": "Hopper",
+      "url": "https://www.hopper.com/",
+      "sector": "Travel",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.53,
+      "lng": -73.59,
+      "place": "Montréal, street address not verified",
+      "hosting": "cdn",
+      "hostingMeasured": "unknown",
+      "grade": "F",
+      "mwh": 0.10624712639999999,
+      "tonnes": 0.06131664057599999,
+      "orgCad": 0,
+      "visitorCad": 4.8816720921600005,
+      "wh": 0.88539272,
+      "grams": 0.5109720047999999,
+      "bytesMedian": 4563880,
+      "bytesHome": 6909599,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.hopper.com/",
+          "ok": true,
+          "bytes": 6909599
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hopper.com/trips?platform=hts",
+          "ok": true,
+          "bytes": 2292773
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hopper.com/ai",
+          "ok": true,
+          "bytes": 3637037
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hopper.com/deals",
+          "ok": true,
+          "bytes": 5082588
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hopper.com/deals/flights",
+          "ok": true,
+          "bytes": 4563880
+        }
+      ],
+      "cruxRank": 500000,
+      "visitsPerMonth": 10000
+    },
+    {
+      "slug": "hydro-quebec",
+      "name": "Hydro-Québec",
+      "url": "https://www.hydroquebec.com/",
+      "sector": "Utility",
+      "city": "Montréal",
+      "corridor": "Montréal",
+      "lat": 45.50791,
+      "lng": -73.56265,
+      "place": "75, boulevard René-Lévesque Ouest",
+      "hosting": "cdn",
+      "hostingMeasured": "cdn",
+      "grade": null,
+      "mwh": null,
+      "tonnes": null,
+      "orgCad": null,
+      "visitorCad": null,
+      "wh": null,
+      "grams": null,
+      "bytesMedian": null,
+      "bytesHome": null,
+      "pages": [
+        {
+          "role": "homepage",
+          "url": "https://www.hydroquebec.com/",
+          "ok": false,
+          "bytes": null
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hydroquebec.com/residentiel/",
+          "ok": false,
+          "bytes": null
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hydroquebec.com/residential/",
+          "ok": false,
+          "bytes": null
+        },
+        {
+          "role": "interior",
+          "url": "https://www.hydroquebec.com/tous-nos-sites/",
+          "ok": false,
+          "bytes": null
+        }
+      ],
+      "cruxRank": 1000,
+      "visitsPerMonth": null
+    }
+  ]
+}
