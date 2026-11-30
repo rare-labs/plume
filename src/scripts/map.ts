@@ -4,7 +4,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
 maplibregl.setWorkerUrl(workerUrl);
 import type { PreviewData, PreviewSite } from "../data/preview";
-import { formatMeasure, money } from "../lib/format";
+import { compact, day, money, num, ordinal } from "../lib/format";
 import { getLang, setLang, t, type Lang } from "../i18n";
 
 type Lead = "climate" | "energy";
@@ -12,6 +12,7 @@ type View = "list" | "site" | "why";
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
 const HOUSE_KWH = 12_540;
+const GRADES = ["A+", "A", "B", "C", "D", "E", "F"] as const;
 
 export function boot(data: PreviewData) {
   const start = readRoute();
@@ -26,6 +27,8 @@ export function boot(data: PreviewData) {
   const mapEl = document.querySelector<HTMLElement>("#map");
   if (!panel || !mapEl) return;
 
+  const totalCad = data.sites.reduce((sum, site) => sum + (site.orgCad ?? 0) + (site.visitorCad ?? 0), 0);
+
   const map = new maplibregl.Map({
     container: mapEl,
     style: STYLE,
@@ -34,7 +37,7 @@ export function boot(data: PreviewData) {
       [-70.15, 47.65],
     ],
     fitBoundsOptions: { padding: 48 },
-    attributionControl: true,
+    attributionControl: { compact: true },
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
@@ -66,16 +69,41 @@ export function boot(data: PreviewData) {
     return lead === "climate" ? site.tonnes : site.mwh;
   }
 
-  function renderPanel() {
+  function unit() {
+    return lead === "climate" ? "t CO₂e" : "MWh";
+  }
+
+  function renderChrome() {
     const why = document.querySelector<HTMLButtonElement>("[data-why]");
     if (why) {
       why.textContent = t(lang, "why");
       why.setAttribute("aria-current", String(view === "why"));
     }
+    const crumb = document.querySelector<HTMLElement>("[data-crumb]");
+    if (crumb) crumb.textContent = `${t(lang, "region")} · ${data.totals.sites} ${t(lang, "orgs")}`;
+  }
+
+  function renderPanel() {
+    renderChrome();
     if (view === "why") panel.innerHTML = whyPanel();
     else if (view === "site") panel.innerHTML = sitePanel();
     else panel.innerHTML = listPanel();
     bind();
+  }
+
+  function footer() {
+    const bytes = new Blob([document.documentElement.outerHTML]).size;
+    return `<footer class="panel-foot">
+      <span>${t(lang, "measured")} ${day(data.measuredLabel, lang)}</span>
+      <span>${t(lang, "thisPage")} · ${Math.round(bytes / 1000)} ${lang === "fr" ? "ko" : "KB"}</span>
+    </footer>`;
+  }
+
+  function leadToggle() {
+    return `<div class="seg wide" role="group">
+      <button type="button" data-lead="climate" aria-pressed="${lead === "climate"}">${t(lang, "carbon")}</button>
+      <button type="button" data-lead="energy" aria-pressed="${lead === "energy"}">${t(lang, "energy")}</button>
+    </div>`;
   }
 
   function listPanel() {
@@ -85,84 +113,157 @@ export function boot(data: PreviewData) {
       ? ranked.filter((site) => `${site.name} ${site.city} ${site.sector}`.toLowerCase().includes(needle))
       : ranked;
     const max = Math.max(...ranked.map((site) => valueOf(site) ?? 0), 0.001);
-    const headline = lead === "climate" ? data.totals.tonnes : data.totals.mwh;
-    const unit = lead === "climate" ? "t" : "MWh";
     return `
       <div class="panel-body">
-        <div class="hero">
-          <strong>${formatMeasure(headline)}</strong>
-          <span>${unit} ${t(lang, "year")}</span>
-        </div>
-        <p class="human">${formatMeasure(data.totals.houses)} ${t(lang, "houses")}, ${t(lang, "winter")}</p>
-        <div class="lead">
-          <div class="seg" role="group">
-            <button type="button" data-lead="climate" aria-pressed="${lead === "climate"}">${t(lang, "climate")}</button>
-            <button type="button" data-lead="energy" aria-pressed="${lead === "energy"}">${t(lang, "energy")}</button>
+        <section class="kpis">
+          <div class="kpi" data-active="${lead === "climate"}">
+            <span class="kpi-label">${t(lang, "carbon")}</span>
+            <strong>${num(data.totals.tonnes, lang)}</strong>
+            <span class="kpi-unit">t CO₂e ${t(lang, "perYear")}</span>
           </div>
+          <div class="kpi" data-active="${lead === "energy"}">
+            <span class="kpi-label">${t(lang, "energy")}</span>
+            <strong>${num(data.totals.mwh, lang)}</strong>
+            <span class="kpi-unit">MWh ${t(lang, "perYear")}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">${t(lang, "cost")}</span>
+            <strong>${compactMoney(totalCad)}</strong>
+            <span class="kpi-unit">${t(lang, "perYear")}</span>
+          </div>
+        </section>
+        <p class="equiv">≈ ${num(data.totals.houses, lang)} ${t(lang, "houses")}</p>
+        <div class="controls">
+          ${leadToggle()}
+          <label class="search">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input type="search" value="${escapeAttr(query)}" placeholder="${t(lang, "search")}" aria-label="${t(lang, "search")}" />
+          </label>
         </div>
-        <input class="search" type="search" value="${escapeAttr(query)}" placeholder="${t(lang, "search")}" aria-label="${t(lang, "search")}" />
-        <ol class="list">
-          ${
-            shown.length
-              ? shown
-                  .map((site) => {
-                    const value = valueOf(site);
-                    const width = value == null ? 0 : Math.max(2, (value / max) * 100);
-                    const place = ranked.findIndex((item) => item.slug === site.slug) + 1;
-                    return `<li><button type="button" data-site="${site.slug}">
-                      <span class="rank">${place}</span>
-                      <span class="name">${site.name}</span>
-                      <span class="value">${formatMeasure(value)}</span>
-                      <span class="grade ${gradeClass(site.grade)}">${site.grade ?? "—"}</span>
-                      <span class="bar ${site.grade ?? ""}"><i style="width:${width}%"></i></span>
-                    </button></li>`;
-                  })
-                  .join("")
-              : `<li class="empty">${t(lang, "noMatch")}</li>`
-          }
-        </ol>
-      </div>`;
+        <div class="table">
+          <div class="thead">
+            <span>#</span>
+            <span>${t(lang, "colOrg")}</span>
+            <span class="num">${unit()}</span>
+            <span class="num">${t(lang, "colGrade")}</span>
+          </div>
+          <ol class="rows">
+            ${
+              shown.length
+                ? shown
+                    .map((site) => {
+                      const value = valueOf(site);
+                      const width = value == null ? 0 : Math.max(3, (value / max) * 100);
+                      const place = ranked.findIndex((item) => item.slug === site.slug) + 1;
+                      return `<li><button type="button" class="row" data-site="${site.slug}">
+                        <span class="rank">${value == null ? "–" : place}</span>
+                        <span class="who">
+                          <span class="name">${site.name}</span>
+                          <span class="track"><i class="${gradeClass(site.grade)}" style="width:${width}%"></i></span>
+                        </span>
+                        <span class="num value">${value == null ? `<em>${t(lang, "notMeasured")}</em>` : num(value, lang)}</span>
+                        <span class="num">${gradeChip(site.grade)}</span>
+                      </button></li>`;
+                    })
+                    .join("")
+                : `<li class="empty">${t(lang, "noMatch")}</li>`
+            }
+          </ol>
+        </div>
+      </div>
+      ${footer()}`;
   }
 
   function sitePanel() {
     const site = data.sites.find((item) => item.slug === selected);
     if (!site) return listPanel();
+    const ranked = rank().filter((item) => valueOf(item) != null);
+    const place = ranked.findIndex((item) => item.slug === site.slug) + 1;
     const houses = site.mwh == null ? null : (site.mwh * 1000) / HOUSE_KWH;
     const mb = site.bytesMedian == null ? null : site.bytesMedian / 1e6;
-    const shown = lead === "climate" ? site.tonnes : site.mwh;
-    const unit = lead === "climate" ? "t" : "MWh";
+    const server = site.hosting === "quebec" ? "Canada" : t(lang, "notDisclosed");
     return `
       <div class="panel-body">
-        <button type="button" class="back" data-back>${t(lang, "back")}</button>
-        <h1>${site.name}</h1>
-        <p class="meta">${site.city}</p>
-        <p class="meta">${serverLine(site, lang)}</p>
-        <div class="hero">
-          <strong>${formatMeasure(shown)}</strong>
-          <span>${unit} ${t(lang, "year")}</span>
-        </div>
+        <button type="button" class="back" data-back>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ${t(lang, "back")}
+        </button>
+        <header class="site-head">
+          ${place ? `<span class="pill">${ordinal(place, lang)} ${t(lang, "rankOf")} ${ranked.length}</span>` : ""}
+          <h1>${site.name}</h1>
+          <p class="sub">${site.city} · ${sector(site.sector, lang)}</p>
+        </header>
         ${
-          houses == null
-            ? `<p class="human">${t(lang, "notMeasured")}</p>`
-            : `<p class="human">${formatMeasure(houses)} ${t(lang, "houses")}, ${t(lang, "winter")}</p>`
+          site.mwh == null
+            ? `<p class="unmeasured">${t(lang, "notMeasured")}</p>`
+            : `<section class="kpis two">
+                <div class="kpi" data-active="${lead === "climate"}">
+                  <span class="kpi-label">${t(lang, "carbon")}</span>
+                  <strong>${num(site.tonnes, lang)}</strong>
+                  <span class="kpi-unit">t CO₂e ${t(lang, "perYear")}</span>
+                </div>
+                <div class="kpi" data-active="${lead === "energy"}">
+                  <span class="kpi-label">${t(lang, "energy")}</span>
+                  <strong>${num(site.mwh, lang)}</strong>
+                  <span class="kpi-unit">MWh ${t(lang, "perYear")}</span>
+                </div>
+              </section>
+              <p class="equiv">≈ ${num(houses, lang)} ${t(lang, "houses")}</p>
+              <section class="costs">
+                <div><span>${t(lang, "orgCost")}</span><strong>${site.orgCad == null ? "—" : money(site.orgCad, lang)}</strong></div>
+                <div><span>${t(lang, "visitorCost")}</span><strong>${site.visitorCad == null ? "—" : money(site.visitorCad, lang)}</strong></div>
+              </section>`
         }
-        <div class="money">
-          <div><strong>${site.orgCad == null ? "—" : money(site.orgCad, lang)}</strong><span>${t(lang, "org")}</span></div>
-          <div><strong>${site.visitorCad == null ? "—" : money(site.visitorCad, lang)}</strong><span>${t(lang, "visitors")}</span></div>
-        </div>
-        <p class="fine">${site.grade ?? "—"}${mb == null ? "" : ` · ${mb.toFixed(1)} MB`}</p>
-      </div>`;
+        <dl class="facts">
+          <div><dt>${t(lang, "grade")}</dt><dd>${gradeChip(site.grade)}</dd></div>
+          <div><dt>${t(lang, "pageWeight")}</dt><dd>${mb == null ? "—" : `${num(mb, lang)} ${lang === "fr" ? "Mo" : "MB"}`}</dd></div>
+          <div><dt>${t(lang, "visits")}</dt><dd>${site.visitsPerMonth == null ? "—" : `${compact(site.visitsPerMonth, lang)} <small>${t(lang, "estimated")}</small>`}</dd></div>
+          <div><dt>${t(lang, "server")}</dt><dd>${server}</dd></div>
+        </dl>
+      </div>
+      ${footer()}`;
   }
 
   function whyPanel() {
+    const layers: [string, boolean][] = [
+      [t(lang, "layerWeb"), true],
+      [t(lang, "layerCloud"), false],
+      [t(lang, "layerSoftware"), false],
+      [t(lang, "layerAi"), false],
+    ];
     return `
       <div class="panel-body">
-        <button type="button" class="back" data-back>${t(lang, "back")}</button>
-        <h1>${t(lang, "why")}</h1>
-        <p class="product">${t(lang, "why1")}</p>
-        <p class="product">${t(lang, "why2")}</p>
-        <p class="product quiet">${t(lang, "why3")}</p>
-      </div>`;
+        <button type="button" class="back" data-back>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ${t(lang, "back")}
+        </button>
+        <header class="site-head">
+          <h1>${t(lang, "why")}</h1>
+        </header>
+        <p class="statement">${t(lang, "why1")}</p>
+        <h2 class="section">${t(lang, "layers")}</h2>
+        <ul class="layers">
+          ${layers
+            .map(
+              ([name, live]) =>
+                `<li data-live="${live}"><span class="layer-dot"></span><span>${name}</span><em>${live ? t(lang, "live") : t(lang, "soon")}</em></li>`,
+            )
+            .join("")}
+        </ul>
+        <p class="body">${t(lang, "why2")}</p>
+        <h2 class="section">${t(lang, "method")}</h2>
+        <p class="body muted">${t(lang, "why3")}</p>
+      </div>
+      ${footer()}`;
+  }
+
+  function compactMoney(value: number) {
+    return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+      style: "currency",
+      currency: "CAD",
+      notation: "compact",
+      maximumFractionDigits: 0,
+    }).format(value);
   }
 
   function bind() {
@@ -178,13 +279,13 @@ export function boot(data: PreviewData) {
       button.onclick = () => openSite(button.dataset.site ?? "", true);
     });
     panel.querySelector<HTMLButtonElement>("[data-back]")?.addEventListener("click", () => openList());
-    const search = panel.querySelector<HTMLInputElement>(".search");
+    const search = panel.querySelector<HTMLInputElement>(".search input");
     if (search) {
       search.addEventListener("input", () => {
         query = search.value;
         const caret = search.selectionStart;
         renderPanel();
-        const next = panel.querySelector<HTMLInputElement>(".search");
+        const next = panel.querySelector<HTMLInputElement>(".search input");
         next?.focus();
         if (caret != null) next?.setSelectionRange(caret, caret);
       });
@@ -236,11 +337,11 @@ export function boot(data: PreviewData) {
     markers.splice(0).forEach((marker) => marker.remove());
   }
 
-  function label(title: string, sub: string, lng: number, lat: number) {
+  function label(title: string, sub: string, lng: number, lat: number, offset: [number, number]) {
     const el = document.createElement("div");
     el.className = "map-label";
     el.innerHTML = `<b>${title}</b><span>${sub}</span>`;
-    const marker = new maplibregl.Marker({ element: el, anchor: "top-left", offset: [8, 6] })
+    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset })
       .setLngLat([lng, lat])
       .addTo(map);
     markers.push(marker);
@@ -273,51 +374,50 @@ export function boot(data: PreviewData) {
       features,
     });
     const max = Math.max(...features.map((feature) => Number(feature.properties.mwh)), 1);
+    const small = cities ? 10 : 5;
+    const big = cities ? 30 : 20;
     map.setPaintProperty("places-circle", "circle-radius", [
       "interpolate",
       ["linear"],
       ["sqrt", ["/", ["get", "mwh"], max]],
       0,
-      cities ? 8 : 6,
+      small,
       1,
-      cities ? 36 : 22,
+      big,
     ]);
     map.setPaintProperty("places-circle", "circle-stroke-width", [
       "case",
-      ["==", ["get", "kind"], "city"],
-      0,
       ["==", ["get", "id"], selected ?? ""],
       3,
       1.5,
     ]);
+    map.setPaintProperty("places-circle", "circle-stroke-color", [
+      "case",
+      ["==", ["get", "id"], selected ?? ""],
+      "#111111",
+      "#ffffff",
+    ]);
     clearMarkers();
-    const legend = document.querySelector("#legend");
+    const legend = document.querySelector<HTMLElement>("#legend");
     if (cities) {
       data.cities.forEach((city) => {
-        const shown =
-          lead === "climate"
-            ? `${formatMeasure((city.mwh * data.totals.tonnes) / data.totals.mwh)} t`
-            : `${formatMeasure(city.mwh)} MWh`;
-        label(city.name, shown, city.lng, city.lat);
+        const value = lead === "climate" ? (city.mwh * data.totals.tonnes) / data.totals.mwh : city.mwh;
+        const radius = small + (big - small) * Math.sqrt(city.mwh / max);
+        label(city.name, `${num(value, lang)} ${unit()}`, city.lng, city.lat, [radius + 6, 0]);
       });
+      if (legend) legend.hidden = true;
+    } else {
       if (legend) {
-        legend.innerHTML = `<p class="kicker">${t(lang, "cities")}</p>
-          ${data.cities
-            .map((city) => {
-              const shown =
-                lead === "climate" ? (city.mwh * data.totals.tonnes) / data.totals.mwh : city.mwh;
-              return `<p class="row"><i class="dot ${city.mwh > 100 ? "lg" : "md"}"></i> ${city.name}<b>${formatMeasure(shown)}</b></p>`;
-            })
-            .join("")}`;
+        legend.hidden = false;
+        legend.innerHTML = `<span class="legend-title">${t(lang, "gradeScale")}</span>
+          <span class="scale">${GRADES.map((grade) => `<i style="background:${gradeColor(grade)}" title="${grade}"></i>`).join("")}</span>
+          <span class="scale-ends"><span>A+</span><span>F</span></span>`;
       }
-    } else if (legend) {
-      legend.innerHTML = `<p class="kicker">${t(lang, "size")}</p>
-        <p class="row"><i class="dot lg"></i><i class="dot md"></i><i class="dot sm"></i></p>
-        <p class="row"><i class="swatch C"></i><i class="swatch D"></i><i class="swatch F"></i> ${t(lang, "grade")}</p>`;
       const site = data.sites.find((item) => item.slug === selected);
-      if (site && view === "site") {
-        const shown = lead === "climate" ? `${formatMeasure(site.tonnes)} t` : `${formatMeasure(site.mwh)} MWh`;
-        label(site.name, shown, site.lng, site.lat);
+      if (site && view === "site" && site.mwh != null) {
+        const value = valueOf(site) ?? 0;
+        const radius = small + (big - small) * Math.sqrt(value / max);
+        label(site.name, `${num(value, lang)} ${unit()}`, site.lng, site.lat, [radius + 6, 0]);
       }
     }
   }
@@ -330,9 +430,9 @@ export function boot(data: PreviewData) {
       source: "places",
       paint: {
         "circle-color": ["get", "color"],
-        "circle-stroke-color": "#111",
+        "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 1.5,
-        "circle-opacity": 0.95,
+        "circle-opacity": 0.9,
       },
     });
     map.on("click", "places-circle", (event) => {
@@ -354,14 +454,8 @@ export function boot(data: PreviewData) {
     const legend = document.createElement("div");
     legend.id = "legend";
     legend.className = "legend";
+    legend.hidden = true;
     mapEl.appendChild(legend);
-    const weight = document.createElement("div");
-    weight.className = "weight";
-    mapEl.appendChild(weight);
-    requestAnimationFrame(() => {
-      const bytes = new Blob([document.documentElement.outerHTML]).size;
-      weight.textContent = `${t(lang, "thisPage")} · ${Math.round(bytes / 1000)} KB`;
-    });
     renderPanel();
     draw();
     if (view === "site" && selected) {
@@ -369,6 +463,8 @@ export function boot(data: PreviewData) {
       if (site) map.jumpTo({ center: [site.lng, site.lat], zoom: 12.2 });
     }
   });
+
+  renderPanel();
 }
 
 function readRoute(): { view: View; selected: string | null; lead: Lead } {
@@ -381,10 +477,25 @@ function readRoute(): { view: View; selected: string | null; lead: Lead } {
   return { view: "list", selected: null, lead };
 }
 
-function serverLine(site: PreviewSite, lang: Lang): string {
-  const country = site.hosting === "quebec" ? "Canada" : t(lang, "notDisclosed");
-  const sep = lang === "fr" ? " : " : ": ";
-  return `${t(lang, "server")}${sep}${country}`;
+const SECTORS: Record<string, { fr: string; en: string }> = {
+  Media: { fr: "Médias", en: "Media" },
+  Finance: { fr: "Finance", en: "Finance" },
+  City: { fr: "Municipalité", en: "City" },
+  Government: { fr: "Gouvernement", en: "Government" },
+  University: { fr: "Université", en: "University" },
+  Industry: { fr: "Industrie", en: "Industry" },
+  Health: { fr: "Santé", en: "Health" },
+  Travel: { fr: "Voyage", en: "Travel" },
+  Utility: { fr: "Énergie", en: "Utility" },
+};
+
+function sector(value: string, lang: Lang): string {
+  return SECTORS[value]?.[lang] ?? value;
+}
+
+function gradeChip(grade: string | null): string {
+  if (!grade) return `<span class="grade none">—</span>`;
+  return `<span class="grade ${gradeClass(grade)}">${grade}</span>`;
 }
 
 function gradeClass(grade: string | null): string {
@@ -393,12 +504,13 @@ function gradeClass(grade: string | null): string {
 }
 
 function gradeColor(grade: string | null): string {
-  if (grade === "F") return "#9c342e";
-  if (grade === "E") return "#b85c32";
-  if (grade === "D") return "#c47c28";
-  if (grade === "C") return "#9a8440";
-  if (grade === "B") return "#3d7a5c";
-  return "#2f6b4c";
+  if (grade === "F") return "#b3412f";
+  if (grade === "E") return "#d06a35";
+  if (grade === "D") return "#dc9636";
+  if (grade === "C") return "#c9b13f";
+  if (grade === "B") return "#7fa653";
+  if (grade === "A") return "#3f8f5a";
+  return "#2a7a4d";
 }
 
 function escapeAttr(value: string): string {

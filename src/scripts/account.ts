@@ -15,7 +15,7 @@ export function bootAccount() {
   function render() {
     const lang = getLang();
     if (!user) {
-      root.innerHTML = `<button type="button" class="link" data-signin>${t(lang, "signIn")}</button>`;
+      root.innerHTML = `<button type="button" class="signin" data-signin>${t(lang, "signIn")}</button>`;
       root.querySelector<HTMLButtonElement>("[data-signin]")?.addEventListener("click", () => {
         void supabase.auth.signInWithOAuth({
           provider: "google",
@@ -29,16 +29,21 @@ export function bootAccount() {
       ? `<img src="${escapeAttr(person.avatar)}" alt="" />`
       : `<span class="initial">${escapeText(person.first.slice(0, 1))}</span>`;
     root.innerHTML = `
-      <button type="button" class="who" aria-expanded="${open}">
+      <button type="button" class="avatar" aria-expanded="${open}" aria-label="${escapeAttr(person.name)}">
         ${face}
-        <span>${escapeText(person.first)}</span>
       </button>
       <div class="account-menu" ${open ? "" : "hidden"}>
-        <strong>${escapeText(person.name)}</strong>
-        <span class="mail">${escapeText(person.email)}</span>
-        <button type="button" class="link" data-signout>${t(lang, "signOut")}</button>
+        <div class="who-card">
+          ${face}
+          <div>
+            <strong>${escapeText(person.name)}</strong>
+            <span>${escapeText(person.email)}</span>
+          </div>
+        </div>
+        <hr />
+        <button type="button" class="item" data-signout>${t(lang, "signOut")}</button>
       </div>`;
-    root.querySelector<HTMLButtonElement>(".who")?.addEventListener("click", (event) => {
+    root.querySelector<HTMLButtonElement>(".avatar")?.addEventListener("click", (event) => {
       event.stopPropagation();
       open = !open;
       render();
