@@ -112,7 +112,8 @@ button { cursor: pointer; }
 .hero strong { display: block; font-size: 72px; line-height: 0.88; font-weight: 560; letter-spacing: -0.055em; }
 .hero span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .human { margin: 18px 0 0; font-size: 18px; letter-spacing: -0.02em; line-height: 1.25; }
-.why-line { margin: 0 0 22px; font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; }
+.product { margin: 18px 0 0; font-size: 16px; line-height: 1.45; letter-spacing: -0.011em; }
+.product.quiet { color: var(--muted); font-size: 14px; }
 .money { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
 .money strong { display: block; font-size: 22px; letter-spacing: -0.03em; font-weight: 600; }
 .money span { color: var(--muted); font-size: 13px; }

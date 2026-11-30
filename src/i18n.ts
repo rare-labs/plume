@@ -2,7 +2,7 @@ export type Lang = "en" | "fr";
 
 export const copy = {
   en: {
-    why: "Why",
+    why: "Product",
     back: "Back",
     climate: "Climate",
     energy: "Energy",
@@ -21,12 +21,12 @@ export const copy = {
     notDisclosed: "Not disclosed",
     notMeasured: "Not measured.",
     thisPage: "This page",
-    why1: "A heavy page wastes electricity.",
-    why2: "More visitors, more electricity.",
-    why3: "Clean energy too. Québec’s is clean.",
+    why1: "Plume measures the electricity, the money, and the carbon of computing.",
+    why2: "This map covers the public website, the only layer visible without the organization. Cloud, software, and AI are added when the organization connects.",
+    why3: "The total is one year: the weight of a page, multiplied by visits. In Québec the grid is clean and capacity is tight. The waste is still a cost.",
   },
   fr: {
-    why: "Pourquoi",
+    why: "Produit",
     back: "Retour",
     climate: "Climat",
     energy: "Énergie",
@@ -45,9 +45,9 @@ export const copy = {
     notDisclosed: "Non divulgué",
     notMeasured: "Pas mesuré.",
     thisPage: "Cette page",
-    why1: "Une page lourde gaspille de l'électricité.",
-    why2: "Plus un site est visité, plus ça consomme.",
-    why3: "L'énergie propre aussi. Au Québec, elle est propre.",
+    why1: "Plume mesure l'électricité, l'argent et le carbone du numérique.",
+    why2: "Cette carte couvre le site public, la seule couche visible sans l'organisation. Le nuage, les logiciels et l'IA s'ajoutent quand l'organisation se connecte.",
+    why3: "Le total est une année : le poids d'une page, multiplié par les visites. Au Québec, le réseau est propre et la capacité est serrée. Le gaspillage reste un coût.",
   },
 } as const;
 
@@ -65,6 +65,7 @@ export function setLang(lang: Lang) {
   document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
   });
+  document.dispatchEvent(new Event("plume-lang"));
 }
 
 export function t(lang: Lang, key: Key): string {

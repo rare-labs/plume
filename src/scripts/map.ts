@@ -158,9 +158,10 @@ export function boot(data: PreviewData) {
     return `
       <div class="panel-body">
         <button type="button" class="back" data-back>${t(lang, "back")}</button>
-        <p class="why-line">${t(lang, "why1")}</p>
-        <p class="why-line">${t(lang, "why2")}</p>
-        <p class="why-line">${t(lang, "why3")}</p>
+        <h1>${t(lang, "why")}</h1>
+        <p class="product">${t(lang, "why1")}</p>
+        <p class="product">${t(lang, "why2")}</p>
+        <p class="product quiet">${t(lang, "why3")}</p>
       </div>`;
   }
 
