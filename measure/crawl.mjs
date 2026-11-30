@@ -73,7 +73,7 @@ function pickLinks(origin, links, limit) {
   return picked;
 }
 
-async function buildBasket(site, homeLinks) {
+async function buildBasket(site, homeLinks, allowed, skipped) {
   const inner = [
     ...pickLinks(site.origin, homeLinks || [], extraPages),
     ...(await sitemapUrls(site.origin, extraPages)),
@@ -84,6 +84,11 @@ async function buildBasket(site, homeLinks) {
     const path = new URL(candidate).pathname;
     if (seen.has(path)) continue;
     seen.add(path);
+    if (!allowed(candidate)) {
+      skipped.push(candidate);
+      log(site, `robots.txt disallows ${candidate}, skipped`);
+      continue;
+    }
     basket.push({ url: candidate, role: "interior" });
     if (basket.length > extraPages) break;
   }
@@ -133,8 +138,11 @@ function save() {
 }
 
 async function crawlSite(site) {
-  const robots = ua === "plumebot" ? await fetchRobots(site.origin) : null;
-  const allowed = (url) => !robots || isAllowed(robots, userAgentFor("desktop", "plumebot", chromeVersion), url);
+  const botAgent = userAgentFor("desktop", "plumebot", chromeVersion);
+  const robots = ua === "plumebot" ? await fetchRobots(site.origin, botAgent) : null;
+  if (robots) log(site, `robots.txt ${robots.status}`);
+  const allowed = (url) => !robots || isAllowed(robots.groups, botAgent, url);
+  const skipped = [];
   const reused = reuseBasket ? previousBySlug.get(site.slug)?.basket : null;
   const options = { ua, siteUrl: site.url, passes };
 
@@ -142,18 +150,30 @@ async function crawlSite(site) {
   let basket = reused;
   if (!basket) {
     if (!allowed(site.url)) {
-      log(site, "homepage disallowed by robots.txt, skipped");
-      done.set(site.slug, { ...site, hosting: "unknown", cdn: false, basket: [], skipped: [site.url], pages: [] });
+      log(site, `robots.txt disallows the homepage ${site.url}, site skipped`);
+      done.set(site.slug, {
+        ...site,
+        hosting: "unknown",
+        cdn: false,
+        robots: robots?.status,
+        basket: [],
+        skipped: [site.url],
+        pages: [],
+      });
+      save();
       return;
     }
     home = await measureUrl(browser, site.url, { ...options, profile: "desktop", wantLinks: true });
     log(site, `home desktop ${describe(home)}`);
-    basket = await buildBasket(site, home.links);
+    basket = await buildBasket(site, home.links, allowed, skipped);
   }
-  const skipped = basket.filter((entry) => !allowed(entry.url)).map((entry) => entry.url);
   const pages = [];
   for (const entry of basket) {
-    if (skipped.includes(entry.url)) continue;
+    if (!allowed(entry.url)) {
+      skipped.push(entry.url);
+      log(site, `robots.txt disallows ${entry.url}, skipped`);
+      continue;
+    }
     const page = { url: entry.url, role: entry.role, profiles: {} };
     for (const profile of profiles) {
       if (profile === "desktop" && entry.role === "homepage" && home) {
@@ -170,7 +190,7 @@ async function crawlSite(site) {
   const homeHeaders = (home ?? pages.find((page) => page.role === "homepage")?.profiles.desktop)?.documentHeaders || {};
   const cdn = looksLikeCdn(homeHeaders);
   const hosting = site.confirmedQuebec && !cdn ? "quebec" : cdn ? "cdn" : "unknown";
-  done.set(site.slug, { ...site, hosting, cdn, basket, skipped, pages });
+  done.set(site.slug, { ...site, hosting, cdn, robots: robots?.status, basket, skipped, pages });
   save();
 }
 

@@ -38,8 +38,9 @@ export const PASSES = {
 export const MIN_PAGE_BYTES = 8_000;
 
 export const UA_MODES = ["chrome", "plumebot"];
-export const DEFAULT_UA = "chrome";
-export const PLUMEBOT_TOKEN = "PlumeBot/1.0 (+https://plume-overload8.vercel.app/bot)";
+export const DEFAULT_UA = "plumebot";
+export const PLUMEBOT_INFO_URL = "https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot";
+export const PLUMEBOT_TOKEN = `PlumeBot/1.0 (+${PLUMEBOT_INFO_URL})`;
 
 export const CHROME_FLAGS = [
   "--no-sandbox",
@@ -128,6 +129,7 @@ export const SNAPSHOT = {
   PASSES,
   MIN_PAGE_BYTES,
   DEFAULT_UA,
+  PLUMEBOT_INFO_URL,
   PLUMEBOT_TOKEN,
   CHROME_FLAGS,
 };

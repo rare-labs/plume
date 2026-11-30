@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { RequestLedger } from "../measure/ledger.mjs";
 import { summarizePasses, waitForQuiet } from "../measure/pass.mjs";
+import { createServer } from "node:http";
 import {
+  DEFAULT_UA,
   END_OF_LOAD,
   PASSES,
   PROTOCOL,
@@ -12,7 +14,7 @@ import {
   spread,
   userAgentFor,
 } from "../measure/protocol.mjs";
-import { isAllowed, parseRobots } from "../measure/robots.mjs";
+import { fetchRobots, isAllowed, parseRobots } from "../measure/robots.mjs";
 
 function fakeClock(start = 0) {
   const clock = { t: start, now: () => clock.t, sleep: async (ms) => void (clock.t += ms) };
@@ -84,7 +86,7 @@ test("PlumeBot appends its token to the Chrome user agent", () => {
   assert.match(userAgentFor("desktop", "chrome", "Chrome/157.0.8103.50"), /Chrome\/157\.0\.0\.0 Safari\/537\.36$/);
   assert.match(
     userAgentFor("mobile", "plumebot", "Chrome/157.0.8103.50"),
-    /Mobile Safari\/537\.36 PlumeBot\/1\.0 \(\+https:\/\/plume-overload8\.vercel\.app\/bot\)$/,
+    /Mobile Safari\/537\.36 PlumeBot\/1\.0 \(\+https:\/\/github\.com\/rare-labs\/plume\/blob\/main\/METHODS\.md#plumebot\)$/,
   );
 });
 
@@ -107,4 +109,36 @@ Disallow: /*.pdf
   assert.equal(isAllowed(robots, other, "https://a.test/private/x"), false);
   assert.equal(isAllowed(robots, other, "https://a.test/private/press"), true);
   assert.equal(isAllowed(parseRobots(""), plume, "https://a.test/"), true);
+});
+
+test("PlumeBot is the default crawler identity", () => {
+  assert.equal(DEFAULT_UA, "plumebot");
+});
+
+test("robots.txt fetch: 404 allows everything, 5xx disallows everything, the bot sends its user agent", async () => {
+  let status = 200;
+  let seenAgent = null;
+  const server = createServer((request, response) => {
+    seenAgent = request.headers["user-agent"];
+    response.writeHead(status, { "Content-Type": "text/plain" });
+    response.end("User-agent: PlumeBot\nDisallow: /private\n");
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const agent = "Mozilla/5.0 Chrome/157.0.0.0 PlumeBot/1.0";
+  try {
+    const read = await fetchRobots(origin, agent);
+    assert.equal(read.status, "read");
+    assert.equal(seenAgent, agent);
+    assert.equal(isAllowed(read.groups, agent, `${origin}/private/x`), false);
+    assert.equal(isAllowed(read.groups, agent, `${origin}/about`), true);
+    status = 404;
+    const missing = await fetchRobots(origin, agent);
+    assert.equal(isAllowed(missing.groups, agent, `${origin}/private/x`), true);
+    status = 503;
+    const down = await fetchRobots(origin, agent);
+    assert.equal(isAllowed(down.groups, agent, `${origin}/`), false);
+  } finally {
+    server.close();
+  }
 });

@@ -44,8 +44,9 @@ A site's number is the middle value of its pages: the homepage plus up to four p
 | `PASSES.extra`                       | `2`                                                                                                                       | Extra passes when the first three disagree.                                                       |
 | `PASSES.spreadThreshold`             | `0.15`                                                                                                                    | Disagreement limit: (largest − smallest) / median.                                                |
 | `MIN_PAGE_BYTES`                     | `8000`                                                                                                                    | A pass under this size is treated as a block page or a splash, not the page.                      |
-| `DEFAULT_UA`                         | `chrome`                                                                                                                  | Default user agent: plain Chrome.                                                                 |
-| `PLUMEBOT_TOKEN`                     | `PlumeBot/1.0 (+https://plume-overload8.vercel.app/bot)`                                                                  | Appended to the Chrome user agent with `--ua=plumebot`.                                           |
+| `DEFAULT_UA`                         | `plumebot`                                                                                                                | Default user agent: Chrome with the PlumeBot token appended, robots.txt respected.                |
+| `PLUMEBOT_INFO_URL`                  | `https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot`                                                        | Public page that explains PlumeBot and how to reach us.                                           |
+| `PLUMEBOT_TOKEN`                     | `PlumeBot/1.0 (+https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot)`                                        | Appended to the Chrome user agent.                                                                |
 | `CHROME_FLAGS`                       | `--no-sandbox --disable-dev-shm-usage --disable-features=site-per-process,IsolateOrigins --disable-site-isolation-trials` | Keeps cross-site iframes in the page's process so their downloads are visible to the measurement. |
 
 ## Exactly what is counted
@@ -65,6 +66,14 @@ Each pass records the total, bytes by resource type, video and audio bytes ("med
 - `cap20`: the page was still downloading 20 seconds after the start (the first wait hit its cap). This takes priority, because it means the page never went quiet after load.
 - `cap30`: the page went quiet after load but not after scrolling, so the second wait hit its cap (10 more seconds or 30 seconds from the start, whichever came first). The raw output records which one under `phases.afterScroll` (`cap10` or `cap30`).
 
+## PlumeBot
+
+Plume's crawler identifies itself. Its user agent is a normal Chrome user agent followed by `PlumeBot/1.0 (+https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot)`, which links to this section.
+
+- **robots.txt is respected.** Before measuring a site, PlumeBot reads its `/robots.txt` with that user agent. Rules for `PlumeBot` apply if present, otherwise the rules for `*`. A page that is disallowed is not loaded: the crawler logs it, skips it, and records it under `skipped` in the raw run. If the homepage is disallowed, the whole site is skipped. Following RFC 9309, a missing robots.txt (4xx) allows everything, and an unreachable one (5xx or network error) disallows everything for that run.
+- **What it loads.** The homepage and up to four pages linked from the site's navigation or sitemap, 3 to 5 times each on desktop and on mobile, as described above. No forms are submitted, nothing is clicked, no cookie banner is accepted.
+- **Contact.** To ask a question, report a problem or ask to be excluded, open an issue at https://github.com/rare-labs/plume/issues. To block PlumeBot, add `User-agent: PlumeBot` and `Disallow: /` to your robots.txt.
+
 ## Example: Bombardier
 
 BOMBARDIER_EXAMPLE
@@ -74,6 +83,6 @@ BOMBARDIER_EXAMPLE
 - **Cookie banners are left alone.** Plume never clicks "accept", so it measures what a visitor downloads before choosing. Sites that load trackers or video only after consent look lighter than they are for visitors who accept. A heuristic notes whether a consent banner was visible (`consentBannerSeen`), or `null` when it could not tell.
 - **Video is counted only inside the 30-second window.** A looping background video is counted for what downloads in 30 seconds at 10 Mbit/s, not for a whole visit. Longer visits download more.
 - **Chrome does not throttle every video.** Chrome's network emulation shapes `fetch`, scripts, images and the local test fixture's video correctly (measured at 1.21 to 1.24 MB/s against a 1.25 MB/s cap). On Bombardier, the `<video>` downloads arrived faster than the cap, at the measuring machine's speed, both with the classic and the per-rule throttling command and with or without the site-isolation flags. Until this is fixed, media bytes depend on the measuring machine's bandwidth, and non-media bytes are the robust part of the number. Media bytes are stored separately so the two can be compared.
-- **User agent and robots.txt.** By default Plume presents itself as ordinary Chrome, because some sites serve a different, lighter page to declared bots. With `--ua=plumebot` it appends `PlumeBot/1.0` and skips pages that robots.txt disallows for it. The published ranking uses `chrome`.
+- **Declared bots can get a different page.** PlumeBot says who it is, so a site that serves declared bots a lighter or blocked page is measured as it treats PlumeBot. `--ua=chrome` drops the token and skips the robots.txt check, for comparison runs only; the published ranking uses `plumebot`.
 - **One place, one machine.** Download speed and content vary by region; each pass records `region` and Chrome version.
 - **The basket is small.** Up to five pages per site, chosen from navigation and the sitemap. The URLs are saved with the raw run so a later run can reuse them (`--reuse-basket`).

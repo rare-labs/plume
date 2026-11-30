@@ -53,12 +53,23 @@ export function isAllowed(groups, userAgent, url) {
   return best ? best.allow : true;
 }
 
-export async function fetchRobots(origin) {
+const DISALLOW_ALL = [{ agents: ["*"], rules: [{ allow: false, path: "/" }] }];
+
+/**
+ * RFC 9309: a missing robots.txt (4xx) allows everything; an unreachable one (5xx or network error)
+ * means everything is disallowed until it can be read.
+ * @returns {Promise<{ groups: object[], status: string }>}
+ */
+export async function fetchRobots(origin, userAgent) {
   try {
-    const response = await fetch(new URL("/robots.txt", origin), { redirect: "follow" });
-    if (!response.ok) return [];
-    return parseRobots(await response.text());
-  } catch {
-    return [];
+    const response = await fetch(new URL("/robots.txt", origin), {
+      redirect: "follow",
+      headers: userAgent ? { "User-Agent": userAgent } : {},
+    });
+    if (response.status >= 500) return { groups: DISALLOW_ALL, status: `unreachable (HTTP ${response.status})` };
+    if (!response.ok) return { groups: [], status: `none (HTTP ${response.status})` };
+    return { groups: parseRobots(await response.text()), status: "read" };
+  } catch (error) {
+    return { groups: DISALLOW_ALL, status: `unreachable (${error.cause?.code || error.message})` };
   }
 }
