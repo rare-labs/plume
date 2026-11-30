@@ -14,6 +14,7 @@ const { title = "Plume" } = Astro.props;
         <strong>Plume</strong>
       </a>
       <nav>
+        <div id="account"></div>
         <div class="seg">
           <button type="button" data-lang="en">EN</button>
           <button type="button" data-lang="fr">FR</button>
@@ -29,6 +30,8 @@ const { title = "Plume" } = Astro.props;
 </Base>
 <script>
   import { boot } from "../scripts/map";
+  import { bootAccount } from "../scripts/account";
   import results from "../../data/public/results.json";
   boot(results);
+  bootAccount();
 </script>

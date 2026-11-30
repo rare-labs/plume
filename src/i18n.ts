@@ -2,6 +2,8 @@ export type Lang = "en" | "fr";
 
 export const copy = {
   en: {
+    signIn: "Sign in",
+    signOut: "Sign out",
     why: "Product",
     back: "Back",
     climate: "Climate",
@@ -26,6 +28,8 @@ export const copy = {
     why3: "The total is one year: the weight of a page, multiplied by visits. In Québec the grid is clean and capacity is tight. The waste is still a cost.",
   },
   fr: {
+    signIn: "Connexion",
+    signOut: "Déconnexion",
     why: "Produit",
     back: "Retour",
     climate: "Climat",
