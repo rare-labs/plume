@@ -23,10 +23,9 @@ export function boot(data: PreviewData) {
   let query = "";
   setLang(lang);
 
-  const panelEl = document.querySelector<HTMLElement>("#panel");
+  const panel = document.querySelector<HTMLElement>("#panel") as HTMLElement;
   const mapEl = document.querySelector<HTMLElement>("#map");
-  if (!panelEl || !mapEl) return;
-  const panel: HTMLElement = panelEl;
+  if (!panel || !mapEl) return;
 
   const totalCad = data.sites.reduce((sum, site) => sum + (site.orgCad ?? 0) + (site.visitorCad ?? 0), 0);
 
