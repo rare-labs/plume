@@ -136,6 +136,7 @@ export function boot(data: PreviewData) {
         <button type="button" class="back" data-back>${t(lang, "back")}</button>
         <h1>${site.name}</h1>
         <p class="meta">${site.city}</p>
+        <p class="meta">${serverLine(site, lang)}</p>
         <div class="hero">
           <strong>${formatMeasure(shown)}</strong>
           <span>${unit} ${t(lang, "year")}</span>
@@ -377,6 +378,12 @@ function readRoute(): { view: View; selected: string | null; lead: Lead } {
   const match = path.match(/^\/sites\/([^/]+)/);
   if (match) return { view: "site", selected: decodeURIComponent(match[1]), lead };
   return { view: "list", selected: null, lead };
+}
+
+function serverLine(site: PreviewSite, lang: Lang): string {
+  const country = site.hosting === "quebec" ? "Canada" : t(lang, "notDisclosed");
+  const sep = lang === "fr" ? " : " : ": ";
+  return `${t(lang, "server")}${sep}${country}`;
 }
 
 function gradeClass(grade: string | null): string {
