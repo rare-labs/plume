@@ -35,7 +35,8 @@ const { title = "Plume" } = Astro.props;
 <script>
   import { boot } from "../scripts/map";
   import { bootAccount } from "../scripts/account";
+  import type { PreviewData } from "../data/preview";
   import results from "../../data/public/results.json";
-  boot(results);
+  boot(results as PreviewData);
   bootAccount();
 </script>
