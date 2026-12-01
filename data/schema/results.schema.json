@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://plume-overload8.vercel.app/schema/results.schema.v2.json",
-  "title": "Plume public results, schema 2",
+  "$id": "https://plume-overload8.vercel.app/schema/results.schema.v2.1.json",
+  "title": "Plume public results, schema 2.1",
   "$comment": "Every number is a { value, status, source } object. A bare number anywhere is invalid: objects are closed (additionalProperties false) and scripts/validate-schemas.mjs also rejects any number outside a labelled value.",
   "type": "object",
   "additionalProperties": false,
@@ -17,7 +17,7 @@
     "sites"
   ],
   "properties": {
-    "schemaVersion": { "const": "2.0.0" },
+    "schemaVersion": { "const": "2.1.0" },
     "product": { "type": "string" },
     "edition": { "type": "string" },
     "protocol": { "$ref": "#/definitions/protocol" },
@@ -119,6 +119,48 @@
         }
       ]
     },
+    "avoidable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "lhBytes", "share", "reliable", "yearlyKwh", "yearlyTonnes", "pages"],
+      "properties": {
+        "bytes": { "$ref": "#/definitions/count" },
+        "lhBytes": { "$ref": "#/definitions/count" },
+        "share": { "$ref": "#/definitions/number" },
+        "reliable": { "type": "boolean" },
+        "yearlyKwh": { "$ref": "#/definitions/number" },
+        "yearlyTonnes": { "$ref": "#/definitions/number" },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "wastedBytes", "totalBytes"],
+            "properties": {
+              "url": { "type": "string", "minLength": 1 },
+              "wastedBytes": { "$ref": "#/definitions/count" },
+              "totalBytes": { "$ref": "#/definitions/count" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "type": "object", "properties": { "reliable": { "const": true } }, "required": ["reliable"] },
+          "then": {
+            "type": "object",
+            "properties": { "share": { "type": "object", "properties": { "value": { "type": "number" } } } }
+          }
+        },
+        {
+          "if": { "type": "object", "properties": { "reliable": { "const": false } }, "required": ["reliable"] },
+          "then": {
+            "type": "object",
+            "properties": { "share": { "type": "object", "properties": { "value": { "type": "null" } } } }
+          }
+        }
+      ]
+    },
     "profile": {
       "type": "object",
       "additionalProperties": false,
@@ -158,7 +200,8 @@
         "bytesHome",
         "pageCount",
         "cruxRank",
-        "visitsPerMonth"
+        "visitsPerMonth",
+        "avoidable"
       ],
       "properties": {
         "slug": { "type": "string" },
@@ -183,6 +226,7 @@
         "pageCount": { "$ref": "#/definitions/count" },
         "cruxRank": { "$ref": "#/definitions/count" },
         "visitsPerMonth": { "$ref": "#/definitions/number" },
+        "avoidable": { "$ref": "#/definitions/avoidable" },
         "protocol": { "$ref": "#/definitions/protocol" },
         "profiles": {
           "type": "object",

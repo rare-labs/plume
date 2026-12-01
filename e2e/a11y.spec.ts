@@ -13,6 +13,10 @@ const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
     path: "/sites/bombardier",
     ready: (page) => expect(page.locator("#panel h1")).toHaveText("Bombardier"),
   },
+  {
+    path: "/methods",
+    ready: (page) => expect(page.locator("#panel h1")).toHaveText("Method"),
+  },
 ];
 
 const keyOf = (finding: Pick<Finding, "page" | "rule" | "target">) =>

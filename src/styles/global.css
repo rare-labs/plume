@@ -5,8 +5,8 @@
 :root {
   --ink: #16181d;
   --ink-2: #3b3f47;
-  --muted: #6b707a;
-  --faint: #9aa0a9;
+  --muted: #5e636c;
+  --faint: #686d76;
   --line: #e7e8eb;
   --line-2: #f0f1f3;
   --paper: #ffffff;
@@ -404,9 +404,6 @@ button {
   margin-top: 3px;
   font-size: 11px;
   color: var(--faint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .equiv {
   margin: 10px 2px 0;
@@ -516,6 +513,10 @@ button {
   background: var(--faint);
 }
 .value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -525,6 +526,64 @@ button {
   font-weight: 400;
   color: var(--faint);
   font-size: 12px;
+}
+.avoid {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+abbr.status,
+span.status {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--wash);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: lowercase;
+  cursor: help;
+  vertical-align: 1px;
+}
+.kpi-label .status,
+.equiv .status {
+  margin-left: 4px;
+}
+.kpi strong.phrase {
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  white-space: normal;
+}
+.status-legend {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.status-legend p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.status-legend .status {
+  cursor: default;
+}
+.body a {
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+.facts dd .status {
+  font-weight: 600;
 }
 .empty {
   padding: 16px 8px;

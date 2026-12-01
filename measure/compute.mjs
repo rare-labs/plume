@@ -9,10 +9,21 @@ import {
   annualFromMedian,
   median,
 } from "./model.mjs";
+import { summarizeAvoidable } from "./avoidable.mjs";
 import { PROTOCOL, RANK_PROFILE, isSplit } from "./protocol.mjs";
 import { labelResults, reasonFor } from "./labels.mjs";
 
+function readLighthouse() {
+  try {
+    return JSON.parse(readFileSync(new URL("../data/raw/lighthouse-plv1.json", import.meta.url), "utf8"));
+  } catch {
+    return { sites: [] };
+  }
+}
+
 const crawl = JSON.parse(readFileSync(new URL("../data/raw/crawl-plv1.json", import.meta.url), "utf8"));
+const lighthouseRun = readLighthouse();
+const lighthouseBySlug = new Map((lighthouseRun.sites ?? []).map((site) => [site.slug, site]));
 if (crawl.protocol !== PROTOCOL) throw new Error(`raw crawl is ${crawl.protocol}, expected ${PROTOCOL}`);
 
 const round = (value) => (value == null ? null : Math.round(value));
@@ -65,6 +76,13 @@ const sites = crawl.sites.map((site) => {
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,
     profiles,
+    avoidable: summarizeAvoidable(
+      lighthouseBySlug.get(site.slug),
+      medianBytes,
+      site.cruxRank,
+      site.hosting,
+      lighthouseRun.savedAt,
+    ),
   };
 });
 

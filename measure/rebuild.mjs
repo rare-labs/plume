@@ -6,4 +6,6 @@ function run(command, args) {
 }
 
 run("node", ["measure/crawl.mjs", ...process.argv.slice(2)]);
+const site = process.argv.filter((arg) => arg.startsWith("--site="));
+run("node", ["measure/lighthouse.mjs", ...site]);
 run("node", ["measure/compute.mjs"]);

@@ -73,7 +73,7 @@ Example: hopper.com/deals/flights (December 2026) shows "Rare deals from Washing
 
 ## Measured, modelled, assumed
 
-Every number in `data/public/results.json` (schema 2.0.0) is an object `{ value, status, source }`. A bare number is invalid: `npm run schema` rejects it, and so does the CI `schema` job.
+Every number in `data/public/results.json` (schema 2.1.0) is an object `{ value, status, source }`. A bare number is invalid: `npm run schema` rejects it, and so does the CI `schema` job.
 
 - **measured**: read directly by PLv1 or another instrument. Page bytes (desktop and mobile medians, media bytes, spread, passes, page counts), the CrUX popularity rank, hosting when the IP resolves to a known Québec host or a known CDN, and the site and measured counts.
 - **modelled**: computed from measured values by a model. Energy (CO2.js Sustainable Web Design v4), carbon (that energy × Québec grid 41 g/kWh), dollar costs, grades, monthly visits (from the CrUX rank), and the house and solar-panel comparisons.
@@ -81,7 +81,34 @@ Every number in `data/public/results.json` (schema 2.0.0) is an object `{ value,
 
 Hosting we cannot identify stays `unknown` with status `assumed`; it is never shown as a CDN in the data. An organization we could not measure has `bytesMedian.value` null and a `reason` (for example a bot wall, or every page below the minimum size).
 
-The public site reads only `.value` and looks the same as before the labels were added.
+The public site shows the status next to the number.
+
+## Avoidable share
+
+A second pass asks Lighthouse which bytes of each page it already marks as waste. Lighthouse 13 renamed those checks and dropped the ids below, so this pass stays on Lighthouse 12.8.2, where the ids still exist. The site's own Lighthouse CI job is a separate tool and stays on the version pinned for that job.
+
+The pass uses the rank profile (`desktop`: the viewport in `PROFILES.desktop`), Chrome DevTools network emulation set so throughput and latency match `NETWORK` (the conversion is tested: Lighthouse stores kilobits per second, then multiplies by 1024 / 8), no CPU slowdown, the PlumeBot user agent, and a hard stop at `END_OF_LOAD.hardCapMs` (30 seconds) through Lighthouse's `maxWaitForLoad`. When DevTools throttling is on, Lighthouse raises its quiet window to 5.25 seconds. That is longer than `END_OF_LOAD.quietMs` (2 seconds), and this pass does not scroll the way PLv1 does. Those two differences are why a Lighthouse total and a PLv1 total can disagree.
+
+For each page URL, avoidable bytes are the sum of `wastedBytes` on the top-level items of these audits. Nested sub-items are not added again:
+
+- `unused-javascript`
+- `unused-css-rules`
+- `modern-image-formats`
+- `uses-optimized-images`
+- `uses-responsive-images`
+- `offscreen-images`
+- `efficient-animated-content`
+- `uses-text-compression`
+- `duplicated-javascript`
+- `legacy-javascript`
+
+The Lighthouse total for that URL is the `total-byte-weight` audit. A page under `MIN_PAGE_BYTES`, a failed run, or a bot-wall challenge is left out. The same response can appear in more than one audit, so the sum can count some bytes more than once. When the sum is larger than that page's total byte weight, the published figure is the total: a page cannot avoid more bytes than it transferred.
+
+The organization's avoidable bytes are the median of the page sums. Its Lighthouse total is the median of the page totals. The share is that avoidable median divided by the published PLv1 desktop median (`bytesMedian`). If the absolute gap between the two medians is more than 20 % of the PLv1 median, `reliable` is false and the share is null: the public page says the share is not yet reliable instead of printing a percentage. A page that keeps loading past what the two tools treat as "done", such as Radio-Canada, is where this is expected.
+
+The estimated yearly impact is the avoidable median multiplied by the same CrUX visit scenario and the same CO2.js 0.19.0 Sustainable Web Design v4 model as the rest of the result (Québec grid, 41 g/kWh). It is labelled an estimate and shown to 2 significant figures. The full-precision value stays in `results.json`.
+
+The basket is chosen the same way as PLv1: the homepage, then up to four pages from the navigation and the sitemap, after robots.txt. Each kept URL and its two byte counts are published under `avoidable.pages`, so the median can be checked from the public file.
 
 ## PlumeBot
 
