@@ -10,6 +10,7 @@ import {
   combinePassAudits,
   findingsFromAudit,
   grokModel,
+  normalizeResourceUrl,
   renderFixReport,
   withGrokNarrative,
 } from "../measure/fix-report.mjs";
@@ -221,6 +222,54 @@ describe("fix report", () => {
     assert.match(text, /Median of 3 navigations/);
     assert.match(line("once.js"), /fewer than 2 passes/);
     assert.equal(line("often.js").includes("fewer than 2 passes"), false);
+  });
+
+  it("treats two gtm tokens on the same tag as one resource", () => {
+    const token = (gtm) => `https://www.googletagmanager.com/gtag/js?id=AW-949427785&l=dataLayerQueue&cx=c&gtm=${gtm}`;
+    const kept = "https://www.googletagmanager.com/gtag/js?cx=c&id=AW-949427785&l=dataLayerQueue";
+    assert.equal(normalizeResourceUrl(token("4e6bh1")), kept);
+    assert.equal(normalizeResourceUrl(token("4e6bi0h2")), kept);
+    assert.equal(
+      normalizeResourceUrl("https://connect.facebook.net/en_US/fbevents.js?v=2.9.441"),
+      "https://connect.facebook.net/en_US/fbevents.js?v=2.9.441",
+    );
+    assert.equal(normalizeResourceUrl("https://cdn.example/app.js?v=abf59d23deadbeef"), "https://cdn.example/app.js");
+    assert.equal(normalizeResourceUrl("https://cdn.example/app.js?cb=1&_=1700000000"), "https://cdn.example/app.js");
+    assert.equal(
+      normalizeResourceUrl("https://www.statsradio.com/js/RadioAnalytics.js?ts=1796107966360"),
+      "https://www.statsradio.com/js/RadioAnalytics.js",
+    );
+    assert.equal(
+      normalizeResourceUrl("https://ici.radio-canada.ca/widget.js?bust=2.02611251e%2B07"),
+      "https://ici.radio-canada.ca/widget.js",
+    );
+
+    const gtag = (gtm, bytes) => ({
+      "unused-javascript": { details: { items: [item(token(gtm), bytes)] } },
+      "total-byte-weight": { numericValue: 2_000_000, details: { items: [] } },
+    });
+    const combined = combinePassAudits([gtag("4e6bh1", 40_000), gtag("4e6bi0h2", 42_000), gtag("4e6bh1", 44_000)]);
+    const report = buildFixReport({ slug: "radio-canada", pageUrl, audits: combined, published, passCount: 3 });
+    const rows = report.fixes.filter((entry) => entry.url.includes("gtag/js"));
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].url, kept);
+    assert.equal(rows[0].passes, 3);
+    assert.equal(rows[0].bytes.value, 42_000);
+    assert.equal(report.overlap.lineItemSum, 42_000);
+    assert.equal(report.impact.basisBytes.value, 42_000);
+
+    const single = buildFixReport({
+      slug: "radio-canada",
+      pageUrl,
+      audits: {
+        "unused-javascript": { details: { items: [item(token("4e6bh1"), 40_308), item(token("4e6bi0h2"), 42_620)] } },
+        "total-byte-weight": { numericValue: 2_000_000, details: { items: [] } },
+      },
+      published,
+    });
+    assert.equal(single.fixes.filter((entry) => entry.url.includes("gtag/js")).length, 1);
+    assert.equal(single.impact.basisBytes.value, 42_620);
+    assert.equal(single.overlap.lineItemSum, 42_620);
   });
 
   it("covers the audits the spike asked for", () => {

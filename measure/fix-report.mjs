@@ -55,11 +55,78 @@ function bytesOf(item, key) {
   return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
 }
 
+/** Query names that change between loads and do not identify the resource. */
+const VOLATILE_QUERY = new Set(["gtm", "cb", "_", "ts", "timestamp", "bust", "cachebust"]);
+
+function isHashToken(value) {
+  return /^[a-f0-9]{8,}$/i.test(value);
+}
+
+function isTimestamp(value) {
+  if (/^\d{13}$/.test(value)) return true;
+  if (/^\d+(?:\.\d+)?e[+-]\d+$/i.test(value)) return true;
+  if (/^\d{10}$/.test(value)) {
+    const seconds = Number(value);
+    return seconds >= 1_000_000_000 && seconds <= 2_000_000_000;
+  }
+  return false;
+}
+
+/**
+ * One identity for a resource across passes. Drops `gtm`, `cb`, `_`, a `v` value that is a hex hash,
+ * and timestamp query values. `id` and a dotted version such as `v=2.9.441` stay.
+ */
+export function normalizeResourceUrl(url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return url;
+  const kept = [];
+  for (const [key, value] of parsed.searchParams) {
+    const name = key.toLowerCase();
+    if (VOLATILE_QUERY.has(name)) continue;
+    if (name === "v" && isHashToken(value)) continue;
+    if (name !== "id" && isTimestamp(value)) continue;
+    kept.push([key, value]);
+  }
+  kept.sort((a, b) => (a[0] === b[0] ? a[1].localeCompare(b[1]) : a[0].localeCompare(b[0])));
+  parsed.search = "";
+  for (const [key, value] of kept) parsed.searchParams.append(key, value);
+  return parsed.toString();
+}
+
+/** Same normalized URL inside one audit is one resource. The larger byte figure is kept. */
+function collapseItems(items) {
+  const byUrl = new Map();
+  for (const item of items ?? []) {
+    if (!item || typeof item.url !== "string" || !item.url) continue;
+    const url = normalizeResourceUrl(item.url);
+    const current = byUrl.get(url);
+    if (!current) {
+      byUrl.set(url, { ...item, url });
+      continue;
+    }
+    const wasted = bytesOf(item, "wastedBytes");
+    const currentWasted = bytesOf(current, "wastedBytes");
+    if (wasted != null && (currentWasted == null || wasted > currentWasted)) current.wastedBytes = item.wastedBytes;
+    const total = bytesOf(item, "totalBytes");
+    const currentTotal = bytesOf(current, "totalBytes");
+    if (total != null && (currentTotal == null || total > currentTotal)) current.totalBytes = item.totalBytes;
+    if (Number.isInteger(item.passes)) {
+      current.passes = Number.isInteger(current.passes) ? Math.max(current.passes, item.passes) : item.passes;
+    }
+  }
+  return [...byUrl.values()];
+}
+
 /** Top-level audit items only. Nested sub-items are a breakdown of the same response and are not added. */
 export function findingsFromAudit(auditId, audit, pageUrl) {
   const spec = FIX_AUDITS.find((entry) => entry.id === auditId);
   if (!spec) return [];
-  const items = audit?.details?.items ?? [];
+  const items = collapseItems(audit?.details?.items);
   const findings = [];
   for (const item of items) {
     if (!item || typeof item !== "object" || typeof item.url !== "string" || !item.url) continue;
@@ -91,7 +158,7 @@ export function findingsFromAudit(auditId, audit, pageUrl) {
 }
 
 export function largestResources(audit, limit = 10) {
-  const items = audit?.details?.items ?? [];
+  const items = collapseItems(audit?.details?.items);
   return items
     .filter((item) => item && typeof item.url === "string" && bytesOf(item, "totalBytes") != null)
     .map((item) => ({
@@ -127,12 +194,13 @@ function seenInPass(items) {
   const inPass = new Map();
   for (const item of items ?? []) {
     if (!item || typeof item.url !== "string" || !item.url) continue;
-    const slot = inPass.get(item.url) ?? { wasted: null, total: null };
+    const url = normalizeResourceUrl(item.url);
+    const slot = inPass.get(url) ?? { wasted: null, total: null };
     const wasted = bytesOf(item, "wastedBytes");
     const total = bytesOf(item, "totalBytes");
     if (wasted != null) slot.wasted = slot.wasted == null ? wasted : Math.max(slot.wasted, wasted);
     if (total != null) slot.total = slot.total == null ? total : Math.max(slot.total, total);
-    inPass.set(item.url, slot);
+    inPass.set(url, slot);
   }
   return inPass;
 }
