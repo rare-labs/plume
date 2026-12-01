@@ -1,11 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
 import "../styles/global.css";
+import results from "../../data/public/results.json";
+import { publicData, statusBook } from "../data/results";
 
 interface Props {
   title?: string;
 }
 const { title = "Plume" } = Astro.props;
+const data = publicData(results);
+const statuses = statusBook(results);
 ---
 
 <Base title={title}>
@@ -39,11 +43,15 @@ const { title = "Plume" } = Astro.props;
     </div>
   </div>
 </Base>
+<script define:vars={{ data, statuses }}>
+  window.__plume = { data, statuses };
+</script>
 <script>
   import { boot } from "../scripts/map";
   import { bootAccount } from "../scripts/account";
-  import { publicData, statusBook } from "../data/results";
-  import results from "../../data/public/results.json";
-  boot(publicData(results), statusBook(results));
+  const plume = (
+    window as unknown as { __plume: { data: Parameters<typeof boot>[0]; statuses: Parameters<typeof boot>[1] } }
+  ).__plume;
+  boot(plume.data, plume.statuses);
   bootAccount();
 </script>

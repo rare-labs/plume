@@ -25,7 +25,13 @@ export function unwrap(input: unknown): unknown {
 }
 
 export function publicData(results: unknown): PreviewData {
-  return unwrap(results) as PreviewData;
+  const data = unwrap(results) as PreviewData & {
+    method?: unknown;
+    sites: Array<{ reason?: unknown }>;
+  };
+  delete data.method;
+  for (const site of data.sites ?? []) delete site.reason;
+  return data;
 }
 
 export type StatusBook = {

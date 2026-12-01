@@ -305,20 +305,6 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
   }
 
   function whyPanel() {
-    const unreliable = data.sites
-      .filter((site) => {
-        const block = (site as MeasuredSite).avoidable;
-        return block && block.bytes != null && !block.reliable;
-      })
-      .map((site) => escapeText(site.name));
-    const sections: [string, string][] = [
-      [t(lang, "methodsHow"), t(lang, "methodsHowBody")],
-      [t(lang, "methodsCounts"), t(lang, "methodsCountsBody")],
-      [t(lang, "methodsBot"), t(lang, "methodsBotBody")],
-      [t(lang, "methodsSources"), t(lang, "methodsSourcesBody")],
-      [t(lang, "methodsLabels"), t(lang, "methodsLabelsBody")],
-      [t(lang, "methodsLimits"), t(lang, "methodsLimitsBody")],
-    ];
     return `
       <div class="panel-body">
         <button type="button" class="back" data-back>
@@ -328,22 +314,9 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
         <header class="site-head">
           <h1>${t(lang, "why")}</h1>
         </header>
-        ${sections
-          .map(
-            ([title, body]) =>
-              `<h2 class="section">${title}</h2><p class="body">${body}</p>${
-                title === t(lang, "methodsLimits") && unreliable.length
-                  ? `<p class="body">${t(lang, "methodsUnreliable")} ${unreliable.join(", ")}.</p>`
-                  : ""
-              }${
-                title === t(lang, "methodsBot")
-                  ? `<p class="body"><a href="https://github.com/rare-labs/plume/issues">${t(lang, "methodsContact")}</a></p>`
-                  : ""
-              }`,
-          )
-          .join("")}
-        <h2 class="section">${t(lang, "methodsTechnical")}</h2>
-        <p class="body"><a href="https://github.com/rare-labs/plume/blob/main/METHODS.md">${t(lang, "methodsDoc")}</a></p>
+        <p class="body">${t(lang, "methodsLead")}</p>
+        <p class="body">${t(lang, "methodsPrivate")}</p>
+        <p class="body"><a href="https://github.com/rare-labs/plume/issues">${t(lang, "methodsContact")}</a></p>
         ${legend()}
       </div>
       ${footer()}`;
@@ -605,8 +578,4 @@ function gradeColor(grade: string | null): string {
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}
-
-function escapeText(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
