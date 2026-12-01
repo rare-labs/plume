@@ -57,6 +57,8 @@ export const copy = {
     avoidableShort: "avoidable",
     shareOf: "of the median page",
     methodsLead: "Plume publishes the electricity, money and carbon of these organizations' websites.",
+    methodsScope:
+      "The Québec grid factor and the world average both count the whole life of the plants. They come from two published sources. Neither is the inventory figure for what a plant emits only while it runs.",
     methodsPrivate: "How those figures are produced is not published.",
     methodsContact: "Write to the project",
   },
@@ -116,6 +118,8 @@ export const copy = {
     avoidableShort: "évitable",
     shareOf: "de la page médiane",
     methodsLead: "Plume publie l'électricité, l'argent et le carbone des sites de ces organisations.",
+    methodsScope:
+      "Le facteur du réseau québécois et la moyenne mondiale comptent tous les deux toute la vie des centrales. Ils viennent de deux sources publiées. Ni l'un ni l'autre n'est le chiffre d'inventaire de ce qu'une centrale émet seulement pendant qu'elle tourne.",
     methodsPrivate: "La façon de produire ces chiffres n'est pas publiée.",
     methodsContact: "Écrire au projet",
   },

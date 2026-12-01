@@ -22,6 +22,13 @@ test.describe("methods", () => {
     const panel = page.locator("#panel");
     await expect(panel.getByRole("heading", { level: 1, name: "Method" })).toBeVisible();
     await expect(panel).toContainText("not published");
+    await expect(panel).toContainText("whole life of the plants");
+    await expect(panel).not.toContainText("g/kWh");
+    await expect(panel).not.toContainText("494");
+    await page.locator('header [data-lang="fr"]').click();
+    await expect(panel).toContainText("toute la vie des centrales");
+    await expect(panel).not.toContainText("g/kWh");
+    await page.locator('header [data-lang="en"]').click();
     await expect(panel).not.toContainText("PlumeBot");
     await expect(panel).not.toContainText("robots.txt");
     await expect(panel).not.toContainText("Lighthouse");

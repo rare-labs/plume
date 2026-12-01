@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { deviceIntensity, VISITOR_REGION } from "./grid.mjs";
 import {
   ANCHOR_RANK,
   ANCHOR_VISITS_PER_MONTH,
@@ -127,7 +128,7 @@ const results = {
     compare:
       "Median transferred bytes across the homepage and a small basket of interior pages (PLv1 desktop, see METHODS.md), multiplied by a visit scenario set by the origin's CrUX Canada rank.",
     quebecGridGPerKwh: QUEBEC_GRID,
-    quebecGridSource: "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
+    quebecGridSource: deviceIntensity(VISITOR_REGION).source,
     anchorRank: ANCHOR_RANK,
     anchorVisitsPerMonth: ANCHOR_VISITS_PER_MONTH,
     crux: "Chrome UX Report, Canada, October 2026, Internet Health Report country list",

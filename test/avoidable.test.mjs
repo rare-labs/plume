@@ -182,7 +182,7 @@ test("avoidable numbers keep a measured or modelled status", () => {
   assert.equal(labelled.share.status, "modelled");
   assert.equal(labelled.share.value, 0.2);
   assert.equal(labelled.yearlyTonnes.status, "modelled");
-  assert.match(labelled.yearlyTonnes.source, /41 g\/kWh/);
+  assert.match(labelled.yearlyTonnes.source, /41 gCO2eq\/kWh, Electricity Maps 2025 zone CA-QC/);
   assert.match(labelled.yearlyTonnes.source, /Estimate/);
   assert.equal(labelled.pages[0].wastedBytes.status, "measured");
 

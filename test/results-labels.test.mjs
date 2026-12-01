@@ -59,7 +59,13 @@ test("measured bytes, modelled carbon, assumed defaults", () => {
   assert.equal(radio.bytesMedian.status, "measured");
   assert.equal(radio.mwh.status, "modelled");
   assert.equal(radio.tonnes.status, "modelled");
-  assert.match(radio.tonnes.source, /CO2\.js 0\.19\.0, Sustainable Web Design v4.*41 g\/kWh/);
+  assert.match(
+    radio.tonnes.source,
+    /CO2\.js 0\.19\.0, Sustainable Web Design v4.*41 gCO2eq\/kWh, Electricity Maps 2025 zone CA-QC/,
+  );
+  assert.equal(results.method.quebecGridGPerKwh.value, 41);
+  assert.match(results.method.quebecGridGPerKwh.source, /life-cycle/);
+  assert.equal(results.method.quebecGridGPerKwh.status, "measured");
   assert.equal(results.method.anchorVisitsPerMonth.status, "assumed");
 });
 

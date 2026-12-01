@@ -1,4 +1,5 @@
 import { emptyAvoidable } from "./avoidable.mjs";
+import { deviceIntensity, VISITOR_REGION } from "./grid.mjs";
 import {
   ANCHOR_RANK,
   ANCHOR_VISITS_PER_MONTH,
@@ -11,7 +12,7 @@ import {
 export const RESULTS_SCHEMA_VERSION = "2.1.0";
 export const STATUSES = ["measured", "modelled", "assumed"];
 
-const CARBON_MODEL = `CO2.js ${CO2JS_VERSION}, Sustainable Web Design v4, device on the Québec grid (${QUEBEC_GRID} g/kWh)`;
+const CARBON_MODEL = `CO2.js ${CO2JS_VERSION}, Sustainable Web Design v4, device on the Québec lifecycle grid (${QUEBEC_GRID} gCO2eq/kWh, Electricity Maps 2025 zone CA-QC)`;
 const VISITS = `Visit scenario from the CrUX Canada rank: rank ${ANCHOR_RANK} = ${ANCHOR_VISITS_PER_MONTH} visits/month, scaled by 1/rank`;
 
 export const SOURCES = {
@@ -31,7 +32,8 @@ export const SOURCES = {
   corridor: "Hand-placed corridor centre",
   hostingQuebec: "Server confirmed in Québec and no CDN in the response headers",
   hostingCdn: "CDN found in the homepage response headers",
-  hostingUnknown: "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre",
+  hostingUnknown:
+    "No declared server region. An IP geolocation of the origin or of a CDN edge is not one. The data centre uses the global grid, 494 g/kWh.",
   houses: `Total electricity ÷ ${HOUSE_SPACE_HEAT_KWH} kWh, one Québec house's yearly space heating`,
   panels: `Total electricity ÷ ${PANEL_KWH} kWh, one solar panel's yearly output in Québec`,
   count: "Count of organizations in data/sites.json",
@@ -42,9 +44,8 @@ export const SOURCES = {
     "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1",
   avoidableShare:
     "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%.",
-  avoidableYear:
-    "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate.",
-  grid: "Electricity Maps 2025 yearly average, zone CA-QC, shipped in CO2.js",
+  avoidableYear: `Avoidable bytes × the CrUX visit scenario × ${CARBON_MODEL}. Estimate.`,
+  grid: deviceIntensity(VISITOR_REGION).source,
   anchor: "Plume visit scenario anchor",
 };
 
@@ -141,7 +142,7 @@ export function labelResults(plain, { protocol = null, reasons = {} } = {}) {
     method: {
       co2js: plain.method.co2js,
       compare: plain.method.compare,
-      quebecGridGPerKwh: modelled(plain.method.quebecGridGPerKwh, SOURCES.grid),
+      quebecGridGPerKwh: labelled(plain.method.quebecGridGPerKwh, deviceIntensity(VISITOR_REGION).status, SOURCES.grid),
       quebecGridSource: plain.method.quebecGridSource,
       anchorRank: assumed(plain.method.anchorRank, SOURCES.anchor),
       anchorVisitsPerMonth: assumed(plain.method.anchorVisitsPerMonth, SOURCES.anchor),

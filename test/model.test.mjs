@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { QUEBEC_GRID, assessPage, median, visitsPerMonth } from "../measure/model.mjs";
 
-test("Québec intensity comes from CO2.js Electricity Maps 2025", () => {
+test("Québec intensity is the Electricity Maps 2025 lifecycle factor", () => {
   assert.equal(QUEBEC_GRID, 41);
 });
 
