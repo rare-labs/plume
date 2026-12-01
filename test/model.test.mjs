@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { QUEBEC_GRID, assessPage, median, visitsPerMonth } from "../measure/model.mjs";
 
-test("Québec intensity is the inventory consumption factor, not Electricity Maps", () => {
-  assert.equal(QUEBEC_GRID, 1.9);
+test("Québec intensity is the Electricity Maps 2025 lifecycle factor", () => {
+  assert.equal(QUEBEC_GRID, 41);
 });
 
 test("CrUX rank weights a top-1000 origin at the anchor and a top-5000 origin at one fifth", () => {

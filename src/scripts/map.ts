@@ -315,6 +315,7 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
           <h1>${t(lang, "why")}</h1>
         </header>
         <p class="body">${t(lang, "methodsLead")}</p>
+        <p class="body">${t(lang, "methodsScope")}</p>
         <p class="body">${t(lang, "methodsPrivate")}</p>
         <p class="body"><a href="https://github.com/rare-labs/plume/issues">${t(lang, "methodsContact")}</a></p>
         ${legend()}

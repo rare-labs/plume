@@ -5,6 +5,8 @@
   "preliminary": true,
   "unit": "g CO2 eq/kWh electricity consumed",
   "url": "https://publications.gc.ca/collections/collection_2025/eccc/En81-4-2023-3-eng.pdf",
+  "scope": "direct",
+  "quebecNote": "CA-QC is not taken from this inventory. Québec uses the Electricity Maps lifecycle yearly average for calendar year 2025, read in measure/grid.mjs from CO2.js.",
   "regions": [
     { "code": "CA", "name": "Canada", "table": "A13–1", "value": 110, "status": "measured" },
     { "code": "CA-NL", "name": "Newfoundland and Labrador", "table": "A13–2", "value": 17, "status": "measured" },
@@ -18,7 +20,6 @@
     },
     { "code": "CA-NS", "name": "Nova Scotia", "table": "A13–4", "value": 580, "status": "measured" },
     { "code": "CA-NB", "name": "New Brunswick", "table": "A13–5", "value": 230, "status": "measured" },
-    { "code": "CA-QC", "name": "Québec", "table": "A13–6", "value": 1.9, "status": "measured" },
     { "code": "CA-ON", "name": "Ontario", "table": "A13–7", "value": 59, "status": "measured" },
     { "code": "CA-MB", "name": "Manitoba", "table": "A13–8", "value": 2.5, "status": "measured" },
     { "code": "CA-SK", "name": "Saskatchewan", "table": "A13–9", "value": 630, "status": "measured" },

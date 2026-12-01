@@ -12,7 +12,7 @@ import {
 export const RESULTS_SCHEMA_VERSION = "2.1.0";
 export const STATUSES = ["measured", "modelled", "assumed"];
 
-const CARBON_MODEL = `CO2.js ${CO2JS_VERSION}, Sustainable Web Design v4, device on the Québec consumption intensity (${QUEBEC_GRID} g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)`;
+const CARBON_MODEL = `CO2.js ${CO2JS_VERSION}, Sustainable Web Design v4, device on the Québec lifecycle grid (${QUEBEC_GRID} gCO2eq/kWh, Electricity Maps 2025 zone CA-QC)`;
 const VISITS = `Visit scenario from the CrUX Canada rank: rank ${ANCHOR_RANK} = ${ANCHOR_VISITS_PER_MONTH} visits/month, scaled by 1/rank`;
 
 export const SOURCES = {

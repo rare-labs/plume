@@ -116,7 +116,7 @@ test("yearly impact uses the visit scenario and Sustainable Web Design on the Qu
   const impact = yearlyImpact(500_000, 1000, "cdn");
   assert.ok(impact.kwh > 0);
   assert.ok(impact.tonnes > 0);
-  assert.equal(QUEBEC_GRID, 1.9);
+  assert.equal(QUEBEC_GRID, 41);
   const site = summarizeAvoidable(
     { pages: [{ ok: true, url: "https://example.ca/", wastedBytes: 500_000, totalBytes: 1_000_000 }] },
     1_000_000,
@@ -182,7 +182,7 @@ test("avoidable numbers keep a measured or modelled status", () => {
   assert.equal(labelled.share.status, "modelled");
   assert.equal(labelled.share.value, 0.2);
   assert.equal(labelled.yearlyTonnes.status, "modelled");
-  assert.match(labelled.yearlyTonnes.source, /1\.9 g CO2 eq\/kWh/);
+  assert.match(labelled.yearlyTonnes.source, /41 gCO2eq\/kWh, Electricity Maps 2025 zone CA-QC/);
   assert.match(labelled.yearlyTonnes.source, /Estimate/);
   assert.equal(labelled.pages[0].wastedBytes.status, "measured");
 
