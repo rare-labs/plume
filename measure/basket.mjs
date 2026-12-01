@@ -1,8 +1,14 @@
-/** Same-site basket: the homepage, then up to `extraPages` links from the navigation and the sitemap. */
+import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
+import { SAMPLE } from "./protocol.mjs";
 
+const ASSET = /\.(pdf|jpe?g|png|gif|svg|webp|zip|css|js|mjs|mp4|mp3|woff2?|ico|gz)$/i;
+
+/** Same-origin navigation links, in page order. Used only when a site has no sitemap. */
 export function pickLinks(origin, links, limit) {
   const seen = new Set();
   const picked = [];
+  const originUrl = new URL(origin).origin;
   for (const link of links) {
     let url;
     try {
@@ -10,9 +16,9 @@ export function pickLinks(origin, links, limit) {
     } catch {
       continue;
     }
-    if (url.origin !== new URL(origin).origin) continue;
+    if (url.origin !== originUrl) continue;
     if (url.pathname === "/" || seen.has(url.pathname)) continue;
-    if (/\.(pdf|jpg|png|svg|zip|css|js)$/i.test(url.pathname)) continue;
+    if (ASSET.test(url.pathname)) continue;
     seen.add(url.pathname);
     picked.push(url.href);
     if (picked.length >= limit) break;
@@ -20,47 +26,213 @@ export function pickLinks(origin, links, limit) {
   return picked;
 }
 
-export async function sitemapUrls(origin, limit) {
+export function decodeXml(text) {
+  return text
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&apos;", "'");
+}
+
+export function inflateSitemap(bytes) {
+  const buffer = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  if (buffer.length >= 2 && buffer[0] === 0x1f && buffer[1] === 0x8b) return gunzipSync(buffer);
+  return buffer;
+}
+
+/** A sitemap index lists other sitemaps. A urlset lists pages. */
+export function parseSitemapXml(xml) {
+  const text = String(xml).replace(/^\uFEFF/, "");
+  const locs = [...text.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((match) => decodeXml(match[1].trim()));
+  return { kind: /<sitemapindex[\s>]/i.test(text) ? "index" : "urlset", locs };
+}
+
+export function sampleSeed(slug, when = new Date()) {
+  const date = when instanceof Date ? when : new Date(when);
+  if (Number.isNaN(date.getTime())) throw new Error("sample seed needs a date");
+  return `${slug}:${date.toISOString().slice(0, 7)}`;
+}
+
+export function rankKey(seed, value) {
+  return createHash("sha256").update(`${seed}\n${value}`).digest("hex");
+}
+
+/** First path segment, lowercased. `/news/a` and `/News/b` share a section. */
+export function sectionOf(url) {
+  let segment;
   try {
-    const response = await fetch(new URL("/sitemap.xml", origin), { redirect: "follow" });
-    if (!response.ok) return [];
-    const xml = await response.text();
-    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    return locs
-      .filter((loc) => {
-        try {
-          return new URL(loc).origin === new URL(origin).origin && !/\.(pdf|jpg|png|zip)$/i.test(loc);
-        } catch {
-          return false;
-        }
-      })
-      .slice(0, limit);
+    segment = new URL(url).pathname.split("/").filter(Boolean)[0] ?? "";
   } catch {
-    return [];
+    return "";
+  }
+  try {
+    return decodeURIComponent(segment).toLowerCase();
+  } catch {
+    return segment.toLowerCase();
   }
 }
 
+function canonicalPage(raw, base) {
+  let url;
+  try {
+    url = new URL(raw, base);
+  } catch {
+    return null;
+  }
+  url.hash = "";
+  if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, "");
+  return url;
+}
+
 /**
- * @param {(url: string) => void} [onSkip] called when robots.txt rejects a candidate
+ * One URL per section per round. Inside a section, and across sections, order is the seeded hash,
+ * so the same site and month always produce the same basket.
  */
-export async function buildBasket(site, homeLinks, allowed, skipped, extraPages, onSkip) {
-  const inner = [
-    ...pickLinks(site.origin, homeLinks || [], extraPages),
-    ...(await sitemapUrls(site.origin, extraPages)),
-  ];
-  const basket = [{ url: site.url, role: "homepage" }];
-  const seen = new Set([new URL(site.url).pathname]);
-  for (const candidate of inner) {
-    const path = new URL(candidate).pathname;
-    if (seen.has(path)) continue;
-    seen.add(path);
-    if (!allowed(candidate)) {
-      skipped.push(candidate);
-      onSkip?.(candidate);
+export function stratify(urls, seed, limit) {
+  const groups = new Map();
+  for (const url of urls) {
+    const section = sectionOf(url);
+    if (!section) continue;
+    if (!groups.has(section)) groups.set(section, []);
+    groups.get(section).push(url);
+  }
+  for (const list of groups.values()) {
+    list.sort((a, b) => rankKey(seed, a).localeCompare(rankKey(seed, b)) || a.localeCompare(b));
+  }
+  const sections = [...groups.keys()].sort(
+    (a, b) => rankKey(seed, `section\n${a}`).localeCompare(rankKey(seed, `section\n${b}`)) || a.localeCompare(b),
+  );
+  const picked = [];
+  for (let round = 0; picked.length < limit; round += 1) {
+    let grew = false;
+    for (const section of sections) {
+      const url = groups.get(section)[round];
+      if (!url) continue;
+      picked.push({ url, section, role: `section:${section}` });
+      grew = true;
+      if (picked.length >= limit) break;
+    }
+    if (!grew) break;
+  }
+  return picked;
+}
+
+/**
+ * Reads sitemap files, following indexes. `fetchXml(url)` returns the XML text, or null when the
+ * file is missing. Gzip bytes are inflated by the caller before they reach this function.
+ */
+export async function collectSitemapPages(startUrls, fetchXml, limits = SAMPLE) {
+  const seen = new Set();
+  const pages = [];
+  const queue = startUrls.filter(Boolean).map((url) => ({ url, depth: 0 }));
+  while (queue.length && seen.size < limits.maxSitemaps && pages.length < limits.maxCandidates) {
+    const item = queue.shift();
+    if (seen.has(item.url)) continue;
+    seen.add(item.url);
+    let xml;
+    try {
+      xml = await fetchXml(item.url);
+    } catch {
       continue;
     }
-    basket.push({ url: candidate, role: "interior" });
-    if (basket.length > extraPages) break;
+    if (!xml) continue;
+    const parsed = parseSitemapXml(xml);
+    if (parsed.kind === "index") {
+      if (item.depth >= limits.maxDepth) continue;
+      for (const loc of parsed.locs) {
+        const child = canonicalPage(loc, item.url);
+        if (!child || seen.has(child.href)) continue;
+        queue.push({ url: child.href, depth: item.depth + 1 });
+      }
+      continue;
+    }
+    for (const loc of parsed.locs) {
+      const page = canonicalPage(loc, item.url);
+      if (!page) continue;
+      pages.push(page.href);
+      if (pages.length >= limits.maxCandidates) break;
+    }
   }
-  return basket;
+  return pages;
+}
+
+export async function fetchSitemap(url, userAgent) {
+  try {
+    const response = await fetch(url, {
+      redirect: "follow",
+      headers: {
+        ...(userAgent ? { "User-Agent": userAgent } : {}),
+        Accept: "application/xml, text/xml, application/gzip, */*",
+      },
+    });
+    if (!response.ok) return null;
+    return inflateSitemap(Buffer.from(await response.arrayBuffer())).toString("utf8");
+  } catch {
+    return null;
+  }
+}
+
+function pageCandidates(urls, origin, homepage) {
+  const originUrl = new URL(origin).origin;
+  const home = canonicalPage(homepage, origin);
+  const seen = new Set();
+  const out = [];
+  for (const href of urls) {
+    const url = canonicalPage(href, origin);
+    if (!url || url.origin !== originUrl) continue;
+    if (ASSET.test(url.pathname)) continue;
+    if (home && url.href === home.href) continue;
+    if (seen.has(url.href)) continue;
+    seen.add(url.href);
+    out.push(url.href);
+  }
+  return out;
+}
+
+/**
+ * Homepage, then up to `extraPages` interior pages.
+ * Sitemap URLs are sampled with `sampleSeed`. Navigation is the fallback when that sample is empty.
+ * @param {(url: string) => void} [onSkip] called when robots.txt rejects a navigation candidate
+ */
+export async function buildBasket(site, homeLinks, allowed, skipped, extraPages, onSkip, options = {}) {
+  const seed = options.seed ?? sampleSeed(site.slug, options.now ?? new Date());
+  const fetchXml = options.fetchXml ?? ((url) => fetchSitemap(url, options.userAgent));
+  const listed = options.sitemaps ?? [];
+  const starts = listed.length ? listed : [new URL("/sitemap.xml", site.origin).href];
+  const raw = await collectSitemapPages(starts, fetchXml, options.limits ?? SAMPLE);
+  const candidates = pageCandidates(raw, site.origin, site.url);
+  const usable = [];
+  let disallowed = 0;
+  for (const url of candidates) {
+    if (!allowed(url)) {
+      disallowed += 1;
+      continue;
+    }
+    usable.push(url);
+  }
+
+  let source = "sitemap";
+  let picked = [];
+  if (usable.length) {
+    picked = stratify(usable, seed, extraPages);
+  } else {
+    source = "navigation";
+    const links = homeLinks || [];
+    for (const url of pickLinks(site.origin, links, links.length || extraPages)) {
+      if (!allowed(url)) {
+        skipped.push(url);
+        onSkip?.(url);
+        continue;
+      }
+      picked.push({ url, section: sectionOf(url), role: "nav" });
+      if (picked.length >= extraPages) break;
+    }
+  }
+
+  const basket = [
+    { url: site.url, role: "homepage", section: null, seed },
+    ...picked.map((entry) => ({ ...entry, seed })),
+  ];
+  return { basket, seed, source, disallowed };
 }

@@ -38,6 +38,16 @@ export const PASSES = {
 /** A page under this many bytes is a block page or a splash, not the page. */
 export const MIN_PAGE_BYTES = 8_000;
 
+/**
+ * How the interior pages are chosen. The seed is `<slug>:<YYYY-MM>` in UTC, so every nightly run in
+ * one month picks the same pages. The hash is SHA-256 of the seed, a newline, and the URL.
+ */
+export const SAMPLE = {
+  maxSitemaps: 25,
+  maxCandidates: 4000,
+  maxDepth: 3,
+};
+
 export const UA_MODES = ["chrome", "plumebot"];
 export const DEFAULT_UA = "plumebot";
 export const PLUMEBOT_INFO_URL = "https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot";
@@ -144,6 +154,7 @@ export const SNAPSHOT = {
   END_OF_LOAD,
   PASSES,
   MIN_PAGE_BYTES,
+  SAMPLE,
   DEFAULT_UA,
   PLUMEBOT_INFO_URL,
   PLUMEBOT_TOKEN,

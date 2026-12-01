@@ -87,6 +87,7 @@ async function crawlSite(site) {
 
   let home = null;
   let basket = reused;
+  let sampleMeta = reused ? (previousBySlug.get(site.slug)?.sample ?? null) : null;
   if (!basket) {
     if (!allowed(site.url)) {
       log(site, `robots.txt disallows the homepage ${site.url}, site skipped`);
@@ -120,9 +121,18 @@ async function crawlSite(site) {
       save();
       return;
     }
-    basket = await buildBasket(site, home.links, allowed, skipped, extraPages, (url) =>
-      log(site, `robots.txt disallows ${url}, skipped`),
+    const sample = await buildBasket(
+      site,
+      home.links,
+      allowed,
+      skipped,
+      extraPages,
+      (url) => log(site, `robots.txt disallows ${url}, skipped`),
+      { now: startedAt, sitemaps: robots?.sitemaps, userAgent: ua === "plumebot" ? botAgent : undefined },
     );
+    basket = sample.basket;
+    sampleMeta = { seed: sample.seed, source: sample.source, disallowed: sample.disallowed };
+    log(site, `basket ${sample.source} ${sample.seed} (${basket.length} pages)`);
   }
   const pages = [];
   for (const entry of basket) {
@@ -131,7 +141,7 @@ async function crawlSite(site) {
       log(site, `robots.txt disallows ${entry.url}, skipped`);
       continue;
     }
-    const page = { url: entry.url, role: entry.role, profiles: {} };
+    const page = { url: entry.url, role: entry.role, seed: entry.seed ?? sampleMeta?.seed ?? null, profiles: {} };
     for (const profile of profiles) {
       if (profile === "desktop" && entry.role === "homepage" && home) {
         page.profiles.desktop = home;
@@ -147,7 +157,16 @@ async function crawlSite(site) {
   const homeHeaders = (home ?? pages.find((page) => page.role === "homepage")?.profiles.desktop)?.documentHeaders || {};
   const cdn = looksLikeCdn(homeHeaders);
   const hosting = site.confirmedQuebec && !cdn ? "quebec" : cdn ? "cdn" : "unknown";
-  done.set(site.slug, { ...site, hosting, cdn, robots: robots?.status, basket, skipped, pages });
+  done.set(site.slug, {
+    ...site,
+    hosting,
+    cdn,
+    robots: robots?.status,
+    basket,
+    sample: sampleMeta,
+    skipped,
+    pages,
+  });
   save();
 }
 
