@@ -1,3 +1,4 @@
+import results from "../data/public/results.json" with { type: "json" };
 import { expect, test } from "./fixtures";
 
 test.describe("home", () => {
@@ -6,9 +7,12 @@ test.describe("home", () => {
     const rows = page.locator("ol.rows li");
     await expect(rows).toHaveCount(14);
     await expect(page.locator("ol.rows li button.row")).toHaveCount(14);
-    const hydro = page.locator("ol.rows li button.row", { hasText: "Hydro-Québec" });
-    await expect(hydro).toHaveCount(1);
-    await expect(hydro).toContainText("Not measured");
+    for (const site of results.sites) {
+      const row = page.locator("ol.rows li button.row", { hasText: site.name });
+      await expect(row).toHaveCount(1);
+      if (site.bytesMedian.value == null) await expect(row).toContainText("Not measured");
+      else await expect(row).not.toContainText("Not measured");
+    }
   });
 });
 
