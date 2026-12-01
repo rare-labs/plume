@@ -1,0 +1,22 @@
+[
+  {
+    "version": "20261130201024",
+    "name": "measurement_history",
+    "sha256": "9f92dcc5102913bcb5ff2207da2fdd76d9b0ded0fedc98b946f3f8b4eba6d062"
+  },
+  {
+    "version": "20261130201041",
+    "name": "revoke_rls_auto_enable_from_api_roles",
+    "sha256": "aed0f00d1b98af9eb83be2c698a6e004a257e04d268854adb5d9ef9cbb5b3c62"
+  },
+  {
+    "version": "20261130202226",
+    "name": "admin_page_access",
+    "sha256": "41015cee987bd32c2ea0c051a431c337cf3e8e22d6820d01bdbe39b87506caaa"
+  },
+  {
+    "version": "20261130202237",
+    "name": "admin_pages_by_latest_run",
+    "sha256": "7e987842800177d3f49262cadd947feb1283e5df6b15cad8542051f0c192f110"
+  }
+]

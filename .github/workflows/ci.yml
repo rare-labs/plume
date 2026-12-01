@@ -60,6 +60,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run schema
+      - name: migrations match the applied history
+        run: npm run migrations
+        env:
+          # Optional. Without them the check compares against supabase/applied-migrations.json only.
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
 
   build:
     name: build
