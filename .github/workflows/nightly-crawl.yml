@@ -1,0 +1,57 @@
+name: nightly crawl
+
+# 08:00 UTC every day.
+# America/Toronto is UTC−5 in winter and UTC−4 in summer. GitHub cron is UTC and does not follow DST,
+# so this is 3:00 AM EST and 4:00 AM EDT. 08:00 UTC is the winter time on purpose.
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    name: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chrome
+        run: google-chrome --version
+      - name: Plume Page Load v1 crawl
+        run: node measure/nightly.mjs
+        env:
+          PLUME_REGION: github-actions
+          GITHUB_SHA: ${{ github.sha }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Commit the regenerated results.json
+        if: success()
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public/results.json
+          if git diff --cached --quiet; then
+            echo "results.json unchanged"
+            exit 0
+          fi
+          git commit -m "Nightly crawl"
+          git push || echo "Warning: could not push results.json. The artifact still has the regenerated file."
+      - name: Upload the crawl and the regenerated results.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-crawl-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            data/raw/crawl-plv1.json
+            data/public/results.json

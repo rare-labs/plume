@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import {
   ANCHOR_RANK,
   ANCHOR_VISITS_PER_MONTH,
@@ -11,13 +11,25 @@ import {
 } from "./model.mjs";
 import { summarizeAvoidable } from "./avoidable.mjs";
 import { PROTOCOL, RANK_PROFILE, isSplit } from "./protocol.mjs";
+import { carryAvoidable } from "./carry-avoidable.mjs";
 import { labelResults, reasonFor } from "./labels.mjs";
+
+const lighthousePath = new URL("../data/raw/lighthouse-plv1.json", import.meta.url);
+const resultsPath = new URL("../data/public/results.json", import.meta.url);
 
 function readLighthouse() {
   try {
-    return JSON.parse(readFileSync(new URL("../data/raw/lighthouse-plv1.json", import.meta.url), "utf8"));
+    return JSON.parse(readFileSync(lighthousePath, "utf8"));
   } catch {
     return { sites: [] };
+  }
+}
+
+function readPreviousResults() {
+  try {
+    return JSON.parse(readFileSync(resultsPath, "utf8"));
+  } catch {
+    return null;
   }
 }
 
@@ -134,6 +146,10 @@ const results = {
 
 mkdirSync(new URL("../data/public", import.meta.url), { recursive: true });
 const reasons = Object.fromEntries(crawl.sites.map((site) => [site.slug, reasonFor(site)]));
-const labelledResults = labelResults(results, { protocol: PROTOCOL, reasons });
-writeFileSync(new URL("../data/public/results.json", import.meta.url), JSON.stringify(labelledResults, null, 2));
+const labelledResults = carryAvoidable(
+  labelResults(results, { protocol: PROTOCOL, reasons }),
+  readPreviousResults(),
+  existsSync(lighthousePath),
+);
+writeFileSync(resultsPath, JSON.stringify(labelledResults, null, 2));
 console.log(`wrote ${ranked.length}/${sites.length} measured sites, ${totalMwh.toFixed(1)} MWh`);
