@@ -1,0 +1,66 @@
+name: discovery
+
+# 12:00 UTC on the 1st of each month, plus a manual run.
+# The CrUX country file usually appears mid-month, so this run uses the newest file already published.
+on:
+  schedule:
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    name: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chrome
+        run: google-chrome --version
+      - name: Find candidates
+        run: node measure/discovery.mjs
+        env:
+          PLUME_REGION: github-actions
+      - name: Open or update the candidates pull request
+        id: pr
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovery/candidates-*.json data/discovery/candidates-*.md
+          if git diff --cached --quiet; then
+            echo "candidates unchanged"
+            exit 0
+          fi
+          month=$(node --input-type=module -e "import {readdirSync} from 'node:fs'; const name=readdirSync('data/discovery').filter(n=>/^candidates-\d{4}-\d{2}\.json$/.test(n)).sort().at(-1); if(!name) process.exit(1); process.stdout.write(name.slice('candidates-'.length, -'.json'.length))")
+          branch="discovery/candidates-${month}"
+          git checkout -B "$branch"
+          git commit -m "Discovery candidates ${month}"
+          git push --force-with-lease -u origin HEAD
+          if gh pr view "$branch" --json url >/dev/null 2>&1; then
+            gh pr edit "$branch" --title "Discovery candidates ${month}" --body-file "data/discovery/candidates-${month}.md"
+          else
+            gh pr create --base main --head "$branch" --title "Discovery candidates ${month}" --body-file "data/discovery/candidates-${month}.md"
+          fi
+      - name: Upload the candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 90
+          path: |
+            data/discovery/candidates-*.json
+            data/discovery/candidates-*.md

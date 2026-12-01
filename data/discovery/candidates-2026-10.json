@@ -1,0 +1,2671 @@
+{
+  "month": {
+    "value": "2026-10",
+    "status": "measured",
+    "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+  },
+  "country": {
+    "value": "CA",
+    "status": "measured",
+    "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+  },
+  "generatedOn": {
+    "value": "2026-12-01",
+    "status": "measured",
+    "source": "Discovery run, UTC date"
+  },
+  "cruxFile": {
+    "value": "https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz",
+    "status": "measured",
+    "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+  },
+  "register": {
+    "value": "https://d4bf66bykfyaf.cloudfront.net/corporations-active-cbca-en.csv https://d4bf66bykfyaf.cloudfront.net/corporations-active-non-cbca-en.csv",
+    "status": "measured",
+    "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+  },
+  "counts": {
+    "cruxOrigins": {
+      "value": 669478,
+      "status": "measured",
+      "source": "Rows in the CrUX country file"
+    },
+    "eligible": {
+      "value": 140283,
+      "status": "measured",
+      "source": "Origins in scope and not already in data/sites.json"
+    },
+    "alreadyMeasured": {
+      "value": 14,
+      "status": "measured",
+      "source": "In-scope origins already listed in data/sites.json"
+    },
+    "probed": {
+      "value": 243,
+      "status": "measured",
+      "source": "Homepages loaded"
+    },
+    "scored": {
+      "value": 190,
+      "status": "measured",
+      "source": "Loads that returned a usable page"
+    },
+    "skippedRobots": {
+      "value": 41,
+      "status": "measured",
+      "source": "robots.txt disallows the homepage"
+    },
+    "skippedUnusable": {
+      "value": 53,
+      "status": "measured",
+      "source": "Navigation failed, a challenge page, or under the minimum page size"
+    },
+    "resolved": {
+      "value": 1,
+      "status": "measured",
+      "source": "Candidates with one exact Corporations Canada match"
+    }
+  },
+  "candidates": [
+    {
+      "origin": {
+        "value": "https://www.tdsb.on.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 37533788,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 375337880000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 873787,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 504.274,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://poshmark.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 33442986,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 334429860000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 778553,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 449.313,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.walmartphotocentre.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 26313129,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 263131290000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 612570,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 353.522,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://betty.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 19902499,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 199024990000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 463330,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 267.394,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.cargurus.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 19622300,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 196223000000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 456807,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 263.63,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.alloprof.qc.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 18641178,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 186411780000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 433967,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 250.448,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://chl.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 18078571,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 180785710000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 420869,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 242.889,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://jdsports.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 14105125,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 141051250000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 328367,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 189.505,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://avenue.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 13015687,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 130156870000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 303005,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 174.868,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.maxx.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 12073463,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 120734630000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 281070,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 162.209,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://flyers.smartcanucks.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 12066793,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 120667930000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 280915,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 162.12,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.toyota.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 11802592,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 118025920000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 274764,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 158.57,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.recettes.qc.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 11321476,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 113214760000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 263564,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 152.106,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://oldnavy.gapcanada.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 9989572,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 99895720000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 232557,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 134.212,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://tires.costco.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 9770635,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 97706350000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 227460,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 131.27,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.dominos.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 8959729,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 89597290000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 208582,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 120.376,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.alc.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 8726325,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 87263250000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 203149,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 117.24,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.kia.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 8630704,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 86307040000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 200923,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 115.955,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "KIA CANADA INC.",
+        "status": "measured",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "3463435",
+        "status": "measured",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.llbean.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 8235979,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 82359790000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 191734,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 110.652,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.tangerine.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 7775214,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 77752140000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 181007,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 104.462,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.costco.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 7668602,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 76686020000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 178525,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 103.029,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.viarail.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 7412100,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 74121000000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 172554,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 99.583,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.canadapost-postescanada.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 7192095,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 71920950000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 167432,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 96.627,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.walmart.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6936325,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 69363250000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 161478,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 93.191,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.tsn.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6886442,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 68864420000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 160316,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 92.521,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://intelcom.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6822784,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 68227840000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 158834,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 91.665,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://dragonflyshipping.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6813626,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 68136260000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 158621,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 91.542,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://store.401games.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6768641,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 67686410000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 157574,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 90.938,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://well.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6679231,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 66792310000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 155492,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 89.737,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.ctvnews.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6549369,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 65493690000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 152469,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 87.992,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.bnnbloomberg.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6499979,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 64999790000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 151320,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 87.329,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.eventbrite.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6108442,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 61084420000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 142205,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 82.068,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.noovomoi.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6086585,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 60865850000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 141696,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 81.774,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://healthyhunger.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6061303,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 60613030000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 141107,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 81.435,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.centris.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 6050975,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 60509750000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 140867,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 81.296,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.svpsports.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5920976,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 59209760000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 137840,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 79.549,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.gapcanada.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5733518,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 57335180000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 133476,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 77.031,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.audible.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5670570,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 56705700000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 132011,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 76.185,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.blackcircles.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5546990,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 55469900000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 129134,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 74.525,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.capitalone.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5510691,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 55106910000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 128289,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 74.037,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.salutbonjour.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5342297,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 53422970000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 124369,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 71.775,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.olg.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5254925,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 52549250000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 122335,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 70.601,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.metro.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5210298,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 52102980000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 121296,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 70.001,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.tsc.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5191199,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 51911990000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 120851,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 69.745,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.rds.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5107467,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 51074670000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 118902,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 68.62,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://kent.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5095265,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 50952650000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 118618,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 68.456,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.vevor.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 5066187,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 50661870000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 117941,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 68.065,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.kijiji.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 4796301,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 47963010000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 111658,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 64.439,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.bluerewards.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 4609764,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 46097640000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 107315,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 61.933,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    },
+    {
+      "origin": {
+        "value": "https://www.simons.ca",
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "rank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report country CA dataset 202610, https://raw.githubusercontent.com/InternetHealthReport/crux-top-lists-country/main/data/country/ca/202610.csv.gz"
+      },
+      "visitsPerMonth": {
+        "value": 10000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month"
+      },
+      "bytes": {
+        "value": 4562306,
+        "status": "measured",
+        "source": "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1."
+      },
+      "impact": {
+        "value": 45623060000000,
+        "status": "modelled",
+        "source": "Central rank of the CrUX bracket, then 5000000 × 1000 / central rank visits a month, × homepage bytes"
+      },
+      "yearlyKwh": {
+        "value": 106210,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "yearlyTonnes": {
+        "value": 61.295,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled."
+      },
+      "organization": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "corporationNumber": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "Corporations Canada federal open data, Open Government Licence – Canada. Exact legalName or corporation number only; otherwise unknown."
+      },
+      "scope": {
+        "value": "tld",
+        "status": "measured",
+        "source": "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json"
+      }
+    }
+  ]
+}
