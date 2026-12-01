@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
-import { SAMPLE } from "./protocol.mjs";
+import { PLUMEBOT_TOKEN, SAMPLE } from "./protocol.mjs";
 
 const ASSET = /\.(pdf|jpe?g|png|gif|svg|webp|zip|css|js|mjs|mp4|mp3|woff2?|ico|gz)$/i;
+const PAGE_EXT = /\.(html?|php|jsp|aspx?|xhtml|cfm)$/i;
+const HTML_TYPE = /^text\/html\b|^application\/xhtml\+xml\b/i;
+const MAX_PROBES = 40;
+const PROBE_MS = 15_000;
 
 /** Same-origin navigation links, in page order. Fills the basket when the sitemap sample is short. */
 export function pickLinks(origin, links, limit) {
@@ -81,8 +85,36 @@ function canonicalPage(raw, base) {
     return null;
   }
   url.hash = "";
+  url.hostname = url.hostname.toLowerCase();
   if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, "");
+  const params = [...url.searchParams.entries()].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  url.search = "";
+  for (const [key, value] of params) url.searchParams.append(key, value);
   return url;
+}
+
+/** A segment that starts with "." or looks like a host (`desjardins.com`) is not a page path. */
+export function badPathSegment(segment) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    return true;
+  }
+  if (!decoded || decoded === "." || decoded === "..") return true;
+  if (decoded.startsWith(".")) return true;
+  if (!decoded.includes(".") || PAGE_EXT.test(decoded)) return false;
+  return /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(decoded) && /\.[a-z]{2,24}$/i.test(decoded);
+}
+
+export function acceptablePage(url) {
+  const parsed = canonicalPage(url);
+  if (!parsed) return false;
+  if (ASSET.test(parsed.pathname)) return false;
+  return parsed.pathname
+    .split("/")
+    .filter(Boolean)
+    .every((segment) => !badPathSegment(segment));
 }
 
 /**
@@ -157,6 +189,53 @@ export async function collectSitemapPages(startUrls, fetchXml, limits = SAMPLE) 
   return pages;
 }
 
+async function probe(url, method, userAgent) {
+  const response = await fetch(url, {
+    method,
+    redirect: "follow",
+    signal: AbortSignal.timeout(PROBE_MS),
+    headers: {
+      "User-Agent": userAgent,
+      Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+    },
+  });
+  await response.body?.cancel().catch(() => {});
+  return response;
+}
+
+function htmlType(response) {
+  return HTML_TYPE.test(response.headers.get("content-type") || "");
+}
+
+/** HEAD as PlumeBot, then GET when HEAD is missing or not a clear answer. Final 200 HTML on this origin only. */
+export async function confirmHtml(url, origin, userAgent = PLUMEBOT_TOKEN) {
+  const siteOrigin = new URL(origin).origin;
+  let response;
+  try {
+    response = await probe(url, "HEAD", userAgent);
+  } catch {
+    response = undefined;
+  }
+  const type = response?.headers.get("content-type") || "";
+  const headUnclear =
+    !response ||
+    response.status === 405 ||
+    response.status === 501 ||
+    response.status >= 500 ||
+    (response.status === 200 && !type);
+  if (headUnclear) {
+    try {
+      response = await probe(url, "GET", userAgent);
+    } catch {
+      return null;
+    }
+  }
+  if (!response || response.status !== 200 || !htmlType(response)) return null;
+  const final = canonicalPage(response.url || url, origin);
+  if (!final || final.origin !== siteOrigin || !acceptablePage(final.href)) return null;
+  return final.href;
+}
+
 export async function fetchSitemap(url, userAgent) {
   try {
     const response = await fetch(url, {
@@ -181,7 +260,7 @@ function pageCandidates(urls, origin, homepage) {
   for (const href of urls) {
     const url = canonicalPage(href, origin);
     if (!url || url.origin !== originUrl) continue;
-    if (ASSET.test(url.pathname)) continue;
+    if (!acceptablePage(url.href)) continue;
     if (home && url.href === home.href) continue;
     if (seen.has(url.href)) continue;
     seen.add(url.href);
@@ -201,7 +280,7 @@ function fillFromNavigation(site, homeLinks, allowed, skipped, onSkip, already, 
   const links = homeLinks || [];
   for (const link of pickLinks(site.origin, links, links.length || need)) {
     const href = canonicalPage(link, site.origin)?.href ?? link;
-    if (seen.has(href)) continue;
+    if (!acceptablePage(href) || seen.has(href)) continue;
     if (!allowed(href)) {
       skipped.push(href);
       onSkip?.(href);
@@ -237,17 +316,35 @@ export async function buildBasket(site, homeLinks, allowed, skipped, extraPages,
     usable.push(url);
   }
 
-  const fromSitemap = (usable.length ? stratify(usable, seed, extraPages) : []).map((entry) => ({
-    ...entry,
-    source: "sitemap",
-  }));
+  const confirm = options.confirm ?? ((url) => confirmHtml(url, site.origin, options.userAgent || PLUMEBOT_TOKEN));
+  const ordered = usable.length ? stratify(usable, seed, usable.length) : [];
+  const fromSitemap = [];
+  const seenFinal = new Set();
+  let probes = 0;
+  for (const entry of ordered) {
+    if (fromSitemap.length >= extraPages || probes >= MAX_PROBES) break;
+    probes += 1;
+    let verdict;
+    try {
+      verdict = await confirm(entry.url);
+    } catch {
+      verdict = null;
+    }
+    if (!verdict) continue;
+    const href = typeof verdict === "string" ? (canonicalPage(verdict, site.origin)?.href ?? verdict) : entry.url;
+    if (!acceptablePage(href) || seenFinal.has(href)) continue;
+    const final = canonicalPage(href, site.origin);
+    if (!final || final.origin !== new URL(site.origin).origin) continue;
+    seenFinal.add(final.href);
+    fromSitemap.push({ ...entry, url: final.href, source: "sitemap" });
+  }
   const fromNav = fillFromNavigation(
     site,
     homeLinks,
     allowed,
     skipped,
     onSkip,
-    fromSitemap.map((entry) => entry.url),
+    [...seenFinal],
     extraPages - fromSitemap.length,
   );
   const picked = [...fromSitemap, ...fromNav];

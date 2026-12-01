@@ -69,6 +69,7 @@ test("a sitemap index follows a gzip child and the sample skips disallowed, off-
     now: when,
     sitemaps: ["https://example.ca/index.xml"],
     fetchXml: fetchXml(files(), seen),
+    confirm: async () => true,
   });
   assert.equal(sample.seed, "example:2026-12");
   assert.equal(sample.source, "sitemap");
@@ -91,6 +92,7 @@ test("a sitemap index follows a gzip child and the sample skips disallowed, off-
     now: "2026-12-31T08:00:00.000Z",
     sitemaps: ["https://example.ca/index.xml"],
     fetchXml: fetchXml(files(), []),
+    confirm: async () => true,
   });
   assert.deepEqual(again.basket, sample.basket);
   assert.equal(sampleSeed(site.slug, "2027-01-01T08:00:00.000Z"), "example:2027-01");
@@ -108,6 +110,33 @@ test("the first URL in a section is the one with the smaller seeded hash", () =>
   assert.deepEqual(stratify(urls, seed, 2), picked);
 });
 
+test("a dot-segment sitemap entry is dropped, and a failed check takes the next seeded URL", async () => {
+  const xml = `<urlset>
+    <url><loc>https://example.ca/.desjardins.com</loc></url>
+    <url><loc>https://example.ca/news/desjardins.com</loc></url>
+    <url><loc>https://example.ca/news/one</loc></url>
+    <url><loc>https://example.ca/news/two/</loc></url>
+    <url><loc>https://EXAMPLE.ca/news/two</loc></url>
+  </urlset>`;
+  const seed = "example:2026-12";
+  const ranked = ["https://example.ca/news/one", "https://example.ca/news/two"].sort(
+    (a, b) => rankKey(seed, a).localeCompare(rankKey(seed, b)) || a.localeCompare(b),
+  );
+  const probed = [];
+  const sample = await buildBasket(site, [], allow, [], 1, null, {
+    now: when,
+    sitemaps: ["https://example.ca/only.xml"],
+    fetchXml: async () => xml,
+    confirm: async (url) => {
+      probed.push(url);
+      return url === ranked[1];
+    },
+  });
+  assert.deepEqual(probed, ranked);
+  assert.equal(sample.basket[1].url, ranked[1]);
+  assert.ok(sample.basket.every((entry) => !entry.url.includes("desjardins")));
+});
+
 test("a short sitemap is filled from navigation links, in page order, without duplicates", async () => {
   const xml = "<urlset><url><loc>https://example.ca/news/one</loc></url></urlset>";
   const links = [
@@ -122,6 +151,7 @@ test("a short sitemap is filled from navigation links, in page order, without du
     now: when,
     sitemaps: ["https://example.ca/only.xml"],
     fetchXml: async (url) => (url.endsWith("/only.xml") ? xml : null),
+    confirm: async () => true,
   };
   const skipped = [];
   const sample = await buildBasket(site, links, allow, skipped, 4, null, options);
@@ -157,7 +187,7 @@ test("no sitemap falls back to navigation links, in page order", async () => {
     skipped,
     4,
     (url) => skippedUrls.push(url),
-    { now: when, sitemaps: [], fetchXml: async () => null },
+    { now: when, sitemaps: [], fetchXml: async () => null, confirm: async () => true },
   );
   assert.equal(sample.source, "navigation");
   assert.deepEqual(
@@ -198,6 +228,7 @@ test("the sampled role and URL are what the history writer inserts", async () =>
     now: when,
     sitemaps: ["https://example.ca/index.xml"],
     fetchXml: fetchXml(files(), []),
+    confirm: async () => true,
   });
   const interior = sample.basket.find((entry) => entry.role !== "homepage");
   const { pages } = rowsFromCrawl({
