@@ -58,6 +58,7 @@ function labelProfile(profile, source) {
     unstable: profile.unstable,
     passes: measured(profile.passes, source),
     pageCount: measured(profile.pageCount, source),
+    excludedPages: measured(profile.excludedPages, source),
   };
 }
 
@@ -148,5 +149,9 @@ export function reasonFor(rawSite) {
     return rawSite.skipped?.length ? "robots.txt disallows PlumeBot on this site." : "No page could be loaded.";
   }
   const errors = rawSite.pages.map((page) => page.profiles?.desktop?.error ?? page.error).filter(Boolean);
-  return errors[0] || "No page could be measured.";
+  if (errors.length) return errors[0];
+  if (rawSite.pages.some((page) => page.profiles?.desktop?.split)) {
+    return "Every page served two different versions across passes, so no median was kept.";
+  }
+  return "No page could be measured.";
 }

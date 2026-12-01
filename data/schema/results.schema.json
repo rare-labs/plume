@@ -122,14 +122,15 @@
     "profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["bytesMedian", "mediaBytesMedian", "spread", "unstable", "passes", "pageCount"],
+      "required": ["bytesMedian", "mediaBytesMedian", "spread", "unstable", "passes", "pageCount", "excludedPages"],
       "properties": {
         "bytesMedian": { "$ref": "#/definitions/count" },
         "mediaBytesMedian": { "$ref": "#/definitions/count" },
         "spread": { "$ref": "#/definitions/number" },
         "unstable": { "type": "boolean" },
         "passes": { "$ref": "#/definitions/count" },
-        "pageCount": { "$ref": "#/definitions/count" }
+        "pageCount": { "$ref": "#/definitions/count" },
+        "excludedPages": { "$ref": "#/definitions/count" }
       }
     },
     "site": {

@@ -28,22 +28,22 @@
   },
   "totals": {
     "mwh": {
-      "value": 315.87158043095997,
+      "value": 315.87085414152,
       "status": "modelled",
       "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
     },
     "tonnes": {
-      "value": 180.63789372134642,
+      "value": 180.6374745699768,
       "status": "modelled",
       "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
     },
     "houses": {
-      "value": 25.18912124648804,
+      "value": 25.189063328669857,
       "status": "modelled",
       "source": "Total electricity ÷ 12540 kWh, one Québec house's yearly space heating"
     },
     "panels": {
-      "value": 663.5957572078992,
+      "value": 663.5942313897478,
       "status": "modelled",
       "source": "Total electricity ÷ 476 kWh, one solar panel's yearly output in Québec"
     },
@@ -78,7 +78,7 @@
         "source": "Count of organizations with a measured page weight"
       },
       "mwh": {
-        "value": 246.95248834295998,
+        "value": 246.95176205351999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       }
@@ -220,6 +220,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -246,6 +251,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -363,6 +373,11 @@
             "value": 4,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -389,6 +404,11 @@
           },
           "pageCount": {
             "value": 4,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -506,6 +526,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -532,6 +557,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -649,6 +679,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -675,6 +710,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -792,6 +832,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -818,6 +863,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -935,6 +985,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -961,6 +1016,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1078,6 +1138,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1104,6 +1169,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1221,6 +1291,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1247,6 +1322,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1364,6 +1444,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1390,6 +1475,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1507,6 +1597,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1533,6 +1628,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1650,6 +1750,11 @@
             "value": 0,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1675,6 +1780,11 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "pageCount": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
             "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
@@ -1794,6 +1904,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1820,6 +1935,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1937,6 +2057,11 @@
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
@@ -1963,6 +2088,11 @@
           },
           "pageCount": {
             "value": 5,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -1998,12 +2128,12 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 0.09722396136,
+        "value": 0.09649767192,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 0.0561092511024,
+        "value": 0.05569009973280001,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
@@ -2013,22 +2143,22 @@
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 4.467090216384,
+        "value": 4.433719837248002,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.8101996779999999,
+        "value": 0.8041472660000001,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.46757709251999996,
+        "value": 0.46408416444,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 4176287,
+        "value": 4145089,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -2038,7 +2168,7 @@
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "pageCount": {
-        "value": 5,
+        "value": 4,
         "status": "measured",
         "source": "Pages measured with PLv1"
       },
@@ -2056,7 +2186,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 4176287,
+            "value": 4145089,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2066,25 +2196,30 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.6649819795763163,
+            "value": 0.04041024392063728,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
-          "unstable": true,
+          "unstable": false,
           "passes": {
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 5,
+            "value": 4,
+            "status": "measured",
+            "source": "PLv1 desktop median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 1,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
           "bytesMedian": {
-            "value": 4211186,
+            "value": 4580221,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2094,18 +2229,23 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 1.2898596737356174,
+            "value": 0.09436575222025313,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
-          "unstable": true,
+          "unstable": false,
           "passes": {
             "value": 5,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 5,
+            "value": 3,
+            "status": "measured",
+            "source": "PLv1 mobile median transfer, METHODS.md"
+          },
+          "excludedPages": {
+            "value": 2,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }

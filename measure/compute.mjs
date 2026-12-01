@@ -9,7 +9,7 @@ import {
   annualFromMedian,
   median,
 } from "./model.mjs";
-import { PROTOCOL, RANK_PROFILE } from "./protocol.mjs";
+import { PROTOCOL, RANK_PROFILE, isSplit } from "./protocol.mjs";
 import { labelResults, reasonFor } from "./labels.mjs";
 
 const crawl = JSON.parse(readFileSync(new URL("../data/raw/crawl-plv1.json", import.meta.url), "utf8"));
@@ -17,10 +17,13 @@ if (crawl.protocol !== PROTOCOL) throw new Error(`raw crawl is ${crawl.protocol}
 
 const round = (value) => (value == null ? null : Math.round(value));
 
-/** Site value for one profile: median of the page medians. */
+const passTotals = (page) => page.passes.filter((pass) => pass.ok).map((pass) => pass.total);
+const usable = (page) => page?.ok && !isSplit(passTotals(page));
+
+/** Site value for one profile: median of the page medians, leaving out pages that served two versions. */
 function profileSummary(site, profile) {
   const measured = site.pages.map((page) => page.profiles[profile]).filter(Boolean);
-  const ok = measured.filter((page) => page.ok);
+  const ok = measured.filter(usable);
   return {
     bytesMedian: round(median(ok.map((page) => page.total))),
     mediaBytesMedian: round(median(ok.map((page) => page.mediaBytes))),
@@ -28,6 +31,7 @@ function profileSummary(site, profile) {
     unstable: ok.some((page) => page.unstable),
     passes: measured.length ? Math.max(...measured.map((page) => page.passCount)) : 0,
     pageCount: ok.length,
+    excludedPages: measured.filter((page) => page.ok).length - ok.length,
   };
 }
 
@@ -56,7 +60,7 @@ const sites = crawl.sites.map((site) => {
     wh: annual ? annual.operationalKwh * 1000 : null,
     grams: annual?.regionalGrams ?? null,
     bytesMedian: medianBytes,
-    bytesHome: home?.ok ? home.total : null,
+    bytesHome: usable(home) ? home.total : null,
     pageCount: rank.pageCount,
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,

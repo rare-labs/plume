@@ -9,6 +9,7 @@ import {
   PASSES,
   PROTOCOL,
   decideCutoff,
+  isSplit,
   median,
   needsExtraPasses,
   spread,
@@ -159,4 +160,24 @@ test("bot walls are recognised only when the page has no real content", () => {
   };
   assert.equal(classifyBotWall(realPageViaImperva), null);
   assert.equal(classifyBotWall({ html: "<p>Coming soon</p>", linkCount: 0, textLength: 11 }), null);
+});
+
+test("a page that serves two versions is split; a single outlier pass is not", () => {
+  // hopper.com/deals/flights, December 2026: "No Flight Deals Available" vs ~200 deal images.
+  assert.equal(isSplit([4_203_366, 4_204_690, 12_453_801, 12_461_200, 12_418_132]), true);
+  assert.equal(isSplit([4_211_153, 9_623_840, 4_193_939, 4_211_186, 9_625_778]), true);
+  // One heavy pass: the median already ignores it (dialogue.co/en/our-clients, mcgill.ca).
+  assert.equal(isSplit([10_797_370, 2_374_384, 2_371_870, 2_317_799, 2_371_828]), false);
+  assert.equal(isSplit([1_089_296, 1_135_234, 1_952_822, 1_135_435, 1_135_230]), false);
+  // Only three passes: never split, the extra passes have not run.
+  assert.equal(isSplit([4_200_000, 12_400_000, 12_400_000]), false);
+  assert.equal(PASSES.splitMinSide, 2);
+});
+
+test("summarizePasses flags a split page", () => {
+  const pass = (total) => ({ ok: true, total, mediaBytes: 0, thirdPartyBytes: 0, requests: 10, cutoff: "quiet" });
+  const split = summarizePasses("https://example.test/", [4e6, 4e6, 12e6, 12e6, 12e6].map(pass), true);
+  assert.equal(split.split, true);
+  const steady = summarizePasses("https://example.test/", [4e6, 4e6, 4e6].map(pass), false);
+  assert.equal(steady.split, false);
 });
