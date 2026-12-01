@@ -1,8 +1,8 @@
-import * as maplibregl from "maplibre-gl";
+import { Map, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
-maplibregl.setWorkerUrl(workerUrl);
+setWorkerUrl(workerUrl);
 import type { PreviewData, PreviewSite } from "../data/preview";
 import type { Status, StatusBook } from "../data/results";
 import { compact, day, money, num, ordinal, percent, sig } from "../lib/format";
@@ -41,17 +41,24 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
 
   const totalCad = data.sites.reduce((sum, site) => sum + (site.orgCad ?? 0) + (site.visitorCad ?? 0), 0);
 
-  const map = new maplibregl.Map({
+  const opened = view === "site" ? data.sites.find((site) => site.slug === selected) : undefined;
+  const map = new Map({
     container: mapEl,
     style: STYLE,
-    bounds: [
-      [-74.7, 44.95],
-      [-70.15, 47.65],
-    ],
-    fitBoundsOptions: { padding: 48 },
+    // CJK glyphs stay on the system font. The style's Latin ranges still come from the glyph server.
+    localIdeographFontFamily: "sans-serif",
     attributionControl: { compact: true },
+    ...(opened
+      ? { center: [opened.lng, opened.lat] as [number, number], zoom: 12.2 }
+      : {
+          bounds: [
+            [-74.7, 44.95],
+            [-70.15, 47.65],
+          ] as [[number, number], [number, number]],
+          fitBoundsOptions: { padding: 48 },
+        }),
   });
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+  map.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
 
   document.querySelector<HTMLButtonElement>("[data-why]")?.addEventListener("click", () => openWhy());
   document.querySelector<HTMLAnchorElement>("[data-home]")?.addEventListener("click", (event) => {
@@ -75,7 +82,7 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
     draw();
   });
 
-  const markers: maplibregl.Marker[] = [];
+  const markers: Marker[] = [];
 
   function valueOf(site: PreviewSite): number | null {
     return lead === "climate" ? site.tonnes : site.mwh;
@@ -406,7 +413,7 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
     const el = document.createElement("div");
     el.className = "map-label";
     el.innerHTML = `<b>${title}</b><span>${sub}</span>`;
-    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset }).setLngLat([lng, lat]).addTo(map);
+    const marker = new Marker({ element: el, anchor: "left", offset }).setLngLat([lng, lat]).addTo(map);
     markers.push(marker);
   }
 
@@ -432,7 +439,7 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
             },
             geometry: { type: "Point" as const, coordinates: [site.lng, site.lat] },
           }));
-    (map.getSource("places") as maplibregl.GeoJSONSource).setData({
+    (map.getSource("places") as GeoJSONSource).setData({
       type: "FeatureCollection",
       features,
     });
@@ -521,10 +528,6 @@ export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: 
     mapEl.appendChild(legend);
     renderPanel();
     draw();
-    if (view === "site" && selected) {
-      const site = data.sites.find((item) => item.slug === selected);
-      if (site) map.jumpTo({ center: [site.lng, site.lat], zoom: 12.2 });
-    }
   });
 
   renderPanel();
