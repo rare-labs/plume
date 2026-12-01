@@ -32,6 +32,7 @@ export const PASSES = {
   base: 3,
   extra: 2,
   spreadThreshold: 0.15,
+  splitMinSide: 2,
 };
 
 /** A page under this many bytes is a block page or a splash, not the page. */
@@ -72,6 +73,21 @@ export function spread(values) {
 export function needsExtraPasses(totals) {
   const value = spread(totals);
   return value != null && value > PASSES.spreadThreshold;
+}
+
+/**
+ * True when a page served two different versions across passes: after all extra passes, the sorted
+ * totals have a gap wider than the spread threshold with at least `splitMinSide` passes on each side.
+ * A single outlier pass is not a split; the median already ignores it.
+ */
+export function isSplit(totals) {
+  const sorted = totals.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
+  if (sorted.length < PASSES.base + PASSES.extra) return false;
+  for (let index = PASSES.splitMinSide; index <= sorted.length - PASSES.splitMinSide; index++) {
+    const lower = sorted[index - 1];
+    if (lower > 0 && (sorted[index] - lower) / lower > PASSES.spreadThreshold) return true;
+  }
+  return false;
 }
 
 /**

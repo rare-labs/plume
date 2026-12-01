@@ -85,3 +85,8 @@ test("schema rejects unknown hosting that claims to be measured, and an unmeasur
   delete reasonless.sites[0].reason;
   assert.notDeepEqual(checkResults(reasonless), []);
 });
+
+test("a site whose every page is split says why it is unmeasured", () => {
+  const page = { profiles: { desktop: { ok: true, split: true, error: null } } };
+  assert.match(reasonFor({ slug: "x", pages: [page, page] }), /two different versions/);
+});
