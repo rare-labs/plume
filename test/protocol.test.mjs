@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { RequestLedger } from "../measure/ledger.mjs";
-import { summarizePasses, waitForQuiet } from "../measure/pass.mjs";
+import { classifyBotWall, summarizePasses, waitForQuiet } from "../measure/pass.mjs";
 import { createServer } from "node:http";
 import {
   DEFAULT_UA,
@@ -141,4 +141,22 @@ test("robots.txt fetch: 404 allows everything, 5xx disallows everything, the bot
   } finally {
     server.close();
   }
+});
+
+test("bot walls are recognised only when the page has no real content", () => {
+  const challenge =
+    '<html><head><meta name="robots" content="noindex"></head><body><iframe src="/_Incapsula_Resource?SWUDNSAI=31"></iframe></body></html>';
+  assert.equal(classifyBotWall({ html: challenge, linkCount: 0, textLength: 0 }), "imperva");
+  assert.equal(
+    classifyBotWall({ headers: { "cf-mitigated": "challenge" }, linkCount: 0, textLength: 40 }),
+    "cloudflare",
+  );
+  assert.equal(classifyBotWall({ html: '<script src="https://ct.captcha-delivery.com/c.js"></script>' }), "datadome");
+  const realPageViaImperva = {
+    html: '<script src="/_Incapsula_Resource?SWJIYLWA=1"></script>',
+    linkCount: 55,
+    textLength: 9_000,
+  };
+  assert.equal(classifyBotWall(realPageViaImperva), null);
+  assert.equal(classifyBotWall({ html: "<p>Coming soon</p>", linkCount: 0, textLength: 11 }), null);
 });

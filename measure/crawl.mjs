@@ -165,6 +165,22 @@ async function crawlSite(site) {
     }
     home = await measureUrl(browser, site.url, { ...options, profile: "desktop", wantLinks: true });
     log(site, `home desktop ${describe(home)}`);
+    if (home.botWall) {
+      log(site, `bot protection (${home.botWall}) answered PlumeBot with a challenge page; site not measured`);
+      delete home.links;
+      done.set(site.slug, {
+        ...site,
+        hosting: "unknown",
+        cdn: false,
+        robots: robots?.status,
+        blockedBy: home.botWall,
+        basket: [{ url: site.url, role: "homepage" }],
+        skipped,
+        pages: [{ url: site.url, role: "homepage", profiles: { desktop: home } }],
+      });
+      save();
+      return;
+    }
     basket = await buildBasket(site, home.links, allowed, skipped);
   }
   const pages = [];

@@ -66,6 +66,40 @@ async function consentBannerSeen(page) {
   }
 }
 
+const BOT_WALLS = [
+  { vendor: "imperva", html: /_Incapsula_Resource|incapsula/i, header: (h) => "x-iinfo" in h },
+  {
+    vendor: "cloudflare",
+    html: /\/cdn-cgi\/challenge-platform|cf-chl-/i,
+    header: (h) => h["cf-mitigated"] === "challenge",
+  },
+  { vendor: "datadome", html: /captcha-delivery\.com|datadome/i, header: (h) => "x-datadome" in h },
+  { vendor: "perimeterx", html: /px-captcha|perimeterx/i, header: () => false },
+  { vendor: "akamai", html: /bm-verify|_abck/i, header: () => false },
+];
+
+/**
+ * A bot-protection challenge served instead of the site: a vendor marker on a page with no navigation and
+ * almost no text. Real pages served through the same vendors have links and text, so they are not flagged.
+ */
+export function classifyBotWall({ html = "", headers = {}, linkCount = 0, textLength = 0 }) {
+  if (linkCount > 2 || textLength > 400) return null;
+  const lower = Object.fromEntries(Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]));
+  return BOT_WALLS.find((wall) => wall.html.test(html) || wall.header(lower))?.vendor ?? null;
+}
+
+async function pageShape(page) {
+  try {
+    return await page.evaluate(() => ({
+      html: document.documentElement.outerHTML.slice(0, 200_000),
+      linkCount: document.querySelectorAll("a[href]").length,
+      textLength: (document.body?.innerText || "").trim().length,
+    }));
+  } catch {
+    return { html: "", linkCount: 0, textLength: 0 };
+  }
+}
+
 async function collectLinks(page) {
   try {
     return await page.evaluate(() => {
@@ -166,6 +200,7 @@ export async function runPass(browser, url, options = {}) {
     const durationMs = clock.now() - start;
 
     const counts = ledger.snapshot(isThirdParty);
+    const botWall = classifyBotWall({ ...(await pageShape(page)), headers: ledger.documentHeaders || {} });
     Object.assign(result, counts, {
       cutoff: decideCutoff({ settle, afterScroll }),
       phases: { settle, afterScroll, scrolls },
@@ -173,7 +208,13 @@ export async function runPass(browser, url, options = {}) {
       consentBannerSeen: consent,
       documentHeaders: ledger.documentHeaders || {},
       navigationError,
-      ok: counts.total >= MIN_PAGE_BYTES,
+      botWall,
+      ok: counts.total >= MIN_PAGE_BYTES && !botWall,
+      error: botWall
+        ? `Bot protection (${botWall}) served a challenge page instead of the site.`
+        : counts.total < MIN_PAGE_BYTES
+          ? "Page was under the minimum size; treated as a block page."
+          : undefined,
       links,
     });
   } catch (error) {
@@ -191,6 +232,7 @@ export async function measureUrl(browser, url, options = {}) {
   const base = options.passes ?? PASSES.base;
   for (let index = 0; index < base; index += 1) {
     passes.push(await runPass(browser, url, { ...options, wantLinks: options.wantLinks && index === 0 }));
+    if (passes[0].botWall) break;
   }
   const firstTotals = passes.filter((pass) => pass.ok).map((pass) => pass.total);
   const unstable = firstTotals.length >= 2 && needsExtraPasses(firstTotals);
@@ -215,6 +257,7 @@ export function summarizePasses(url, passes, unstable) {
     spread: ok ? spread(totals) : null,
     unstable,
     passCount: passes.length,
+    botWall: passes.find((pass) => pass.botWall)?.botWall ?? null,
     cutoffs: passes.map((pass) => pass.cutoff ?? "error"),
     error: ok
       ? null
