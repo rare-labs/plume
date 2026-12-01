@@ -7,7 +7,7 @@
  * Radio-Canada in the frame (49.3 t / 64.5 MWh). Dollars are shown only for
  * Radio-Canada, the one row whose dollars were in the frame.
  */
-export type Hosting = "cdn" | "quebec";
+export type Hosting = "cdn" | "quebec" | "unknown";
 
 export type PreviewSite = {
   slug: string;
