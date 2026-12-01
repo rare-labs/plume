@@ -9,14 +9,32 @@ import {
   annualFromMedian,
   median,
 } from "./model.mjs";
+import { PROTOCOL, RANK_PROFILE } from "./protocol.mjs";
 
-const crawl = JSON.parse(readFileSync(new URL("../data/raw/crawl.json", import.meta.url), "utf8"));
+const crawl = JSON.parse(readFileSync(new URL("../data/raw/crawl-plv1.json", import.meta.url), "utf8"));
+if (crawl.protocol !== PROTOCOL) throw new Error(`raw crawl is ${crawl.protocol}, expected ${PROTOCOL}`);
 
-const sites = crawl.map((site) => {
-  const okPages = site.pages.filter((page) => page.ok);
-  const bytes = okPages.map((page) => page.bytes);
-  const medianBytes = median(bytes);
-  const home = site.pages.find((page) => page.role === "homepage");
+const round = (value) => (value == null ? null : Math.round(value));
+
+/** Site value for one profile: median of the page medians. */
+function profileSummary(site, profile) {
+  const measured = site.pages.map((page) => page.profiles[profile]).filter(Boolean);
+  const ok = measured.filter((page) => page.ok);
+  return {
+    bytesMedian: round(median(ok.map((page) => page.total))),
+    mediaBytesMedian: round(median(ok.map((page) => page.mediaBytes))),
+    spread: ok.length ? Math.max(...ok.map((page) => page.spread ?? 0)) : null,
+    unstable: ok.some((page) => page.unstable),
+    passes: measured.length ? Math.max(...measured.map((page) => page.passCount)) : 0,
+    pageCount: ok.length,
+  };
+}
+
+const sites = crawl.sites.map((site) => {
+  const profiles = { desktop: profileSummary(site, "desktop"), mobile: profileSummary(site, "mobile") };
+  const rank = profiles[RANK_PROFILE];
+  const medianBytes = rank.bytesMedian;
+  const home = site.pages.find((page) => page.role === "homepage")?.profiles[RANK_PROFILE];
   const annual = medianBytes == null ? null : annualFromMedian(medianBytes, site.cruxRank, site.hosting);
   return {
     slug: site.slug,
@@ -38,10 +56,13 @@ const sites = crawl.map((site) => {
     wh: annual ? annual.operationalKwh * 1000 : null,
     grams: annual?.regionalGrams ?? null,
     bytesMedian: medianBytes,
-    bytesHome: home?.ok ? home.bytes : null,
-    pageCount: okPages.length,
+    bytesHome: home?.ok ? home.total : null,
+    pageCount: rank.pageCount,
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,
+    protocol: PROTOCOL,
+    hostingDetected: site.hosting,
+    profiles,
   };
 });
 
@@ -66,13 +87,14 @@ for (const site of ranked) {
 
 const results = {
   product: "Plume",
+  protocol: PROTOCOL,
   edition: "Québec",
   measuredLabel: new Date().toISOString().slice(0, 10),
   preview: false,
   method: {
     co2js: CO2JS_VERSION,
     compare:
-      "Median transferred bytes across the homepage and a small basket of interior pages, multiplied by a visit scenario set by the origin's CrUX Canada rank.",
+      "Median transferred bytes across the homepage and a small basket of interior pages (PLv1 desktop, see METHODS.md), multiplied by a visit scenario set by the origin's CrUX Canada rank.",
     quebecGridGPerKwh: QUEBEC_GRID,
     quebecGridSource: "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
     anchorRank: ANCHOR_RANK,

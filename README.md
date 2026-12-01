@@ -38,7 +38,7 @@ npx lhci autorun    # Lighthouse on dist/, budgets warn only
 npm run measure
 ```
 
-`measure/crawl.mjs` loads each homepage and up to four same-site pages (navigation, then sitemap) in a fresh browser with the cache off. `measure/compute.mjs` runs [CO2.js 0.19.0](https://github.com/thegreenwebfoundation/co2.js/releases/tag/v0.19.0), Sustainable Web Design v4.
+`measure/crawl.mjs` loads each homepage and up to four same-site pages (navigation, then sitemap) with the Plume Page Load v1 protocol: desktop and mobile, three passes each, throttled network, scroll, network quiet. [METHODS.md](METHODS.md) defines every constant. Options: `--site=slug[,slug]`, `--extra=4`, `--profile=desktop|mobile|both`, `--passes=3`, `--ua=chrome|plumebot`, `--concurrency=1`, `--reuse-basket`. Set `CHROME_PATH` if Chrome is not at `/usr/bin/google-chrome`, and `PLUME_REGION` to label where the run happened. `measure/compute.mjs` runs [CO2.js 0.19.0](https://github.com/thegreenwebfoundation/co2.js/releases/tag/v0.19.0), Sustainable Web Design v4.
 
 - Device electricity uses Electricity Maps 2025 zone `CA-QC` shipped inside that CO2.js release (41 g/kWh).
 - A server uses that same factor only when the origin is confirmed in Québec and the response is not a CDN. Otherwise the server and the network stay on the model’s global factor. Manufacturing always stays global. That is CO2.js’s own split.
