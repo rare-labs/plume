@@ -108,6 +108,39 @@ test("the first URL in a section is the one with the smaller seeded hash", () =>
   assert.deepEqual(stratify(urls, seed, 2), picked);
 });
 
+test("a short sitemap is filled from navigation links, in page order, without duplicates", async () => {
+  const xml = "<urlset><url><loc>https://example.ca/news/one</loc></url></urlset>";
+  const links = [
+    "https://example.ca/b",
+    "https://example.ca/news/one",
+    "https://example.ca/private/x",
+    "https://other.test/no",
+    "https://example.ca/c",
+    "https://example.ca/a",
+  ];
+  const options = {
+    now: when,
+    sitemaps: ["https://example.ca/only.xml"],
+    fetchXml: async (url) => (url.endsWith("/only.xml") ? xml : null),
+  };
+  const skipped = [];
+  const sample = await buildBasket(site, links, allow, skipped, 4, null, options);
+  assert.equal(sample.source, "mixed");
+  assert.deepEqual(
+    sample.basket.map((entry) => [entry.source, entry.url]),
+    [
+      ["homepage", site.url],
+      ["sitemap", "https://example.ca/news/one"],
+      ["nav", "https://example.ca/b"],
+      ["nav", "https://example.ca/c"],
+      ["nav", "https://example.ca/a"],
+    ],
+  );
+  assert.deepEqual(skipped, ["https://example.ca/private/x"]);
+  const again = await buildBasket(site, links, allow, [], 4, null, options);
+  assert.deepEqual(again.basket, sample.basket);
+});
+
 test("no sitemap falls back to navigation links, in page order", async () => {
   const skipped = [];
   const skippedUrls = [];

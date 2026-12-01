@@ -4,7 +4,7 @@ import { SAMPLE } from "./protocol.mjs";
 
 const ASSET = /\.(pdf|jpe?g|png|gif|svg|webp|zip|css|js|mjs|mp4|mp3|woff2?|ico|gz)$/i;
 
-/** Same-origin navigation links, in page order. Used only when a site has no sitemap. */
+/** Same-origin navigation links, in page order. Fills the basket when the sitemap sample is short. */
 export function pickLinks(origin, links, limit) {
   const seen = new Set();
   const picked = [];
@@ -191,8 +191,33 @@ function pageCandidates(urls, origin, homepage) {
 }
 
 /**
+ * Navigation links in page order, skipping ones already chosen and ones robots.txt disallows.
+ * @param {(url: string) => void} [onSkip]
+ */
+function fillFromNavigation(site, homeLinks, allowed, skipped, onSkip, already, need) {
+  if (need <= 0) return [];
+  const seen = new Set(already);
+  const picked = [];
+  const links = homeLinks || [];
+  for (const link of pickLinks(site.origin, links, links.length || need)) {
+    const href = canonicalPage(link, site.origin)?.href ?? link;
+    if (seen.has(href)) continue;
+    if (!allowed(href)) {
+      skipped.push(href);
+      onSkip?.(href);
+      continue;
+    }
+    seen.add(href);
+    picked.push({ url: href, section: sectionOf(href), role: "nav", source: "nav" });
+    if (picked.length >= need) break;
+  }
+  return picked;
+}
+
+/**
  * Homepage, then up to `extraPages` interior pages.
- * Sitemap URLs are sampled with `sampleSeed`. Navigation is the fallback when that sample is empty.
+ * Sitemap URLs are sampled with `sampleSeed`. When that sample is short, navigation links fill the rest
+ * in page order. Navigation is the whole basket when no sitemap URL is usable.
  * @param {(url: string) => void} [onSkip] called when robots.txt rejects a navigation candidate
  */
 export async function buildBasket(site, homeLinks, allowed, skipped, extraPages, onSkip, options = {}) {
@@ -212,26 +237,24 @@ export async function buildBasket(site, homeLinks, allowed, skipped, extraPages,
     usable.push(url);
   }
 
-  let source = "sitemap";
-  let picked = [];
-  if (usable.length) {
-    picked = stratify(usable, seed, extraPages);
-  } else {
-    source = "navigation";
-    const links = homeLinks || [];
-    for (const url of pickLinks(site.origin, links, links.length || extraPages)) {
-      if (!allowed(url)) {
-        skipped.push(url);
-        onSkip?.(url);
-        continue;
-      }
-      picked.push({ url, section: sectionOf(url), role: "nav" });
-      if (picked.length >= extraPages) break;
-    }
-  }
+  const fromSitemap = (usable.length ? stratify(usable, seed, extraPages) : []).map((entry) => ({
+    ...entry,
+    source: "sitemap",
+  }));
+  const fromNav = fillFromNavigation(
+    site,
+    homeLinks,
+    allowed,
+    skipped,
+    onSkip,
+    fromSitemap.map((entry) => entry.url),
+    extraPages - fromSitemap.length,
+  );
+  const picked = [...fromSitemap, ...fromNav];
+  const source = fromSitemap.length && fromNav.length ? "mixed" : fromSitemap.length ? "sitemap" : "navigation";
 
   const basket = [
-    { url: site.url, role: "homepage", section: null, seed },
+    { url: site.url, role: "homepage", section: null, seed, source: "homepage" },
     ...picked.map((entry) => ({ ...entry, seed })),
   ];
   return { basket, seed, source, disallowed };
