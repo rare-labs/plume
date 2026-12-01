@@ -122,7 +122,7 @@ test("robots.txt fetch: 404 allows everything, 5xx disallows everything, the bot
   const server = createServer((request, response) => {
     seenAgent = request.headers["user-agent"];
     response.writeHead(status, { "Content-Type": "text/plain" });
-    response.end("User-agent: PlumeBot\nDisallow: /private\n");
+    response.end("User-agent: PlumeBot\nDisallow: /private\nSitemap: https://cdn.test/sitemap.xml\n");
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -133,9 +133,11 @@ test("robots.txt fetch: 404 allows everything, 5xx disallows everything, the bot
     assert.equal(seenAgent, agent);
     assert.equal(isAllowed(read.groups, agent, `${origin}/private/x`), false);
     assert.equal(isAllowed(read.groups, agent, `${origin}/about`), true);
+    assert.deepEqual(read.sitemaps, ["https://cdn.test/sitemap.xml"]);
     status = 404;
     const missing = await fetchRobots(origin, agent);
     assert.equal(isAllowed(missing.groups, agent, `${origin}/private/x`), true);
+    assert.deepEqual(missing.sitemaps, []);
     status = 503;
     const down = await fetchRobots(origin, agent);
     assert.equal(isAllowed(down.groups, agent, `${origin}/`), false);

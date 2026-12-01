@@ -106,10 +106,24 @@ async function discover(browser, site, ua) {
       log(site, `bot protection (${blockedBy}) answered PlumeBot with a challenge page; site not measured`);
       return { robots: robots.status, skipped, basket: [{ url: site.url, role: "homepage" }], pages: [], blockedBy };
     }
-    const basket = await buildBasket(site, shape.links, allowed, skipped, extraPages, (url) =>
-      log(site, `robots.txt disallows ${url}, skipped`),
+    const sample = await buildBasket(
+      site,
+      shape.links,
+      allowed,
+      skipped,
+      extraPages,
+      (url) => log(site, `robots.txt disallows ${url}, skipped`),
+      { now: startedAt, sitemaps: robots.sitemaps, userAgent: ua },
     );
-    return { robots: robots.status, skipped, basket, pages: [], blockedBy: null };
+    log(site, `basket ${sample.source} ${sample.seed} (${sample.basket.length} pages)`);
+    return {
+      robots: robots.status,
+      skipped,
+      basket: sample.basket,
+      sample: { seed: sample.seed, source: sample.source, disallowed: sample.disallowed },
+      pages: [],
+      blockedBy: null,
+    };
   } finally {
     await page.close();
   }
@@ -119,7 +133,7 @@ async function measurePage(port, entry, ua) {
   const config = { extends: "lighthouse:default", settings: lighthouseSettings(ua) };
   const result = await lighthouse(entry.url, { port, logLevel: "error", output: "json" }, config);
   const extracted = pageFromLighthouse(result?.lhr);
-  return { url: entry.url, role: entry.role, ...extracted };
+  return { url: entry.url, role: entry.role, seed: entry.seed ?? null, ...extracted };
 }
 
 mkdirSync(new URL("../data/raw", import.meta.url), { recursive: true });

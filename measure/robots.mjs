@@ -25,6 +25,17 @@ export function parseRobots(text) {
   return groups;
 }
 
+/** `Sitemap:` lines apply to the whole file, not to one user-agent group. */
+export function sitemapDirectives(text) {
+  const urls = [];
+  for (const raw of String(text ?? "").split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, "").trim();
+    const match = /^sitemap\s*:\s*(\S+)/i.exec(line);
+    if (match) urls.push(match[1]);
+  }
+  return urls;
+}
+
 function ruleMatches(path, pattern) {
   if (!pattern) return false;
   const anchored = pattern.endsWith("$");
@@ -66,10 +77,12 @@ export async function fetchRobots(origin, userAgent) {
       redirect: "follow",
       headers: userAgent ? { "User-Agent": userAgent } : {},
     });
-    if (response.status >= 500) return { groups: DISALLOW_ALL, status: `unreachable (HTTP ${response.status})` };
-    if (!response.ok) return { groups: [], status: `none (HTTP ${response.status})` };
-    return { groups: parseRobots(await response.text()), status: "read" };
+    if (response.status >= 500)
+      return { groups: DISALLOW_ALL, status: `unreachable (HTTP ${response.status})`, sitemaps: [] };
+    if (!response.ok) return { groups: [], status: `none (HTTP ${response.status})`, sitemaps: [] };
+    const text = await response.text();
+    return { groups: parseRobots(text), status: "read", sitemaps: sitemapDirectives(text) };
   } catch (error) {
-    return { groups: DISALLOW_ALL, status: `unreachable (${error.cause?.code || error.message})` };
+    return { groups: DISALLOW_ALL, status: `unreachable (${error.cause?.code || error.message})`, sitemaps: [] };
   }
 }
