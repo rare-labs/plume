@@ -72,8 +72,7 @@ export function annualFromMedian(bytes, rank, hosting) {
   const tonnesYear = (page.regionalGrams * visits * 12) / 1e6;
   const gbMonth = (bytes / 1e9) * visits;
   const bandwidthCad = cloudfrontUsdPerMonth(gbMonth) * 12 * CAD_PER_USD;
-  const hostingElectricityCad =
-    hosting === "quebec" ? page.dataCenterKwh * visits * 12 * RATE_M_CAD_PER_KWH : 0;
+  const hostingElectricityCad = hosting === "quebec" ? page.dataCenterKwh * visits * 12 * RATE_M_CAD_PER_KWH : 0;
   const visitorCad = page.deviceKwh * visits * 12 * RATE_D_CAD_PER_KWH;
   return {
     ...page,

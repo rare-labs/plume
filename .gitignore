@@ -7,3 +7,6 @@ dist
 data/raw
 .vercel
 *.log
+playwright-report
+test-results
+.lighthouseci

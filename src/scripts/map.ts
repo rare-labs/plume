@@ -23,7 +23,7 @@ export function boot(data: PreviewData) {
   let query = "";
   setLang(lang);
 
-  const panel = document.querySelector<HTMLElement>("#panel");
+  const panel = document.querySelector<HTMLElement>("#panel") as HTMLElement;
   const mapEl = document.querySelector<HTMLElement>("#map");
   if (!panel || !mapEl) return;
 
@@ -341,9 +341,7 @@ export function boot(data: PreviewData) {
     const el = document.createElement("div");
     el.className = "map-label";
     el.innerHTML = `<b>${title}</b><span>${sub}</span>`;
-    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset })
-      .setLngLat([lng, lat])
-      .addTo(map);
+    const marker = new maplibregl.Marker({ element: el, anchor: "left", offset }).setLngLat([lng, lat]).addTo(map);
     markers.push(marker);
   }
 
