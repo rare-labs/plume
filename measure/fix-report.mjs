@@ -1,5 +1,13 @@
 import { fileURLToPath } from "node:url";
-import { AVOIDABLE_AUDITS, LIGHTHOUSE_VERSION, pageFromLighthouse, totalsAgree, yearlyImpact } from "./avoidable.mjs";
+import {
+  AVOIDABLE_AUDITS,
+  LIGHTHOUSE_VERSION,
+  pageFromLighthouse,
+  sigfigs,
+  totalsAgree,
+  yearlyImpact,
+} from "./avoidable.mjs";
+import { median } from "./model.mjs";
 
 /**
  * A fix report for one measured page. The ranking is deterministic.
@@ -8,6 +16,8 @@ import { AVOIDABLE_AUDITS, LIGHTHOUSE_VERSION, pageFromLighthouse, totalsAgree, 
 
 export const DEFAULT_GROK_MODEL = "grok-4";
 export const GROK_CHAT_URL = "https://api.x.ai/v1/chat/completions";
+/** `--measure` loads the page this many times and keeps the per-resource median. */
+export const MEASURE_PASSES = 3;
 
 /** Lighthouse 12.8.2 audits that name a resource and a wastedBytes figure. Cache is not a first-visit saving. */
 export const FIX_AUDITS = [
@@ -61,13 +71,19 @@ export function findingsFromAudit(auditId, audit, pageUrl) {
       : `Lighthouse ${LIGHTHOUSE_VERSION} uses-long-cache-ttl for ${item.url}. ` +
         "wastedBytes is the transfer size times one minus the cache-hit probability. " +
         "It is not bytes missing from this first visit, and it is not included in the modelled impact.";
+    const passes = Number.isInteger(item.passes) ? item.passes : null;
+    const medianNote =
+      passes == null
+        ? ""
+        : ` Median of the ${passes} ${passes === 1 ? "pass" : "passes"} that contained this resource.`;
     findings.push({
       audit: auditId,
       kind: spec.kind,
       firstVisit,
       url: item.url,
       pageUrl,
-      bytes: evidence(round(wasted), firstVisit ? "measured" : "modelled", source),
+      passes,
+      bytes: evidence(round(wasted), firstVisit ? "measured" : "modelled", source + medianNote),
       totalBytes: bytesOf(item, "totalBytes") == null ? null : round(bytesOf(item, "totalBytes")),
     });
   }
@@ -80,6 +96,7 @@ export function largestResources(audit, limit = 10) {
     .filter((item) => item && typeof item.url === "string" && bytesOf(item, "totalBytes") != null)
     .map((item) => ({
       url: item.url,
+      passes: Number.isInteger(item.passes) ? item.passes : null,
       totalBytes: evidence(
         round(item.totalBytes),
         "measured",
@@ -94,11 +111,75 @@ function byBytes(a, b) {
   return b.bytes.value - a.bytes.value || a.audit.localeCompare(b.audit) || a.url.localeCompare(b.url);
 }
 
+/** Largest wastedBytes for each URL. Overlapping audits of one response count once. */
+export function dedupeByUrl(fixes) {
+  const byUrl = new Map();
+  for (const item of fixes) {
+    const current = byUrl.get(item.url);
+    if (current == null || item.bytes.value > current) byUrl.set(item.url, item.bytes.value);
+  }
+  let sum = 0;
+  for (const value of byUrl.values()) sum += value;
+  return sum;
+}
+
+function seenInPass(items) {
+  const inPass = new Map();
+  for (const item of items ?? []) {
+    if (!item || typeof item.url !== "string" || !item.url) continue;
+    const slot = inPass.get(item.url) ?? { wasted: null, total: null };
+    const wasted = bytesOf(item, "wastedBytes");
+    const total = bytesOf(item, "totalBytes");
+    if (wasted != null) slot.wasted = slot.wasted == null ? wasted : Math.max(slot.wasted, wasted);
+    if (total != null) slot.total = slot.total == null ? total : Math.max(slot.total, total);
+    inPass.set(item.url, slot);
+  }
+  return inPass;
+}
+
+/**
+ * Median wastedBytes and transfer size for each resource, across Lighthouse passes.
+ * `passes` on each item is how many passes contained that URL. A median of one observation is that observation.
+ */
+export function combinePassAudits(passes) {
+  const list = passes ?? [];
+  const ids = [...FIX_AUDITS.map((entry) => entry.id), "total-byte-weight"];
+  const audits = {};
+  for (const id of ids) {
+    const byUrl = new Map();
+    for (const pass of list) {
+      for (const [url, slot] of seenInPass(pass?.[id]?.details?.items)) {
+        const acc = byUrl.get(url) ?? { wasted: [], total: [] };
+        if (slot.wasted != null) acc.wasted.push(slot.wasted);
+        if (slot.total != null) acc.total.push(slot.total);
+        byUrl.set(url, acc);
+      }
+    }
+    const items = [];
+    for (const [url, acc] of byUrl) {
+      const wasted = median(acc.wasted);
+      const total = median(acc.total);
+      items.push({
+        url,
+        ...(wasted == null ? {} : { wastedBytes: wasted }),
+        ...(total == null ? {} : { totalBytes: total }),
+        passes: Math.max(acc.wasted.length, acc.total.length),
+      });
+    }
+    audits[id] = { details: { items } };
+  }
+  const totals = list
+    .map((pass) => pass?.["total-byte-weight"]?.numericValue)
+    .filter((value) => typeof value === "number" && Number.isFinite(value));
+  audits["total-byte-weight"].numericValue = median(totals);
+  return audits;
+}
+
 /**
  * One page. `published` is the already published PLv1 context (bytes, rank, hosting) used only for the comparison
  * and the visit scenario. It is not rewritten.
  */
-export function buildFixReport({ slug, name, pageUrl, audits, published }) {
+export function buildFixReport({ slug, name, pageUrl, audits, published, passCount = 1 }) {
   const page = pageFromLighthouse({ audits });
   const fixes = [];
   const caching = [];
@@ -109,8 +190,9 @@ export function buildFixReport({ slug, name, pageUrl, audits, published }) {
   fixes.sort(byBytes);
   caching.sort(byBytes);
   const lineSum = fixes.reduce((sum, item) => sum + item.bytes.value, 0);
-  // The same response can sit in two audits, so the raw sum can pass the bytes that were transferred.
-  const basis = page.ok && page.totalBytes != null ? Math.min(page.wastedBytes, page.totalBytes) : page.wastedBytes;
+  const deduped = dedupeByUrl(fixes);
+  // One URL in two audits counts once, at its largest wastedBytes. The result still cannot exceed the page.
+  const basis = page.ok ? (page.totalBytes != null ? Math.min(deduped, page.totalBytes) : deduped) : null;
   const hosting = published?.hosting ?? "unknown";
   const rank = published?.rank ?? null;
   const impact = yearlyImpact(basis, rank, hosting);
@@ -123,6 +205,7 @@ export function buildFixReport({ slug, name, pageUrl, audits, published }) {
     name: name ?? slug,
     pageUrl,
     lighthouse: LIGHTHOUSE_VERSION,
+    passCount,
     generatedBy: "deterministic",
     narrative: null,
     page: {
@@ -130,12 +213,14 @@ export function buildFixReport({ slug, name, pageUrl, audits, published }) {
       wastedBytes: evidence(
         page.wastedBytes,
         page.ok ? "measured" : "assumed",
-        `Uncapped sum of top-level wastedBytes on the audits named in METHODS.md (${AVOIDABLE_AUDITS.join(", ")}). Lighthouse ${LIGHTHOUSE_VERSION}. The modelled impact uses this sum capped at the page total.`,
+        `Uncapped sum of top-level wastedBytes on the audits named in METHODS.md (${AVOIDABLE_AUDITS.join(", ")}). Lighthouse ${LIGHTHOUSE_VERSION}. The modelled impact uses the largest figure per resource URL, capped at the page total.`,
       ),
       totalBytes: evidence(
         page.totalBytes,
         page.totalBytes == null ? "assumed" : "measured",
-        `Lighthouse ${LIGHTHOUSE_VERSION} total-byte-weight for ${pageUrl}`,
+        passCount > 1
+          ? `Median of ${passCount} Lighthouse ${LIGHTHOUSE_VERSION} total-byte-weight values for ${pageUrl}`
+          : `Lighthouse ${LIGHTHOUSE_VERSION} total-byte-weight for ${pageUrl}`,
       ),
       byAudit: page.byAudit,
       error: page.error,
@@ -145,13 +230,15 @@ export function buildFixReport({ slug, name, pageUrl, audits, published }) {
     largest: largestResources(audits?.["total-byte-weight"]),
     overlap: {
       lineItemSum: lineSum,
+      dedupedBytes: deduped,
       basisBytes: basis,
       repeatedUrls: [...new Set(fixes.map((item) => item.url))].filter(
         (url) => fixes.filter((item) => item.url === url).length > 1,
       ),
       note:
-        "The same response can appear in more than one audit, so the sum of the ranked lines can count some bytes twice. " +
-        "The modelled impact uses the METHODS sum, and that sum is itself capped at the page total.",
+        "The ranked lines are kept as Lighthouse reported them, so one response can be counted in two audits. " +
+        "The deduped basis keeps the largest wastedBytes for each resource URL and drops the smaller ones. " +
+        "Caching is not included. When that sum is larger than the page total, the basis is the page total.",
     },
     published: {
       bytesMedian: evidence(basket, basket == null ? "assumed" : "measured", "Published PLv1 desktop basket median"),
@@ -170,7 +257,7 @@ export function buildFixReport({ slug, name, pageUrl, audits, published }) {
       basisBytes: evidence(
         basis,
         page.ok ? "measured" : "assumed",
-        "First-visit wasted bytes from the METHODS audits on this page. Caching is excluded.",
+        "Largest first-visit wastedBytes for each resource URL, caching excluded, capped at the page total.",
       ),
       yearlyKwh: evidence(impact?.kwh ?? null, "modelled", ATTRIBUTION),
       yearlyTonnes: evidence(impact?.tonnes ?? null, "modelled", ATTRIBUTION),
@@ -229,8 +316,17 @@ function showUrl(url) {
   return url.length <= 120 ? url : `${url.slice(0, 117)}...`;
 }
 
+function seen(item) {
+  return item.passes != null && item.passes < 2 ? " · fewer than 2 passes" : "";
+}
+
 function row(item) {
-  return `| ${item.bytes.value.toLocaleString("en-CA")} | ${kb(item.bytes.value)} | ${item.audit} | ${showUrl(item.url)} |`;
+  return `| ${item.bytes.value.toLocaleString("en-CA")} | ${kb(item.bytes.value)} | ${item.audit}${seen(item)} | ${showUrl(item.url)} |`;
+}
+
+function sigText(value, unit) {
+  if (value == null || !Number.isFinite(value)) return "—";
+  return `${sigfigs(value, 2).toLocaleString("en-CA")} ${unit}`;
 }
 
 const NAMED = ["unused-javascript", "unused-css-rules", "modern-image-formats", "uses-long-cache-ttl"];
@@ -260,7 +356,9 @@ export function renderFixReport(report, { cacheLimit = 12 } = {}) {
     `# Fix report: ${report.name}`,
     "",
     `Page: ${report.pageUrl}`,
-    `Lighthouse ${report.lighthouse}, desktop, PlumeBot. One navigation, not a median of passes. This report is not published.`,
+    report.passCount > 1
+      ? `Lighthouse ${report.lighthouse}, desktop, PlumeBot. Median of ${report.passCount} navigations. An item seen in fewer than 2 passes is marked. This report is not published.`
+      : `Lighthouse ${report.lighthouse}, desktop, PlumeBot. One navigation, not a median of passes. This report is not published.`,
     `Lighthouse total: ${report.page.totalBytes.value == null ? "—" : report.page.totalBytes.value.toLocaleString("en-CA")} bytes. Published PLv1 homepage median: ${report.published.bytesHome.value == null ? "—" : report.published.bytesHome.value.toLocaleString("en-CA")} bytes. Published basket median: ${report.published.bytesMedian.value == null ? "—" : report.published.bytesMedian.value.toLocaleString("en-CA")} bytes.`,
     "",
     report.agreement.note,
@@ -272,7 +370,7 @@ export function renderFixReport(report, { cacheLimit = 12 } = {}) {
     "| ---: | ---: | --- | --- |",
     ...(report.fixes.length ? report.fixes.map(row) : ["| — | — | — | none |"]),
     "",
-    `Ranked line sum: ${report.overlap.lineItemSum.toLocaleString("en-CA")} bytes. ${report.overlap.note}`,
+    `Ranked line sum: ${report.overlap.lineItemSum.toLocaleString("en-CA")} bytes. Deduped basis: ${report.overlap.basisBytes == null ? "—" : report.overlap.basisBytes.toLocaleString("en-CA")} bytes. ${report.overlap.note}`,
     ...(report.overlap.repeatedUrls.length
       ? ["", `Counted in more than one audit: ${report.overlap.repeatedUrls.map(showUrl).join(", ")}.`]
       : []),
@@ -294,7 +392,7 @@ export function renderFixReport(report, { cacheLimit = 12 } = {}) {
     ...(report.largest.length
       ? report.largest.map(
           (item) =>
-            `| ${item.totalBytes.value.toLocaleString("en-CA")} | ${kb(item.totalBytes.value)} | ${showUrl(item.url)} |`,
+            `| ${item.totalBytes.value.toLocaleString("en-CA")} | ${kb(item.totalBytes.value)} | ${showUrl(item.url)}${seen(item)} |`,
         )
       : ["| — | — | none |"]),
     "",
@@ -302,9 +400,9 @@ export function renderFixReport(report, { cacheLimit = 12 } = {}) {
     "",
     `Basis: ${report.impact.basisBytes.value == null ? "—" : report.impact.basisBytes.value.toLocaleString("en-CA")} bytes. ${report.impact.basisBytes.source}`,
     "",
-    `Yearly operational energy: ${report.impact.yearlyKwh.value ?? "—"} kWh. ${report.impact.yearlyKwh.source}`,
+    `Yearly operational energy: ${sigText(report.impact.yearlyKwh.value, "kWh")}. ${report.impact.yearlyKwh.source}`,
     "",
-    `Yearly emissions: ${report.impact.yearlyTonnes.value ?? "—"} t. Same source. Not a savings claim.`,
+    `Yearly emissions: ${sigText(report.impact.yearlyTonnes.value, "t")}. Same source. Not a savings claim.`,
     "",
   ];
   if (report.narrative) {
@@ -330,7 +428,7 @@ async function readPublished(slug) {
   };
 }
 
-async function measurePage(url) {
+async function measurePasses(url, count) {
   const puppeteer = (await import("puppeteer-core")).default;
   const lighthouse = (await import("lighthouse-audits")).default;
   const { CHROME_FLAGS, RANK_PROFILE, userAgentFor } = await import("./protocol.mjs");
@@ -346,15 +444,16 @@ async function measurePage(url) {
     const settings = lighthouseSettings(ua);
     settings.onlyAudits = [...settings.onlyAudits, "uses-long-cache-ttl"];
     const port = Number(new URL(browser.wsEndpoint()).port);
-    const result = await lighthouse(
-      url,
-      { port, logLevel: "error", output: "json" },
-      {
-        extends: "lighthouse:default",
-        settings,
-      },
-    );
-    return result?.lhr?.audits ?? {};
+    const passes = [];
+    for (let index = 0; index < count; index += 1) {
+      const result = await lighthouse(
+        url,
+        { port, logLevel: "error", output: "json" },
+        { extends: "lighthouse:default", settings },
+      );
+      passes.push(result?.lhr?.audits ?? {});
+    }
+    return passes;
   } finally {
     await browser.close();
   }
@@ -366,23 +465,44 @@ async function main() {
   const context = await readPublished(slug);
   const lhrPath = arg("lhr");
   let audits;
+  let passCount;
   let pageUrl = arg("url") || context.pageUrl;
   if (lhrPath) {
     const { readFileSync } = await import("node:fs");
     const raw = JSON.parse(readFileSync(lhrPath, "utf8"));
-    audits = raw.audits || raw.lhr?.audits;
     pageUrl = raw.requestedUrl || raw.lhr?.requestedUrl || pageUrl;
+    if (Array.isArray(raw.passes)) {
+      audits = combinePassAudits(raw.passes);
+      passCount = raw.passes.length;
+    } else {
+      audits = raw.audits || raw.lhr?.audits;
+      passCount = raw.passCount ?? 1;
+    }
   } else if (process.argv.includes("--measure")) {
-    audits = await measurePage(pageUrl);
+    const passes = await measurePasses(pageUrl, MEASURE_PASSES);
+    audits = combinePassAudits(passes);
+    passCount = passes.length;
+    const save = arg("save");
+    if (save) {
+      const { writeFileSync } = await import("node:fs");
+      writeFileSync(save, JSON.stringify({ requestedUrl: pageUrl, passCount, passes }));
+    }
   } else {
     throw new Error("Pass --lhr=file.json or --measure");
   }
   const save = arg("save");
-  if (save) {
+  if (save && !process.argv.includes("--measure")) {
     const { writeFileSync } = await import("node:fs");
-    writeFileSync(save, JSON.stringify({ requestedUrl: pageUrl, audits }));
+    writeFileSync(save, JSON.stringify({ requestedUrl: pageUrl, passCount, audits }));
   }
-  const report = buildFixReport({ slug, name: context.name, pageUrl, audits, published: context.published });
+  const report = buildFixReport({
+    slug,
+    name: context.name,
+    pageUrl,
+    audits,
+    published: context.published,
+    passCount,
+  });
   const finished = await withGrokNarrative(report);
   process.stdout.write(`${renderFixReport(finished)}\n`);
 }

@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { sigfigs } from "../measure/avoidable.mjs";
 import {
   DEFAULT_GROK_MODEL,
   FIX_AUDITS,
   GROK_CHAT_URL,
+  MEASURE_PASSES,
   buildFixReport,
+  combinePassAudits,
   findingsFromAudit,
   grokModel,
   renderFixReport,
@@ -101,8 +104,17 @@ describe("fix report", () => {
     assert.equal(report.agreement.reliable, false);
     const text = renderFixReport(report);
     assert.match(text, /First visit, ranked by wasted bytes/);
+    assert.match(text, /Ranked line sum:/);
+    assert.match(text, /Deduped basis:/);
     assert.match(text, /Not a savings claim/);
     assert.match(text, /hero\.jpg/);
+    const kwh = sigfigs(report.impact.yearlyKwh.value, 2).toLocaleString("en-CA");
+    const tonnes = sigfigs(report.impact.yearlyTonnes.value, 2).toLocaleString("en-CA");
+    assert.match(text, new RegExp(kwh.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(text, new RegExp(`${tonnes.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} t`));
+    assert.notEqual(String(report.impact.yearlyKwh.value), kwh.replace(/,/g, ""));
+    assert.equal(text.includes(String(report.impact.yearlyKwh.value)), false);
+    assert.equal(text.includes(String(report.impact.yearlyTonnes.value)), false);
   });
 
   it("caps the impact basis at the page total when overlapping audits exceed it", () => {
@@ -168,6 +180,47 @@ describe("fix report", () => {
       published,
     });
     assert.deepEqual(report.overlap.repeatedUrls, ["https://images.radio-canada.ca/hero.jpg"]);
+    assert.equal(report.overlap.lineItemSum, 256_000);
+    assert.equal(report.overlap.dedupedBytes, 250_000);
+    assert.equal(report.impact.basisBytes.value, 250_000);
+  });
+
+  it("keeps the per-resource median and flags a resource seen in one pass", () => {
+    assert.equal(MEASURE_PASSES, 3);
+    const weight = (total) => ({ numericValue: total, details: { items: [{ url: "https://x", totalBytes: total }] } });
+    const combined = combinePassAudits([
+      {
+        "unused-javascript": { details: { items: [item("https://ici.radio-canada.ca/once.js", 100)] } },
+        "total-byte-weight": weight(1_000_000),
+      },
+      {
+        "unused-javascript": { details: { items: [item("https://ici.radio-canada.ca/often.js", 40)] } },
+        "total-byte-weight": weight(2_000_000),
+      },
+      {
+        "unused-javascript": { details: { items: [item("https://ici.radio-canada.ca/often.js", 80)] } },
+        "total-byte-weight": weight(3_000_000),
+      },
+    ]);
+    const report = buildFixReport({
+      slug: "radio-canada",
+      pageUrl,
+      audits: combined,
+      published,
+      passCount: 3,
+    });
+    const once = report.fixes.find((entry) => entry.url.endsWith("/once.js"));
+    const often = report.fixes.find((entry) => entry.url.endsWith("/often.js"));
+    assert.equal(once.bytes.value, 100);
+    assert.equal(once.passes, 1);
+    assert.equal(often.bytes.value, 60);
+    assert.equal(often.passes, 2);
+    assert.equal(report.page.totalBytes.value, 2_000_000);
+    const text = renderFixReport(report);
+    const line = (name) => text.split("\n").find((entry) => entry.includes(name));
+    assert.match(text, /Median of 3 navigations/);
+    assert.match(line("once.js"), /fewer than 2 passes/);
+    assert.equal(line("often.js").includes("fewer than 2 passes"), false);
   });
 
   it("covers the audits the spike asked for", () => {
