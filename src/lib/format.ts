@@ -36,5 +36,3 @@ export function ordinal(rank: number, lang: Lang): string {
   if (lang === "fr") return rank === 1 ? "1er" : `${rank}e`;
   return `#${rank}`;
 }
-
-export const ciRedProof: number = "deliberate type error";
