@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0.0",
   "product": "Plume",
   "edition": "Québec",
   "measuredLabel": "2026-11-30",
@@ -6,36 +7,104 @@
   "method": {
     "co2js": "0.19.0",
     "compare": "Median transferred bytes across the homepage and a small basket of interior pages, multiplied by a visit scenario set by the origin's CrUX Canada rank.",
-    "quebecGridGPerKwh": 41,
+    "quebecGridGPerKwh": {
+      "value": 41,
+      "status": "modelled",
+      "source": "Electricity Maps 2025 yearly average, zone CA-QC, shipped in CO2.js"
+    },
     "quebecGridSource": "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
-    "anchorRank": 1000,
-    "anchorVisitsPerMonth": 5000000,
+    "anchorRank": {
+      "value": 1000,
+      "status": "assumed",
+      "source": "Plume visit scenario anchor"
+    },
+    "anchorVisitsPerMonth": {
+      "value": 5000000,
+      "status": "assumed",
+      "source": "Plume visit scenario anchor"
+    },
     "crux": "Chrome UX Report, Canada, October 2026, Internet Health Report country list"
   },
   "totals": {
-    "mwh": 203.0470814376,
-    "tonnes": 116.29450726016398,
-    "houses": 16.191952267751198,
-    "panels": 426.56949881848743,
-    "sites": 14,
-    "measured": 13
+    "mwh": {
+      "value": 203.0470814376,
+      "status": "modelled",
+      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+    },
+    "tonnes": {
+      "value": 116.29450726016398,
+      "status": "modelled",
+      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+    },
+    "houses": {
+      "value": 16.191952267751198,
+      "status": "modelled",
+      "source": "Total electricity ÷ 12540 kWh, one Québec house's yearly space heating"
+    },
+    "panels": {
+      "value": 426.56949881848743,
+      "status": "modelled",
+      "source": "Total electricity ÷ 476 kWh, one solar panel's yearly output in Québec"
+    },
+    "sites": {
+      "value": 14,
+      "status": "measured",
+      "source": "Count of organizations in data/sites.json"
+    },
+    "measured": {
+      "value": 13,
+      "status": "measured",
+      "source": "Count of organizations with a measured page weight"
+    }
   },
   "cities": [
     {
       "id": "montreal",
       "name": "Montréal",
-      "lat": 45.5,
-      "lng": -73.62,
-      "sites": 9,
-      "mwh": 159.1010343336
+      "lat": {
+        "value": 45.5,
+        "status": "assumed",
+        "source": "Hand-placed corridor centre"
+      },
+      "lng": {
+        "value": -73.62,
+        "status": "assumed",
+        "source": "Hand-placed corridor centre"
+      },
+      "sites": {
+        "value": 9,
+        "status": "measured",
+        "source": "Count of organizations with a measured page weight"
+      },
+      "mwh": {
+        "value": 159.1010343336,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      }
     },
     {
       "id": "quebec",
       "name": "Québec / Lévis",
-      "lat": 46.81,
-      "lng": -71.21,
-      "sites": 4,
-      "mwh": 43.946047103999994
+      "lat": {
+        "value": 46.81,
+        "status": "assumed",
+        "source": "Hand-placed corridor centre"
+      },
+      "lng": {
+        "value": -71.21,
+        "status": "assumed",
+        "source": "Hand-placed corridor centre"
+      },
+      "sites": {
+        "value": 4,
+        "status": "measured",
+        "source": "Count of organizations with a measured page weight"
+      },
+      "mwh": {
+        "value": 43.946047103999994,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      }
     }
   ],
   "sites": [
@@ -46,23 +115,82 @@
       "sector": "Media",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.5182,
-      "lng": -73.55092,
       "place": "Maison de Radio-Canada",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "F",
-      "mwh": 55.18798704000001,
-      "tonnes": 31.8497269536,
-      "orgCad": 31824.852860160005,
-      "visitorCad": 2535.6888725760004,
-      "wh": 0.9197997840000002,
-      "grams": 0.53082878256,
-      "bytesMedian": 4741236,
-      "bytesHome": 5124503,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 45.5182,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.55092,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 55.18798704000001,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 31.8497269536,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 31824.852860160005,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 2535.6888725760004,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.9197997840000002,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.53082878256,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 4741236,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 5124503,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "la-presse",
@@ -71,23 +199,82 @@
       "sector": "Media",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50663,
-      "lng": -73.5571,
       "place": "750, boulevard Saint-Laurent",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "F",
-      "mwh": 38.675273520000005,
-      "tonnes": 22.320018676799997,
-      "orgCad": 22123.548550080002,
-      "visitorCad": 1776.9892682880004,
-      "wh": 0.644587892,
-      "grams": 0.37200031128,
-      "bytesMedian": 3322618,
-      "bytesHome": 5601988,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 45.50663,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.5571,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 38.675273520000005,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 22.320018676799997,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 22123.548550080002,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 1776.9892682880004,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.644587892,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.37200031128,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 3322618,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 5601988,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "le-devoir",
@@ -96,23 +283,82 @@
       "sector": "Media",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.51461,
-      "lng": -73.55893,
       "place": "1265, rue Berri",
-      "hosting": "cdn",
-      "hostingMeasured": "unknown",
-      "grade": "F",
-      "mwh": 34.88887464,
-      "tonnes": 20.134837137599998,
-      "orgCad": 19899.01969056,
-      "visitorCad": 1603.0179020159999,
-      "wh": 0.581481244,
-      "grams": 0.33558061895999997,
-      "bytesMedian": 2997326,
-      "bytesHome": 3798629,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 45.51461,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.55893,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 34.88887464,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 20.134837137599998,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 19899.01969056,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 1603.0179020159999,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.581481244,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.33558061895999997,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 2997326,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 3798629,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "desjardins",
@@ -121,23 +367,82 @@
       "sector": "Finance",
       "city": "Lévis",
       "corridor": "Québec / Lévis",
-      "lat": 46.8017,
-      "lng": -71.1698,
       "place": "100, rue des Commandeurs",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "D",
-      "mwh": 16.79823108,
-      "tonnes": 9.6944842872,
-      "orgCad": 9032.668807590002,
-      "visitorCad": 771.8181059520001,
-      "wh": 0.27997051800000006,
-      "grams": 0.16157473812,
-      "bytesMedian": 1443147,
-      "bytesHome": 1582466,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 46.8017,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -71.1698,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "D",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 16.79823108,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 9.6944842872,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 9032.668807590002,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 771.8181059520001,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.27997051800000006,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.16157473812,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 1443147,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 1582466,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "ville-de-montreal",
@@ -146,23 +451,82 @@
       "sector": "City",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50884,
-      "lng": -73.55414,
       "place": "Hôtel de ville",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "F",
-      "mwh": 13.845505296,
-      "tonnes": 7.99042666464,
-      "orgCad": 7189.505838108002,
-      "visitorCad": 636.1510103424001,
-      "wh": 1.153792108,
-      "grams": 0.66586888872,
-      "bytesMedian": 5947382,
-      "bytesHome": 6313049,
-      "pageCount": 5,
-      "cruxRank": 5000,
-      "visitsPerMonth": 1000000
+      "lat": {
+        "value": 45.50884,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.55414,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 13.845505296,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 7.99042666464,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 7189.505838108002,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 636.1510103424001,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 1.153792108,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.66586888872,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 5947382,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 6313049,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 5000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 1000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "gouvernement-du-quebec",
@@ -171,23 +535,82 @@
       "sector": "Government",
       "city": "Québec",
       "corridor": "Québec / Lévis",
-      "lat": 46.80868,
-      "lng": -71.2142,
       "place": "Hôtel du Parlement",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "C",
-      "mwh": 16.40632392,
-      "tonnes": 9.468309412799998,
-      "orgCad": 8788.030863660002,
-      "visitorCad": 753.811386048,
-      "wh": 0.27343873199999996,
-      "grams": 0.15780515688,
-      "bytesMedian": 1409478,
-      "bytesHome": 1409478,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 46.80868,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -71.2142,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "C",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 16.40632392,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 9.468309412799998,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 8788.030863660002,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 753.811386048,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.27343873199999996,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.15780515688,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 1409478,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 1409478,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "mcgill",
@@ -196,23 +619,82 @@
       "sector": "University",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50689,
-      "lng": -73.57871,
       "place": "845, rue Sherbrooke Ouest",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "C",
-      "mwh": 12.672840480000001,
-      "tonnes": 7.3136660832,
-      "orgCad": 6457.50005004,
-      "visitorCad": 582.271293312,
-      "wh": 0.211214008,
-      "grams": 0.12189443472,
-      "bytesMedian": 1088732,
-      "bytesHome": 1088732,
-      "pageCount": 5,
-      "cruxRank": 1000,
-      "visitsPerMonth": 5000000
+      "lat": {
+        "value": 45.50689,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.57871,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "C",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 12.672840480000001,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 7.3136660832,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 6457.50005004,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 582.271293312,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.211214008,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.12189443472,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 1088732,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 1088732,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 5000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "universite-laval",
@@ -221,23 +703,82 @@
       "sector": "University",
       "city": "Québec",
       "corridor": "Québec / Lévis",
-      "lat": 46.78117,
-      "lng": -71.27414,
       "place": "Cité-Universitaire",
-      "hosting": "quebec",
-      "hostingMeasured": "quebec",
-      "grade": "E",
-      "mwh": 4.611593399999999,
-      "tonnes": 2.0691553994999996,
-      "orgCad": 1507.7365931100005,
-      "visitorCad": 211.88607696,
-      "wh": 0.38429945,
-      "grams": 0.172429616625,
-      "bytesMedian": 1980925,
-      "bytesHome": 2157264,
-      "pageCount": 5,
-      "cruxRank": 5000,
-      "visitsPerMonth": 1000000
+      "lat": {
+        "value": 46.78117,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -71.27414,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "quebec",
+        "status": "measured",
+        "source": "Server confirmed in Québec and no CDN in the response headers"
+      },
+      "grade": {
+        "value": "E",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 4.611593399999999,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 2.0691553994999996,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 1507.7365931100005,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 211.88607696,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.38429945,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.172429616625,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 1980925,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 2157264,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 5000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 1000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "ville-de-quebec",
@@ -246,23 +787,82 @@
       "sector": "City",
       "city": "Québec",
       "corridor": "Québec / Lévis",
-      "lat": 46.81388,
-      "lng": -71.20797,
       "place": "Hôtel de ville",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "F",
-      "mwh": 6.129898704,
-      "tonnes": 3.53764669536,
-      "orgCad": 2373.2372788920006,
-      "visitorCad": 281.6467272576,
-      "wh": 0.510824892,
-      "grams": 0.29480389128,
-      "bytesMedian": 2633118,
-      "bytesHome": 2351894,
-      "pageCount": 5,
-      "cruxRank": 5000,
-      "visitsPerMonth": 1000000
+      "lat": {
+        "value": 46.81388,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -71.20797,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 6.129898704,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 3.53764669536,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 2373.2372788920006,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 281.6467272576,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.510824892,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.29480389128,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 2633118,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 2351894,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 5000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 1000000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "bombardier",
@@ -271,23 +871,82 @@
       "sector": "Industry",
       "city": "Dorval",
       "corridor": "Montréal",
-      "lat": 45.47602,
-      "lng": -73.72874,
       "place": "Registered office, Dorval H4S 1Y9",
-      "hosting": "cdn",
-      "hostingMeasured": "unknown",
-      "grade": "F",
-      "mwh": 0.9439085520000001,
-      "tonnes": 0.54474227568,
-      "orgCad": 0,
-      "visitorCad": 43.3691921088,
-      "wh": 0.7865904600000001,
-      "grams": 0.4539518964,
-      "bytesMedian": 4054590,
-      "bytesHome": 4054590,
-      "pageCount": 5,
-      "cruxRank": 50000,
-      "visitsPerMonth": 100000
+      "lat": {
+        "value": 45.47602,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.72874,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 0.9439085520000001,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 0.54474227568,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 0,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 43.3691921088,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.7865904600000001,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.4539518964,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 4054590,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 4054590,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 50000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 100000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "udem",
@@ -296,23 +955,82 @@
       "sector": "University",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50476,
-      "lng": -73.61454,
       "place": "2900, boulevard Édouard-Montpetit",
-      "hosting": "quebec",
-      "hostingMeasured": "quebec",
-      "grade": "E",
-      "mwh": 2.2925538719999996,
-      "tonnes": 1.02863583396,
-      "orgCad": 40.8949068528,
-      "visitorCad": 105.33457831679999,
-      "wh": 0.38209231199999993,
-      "grams": 0.17143930565999999,
-      "bytesMedian": 1969548,
-      "bytesHome": 2656427,
-      "pageCount": 5,
-      "cruxRank": 10000,
-      "visitsPerMonth": 500000
+      "lat": {
+        "value": 45.50476,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.61454,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "quebec",
+        "status": "measured",
+        "source": "Server confirmed in Québec and no CDN in the response headers"
+      },
+      "grade": {
+        "value": "E",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 2.2925538719999996,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 1.02863583396,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 40.8949068528,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 105.33457831679999,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.38209231199999993,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.17143930565999999,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 1969548,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 2656427,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 10000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 500000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "dialogue",
@@ -321,23 +1039,82 @@
       "sector": "Health",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50054,
-      "lng": -73.57703,
       "place": "2200, rue Stanley",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": "E",
-      "mwh": 0.48784380720000003,
-      "tonnes": 0.281541199248,
-      "orgCad": 0,
-      "visitorCad": 22.414662679679996,
-      "wh": 0.40653650599999996,
-      "grams": 0.23461766604,
-      "bytesMedian": 2095549,
-      "bytesHome": 2636170,
-      "pageCount": 5,
-      "cruxRank": 50000,
-      "visitsPerMonth": 100000
+      "lat": {
+        "value": 45.50054,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.57703,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": "E",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 0.48784380720000003,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 0.281541199248,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 0,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 22.414662679679996,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.40653650599999996,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.23461766604,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 2095549,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 2636170,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 50000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 100000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "hopper",
@@ -346,23 +1123,82 @@
       "sector": "Travel",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.53,
-      "lng": -73.59,
       "place": "Montréal, street address not verified",
-      "hosting": "cdn",
-      "hostingMeasured": "unknown",
-      "grade": "F",
-      "mwh": 0.10624712639999999,
-      "tonnes": 0.06131664057599999,
-      "orgCad": 0,
-      "visitorCad": 4.8816720921600005,
-      "wh": 0.88539272,
-      "grams": 0.5109720047999999,
-      "bytesMedian": 4563880,
-      "bytesHome": 6909599,
-      "pageCount": 5,
-      "cruxRank": 500000,
-      "visitsPerMonth": 10000
+      "lat": {
+        "value": 45.53,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.59,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "unknown",
+        "status": "assumed",
+        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+      },
+      "grade": {
+        "value": "F",
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": 0.10624712639999999,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": 0.06131664057599999,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": 0,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": 4.8816720921600005,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": 0.88539272,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": 0.5109720047999999,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": 4563880,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": 6909599,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 5,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 500000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": 10000,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      }
     },
     {
       "slug": "hydro-quebec",
@@ -371,23 +1207,83 @@
       "sector": "Utility",
       "city": "Montréal",
       "corridor": "Montréal",
-      "lat": 45.50791,
-      "lng": -73.56265,
       "place": "75, boulevard René-Lévesque Ouest",
-      "hosting": "cdn",
-      "hostingMeasured": "cdn",
-      "grade": null,
-      "mwh": null,
-      "tonnes": null,
-      "orgCad": null,
-      "visitorCad": null,
-      "wh": null,
-      "grams": null,
-      "bytesMedian": null,
-      "bytesHome": null,
-      "pageCount": 0,
-      "cruxRank": 1000,
-      "visitsPerMonth": null
+      "lat": {
+        "value": 45.50791,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "lng": {
+        "value": -73.56265,
+        "status": "assumed",
+        "source": "data/sites.json: placed by hand at the organization's address"
+      },
+      "hosting": {
+        "value": "cdn",
+        "status": "measured",
+        "source": "CDN found in the homepage response headers"
+      },
+      "grade": {
+        "value": null,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
+      },
+      "mwh": {
+        "value": null,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "tonnes": {
+        "value": null,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      },
+      "orgCad": {
+        "value": null,
+        "status": "modelled",
+        "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
+      },
+      "visitorCad": {
+        "value": null,
+        "status": "modelled",
+        "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
+      },
+      "wh": {
+        "value": null,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "grams": {
+        "value": null,
+        "status": "modelled",
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+      },
+      "bytesMedian": {
+        "value": null,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "bytesHome": {
+        "value": null,
+        "status": "measured",
+        "source": "Plume crawl before PLv1: one cold load per page"
+      },
+      "pageCount": {
+        "value": 0,
+        "status": "measured",
+        "source": "Pages measured with the pre-PLv1 crawl"
+      },
+      "cruxRank": {
+        "value": 1000,
+        "status": "measured",
+        "source": "Chrome UX Report, Canada, October 2026, rank bucket"
+      },
+      "visitsPerMonth": {
+        "value": null,
+        "status": "modelled",
+        "source": "Visit scenario from the CrUX Canada rank: rank 1000 = 5000000 visits/month, scaled by 1/rank"
+      },
+      "reason": "Response was only a few kilobytes, so it was not treated as the page."
     }
   ]
 }

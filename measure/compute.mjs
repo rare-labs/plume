@@ -10,6 +10,7 @@ import {
   median,
 } from "./model.mjs";
 import { PROTOCOL, RANK_PROFILE } from "./protocol.mjs";
+import { labelResults, reasonFor } from "./labels.mjs";
 
 const crawl = JSON.parse(readFileSync(new URL("../data/raw/crawl-plv1.json", import.meta.url), "utf8"));
 if (crawl.protocol !== PROTOCOL) throw new Error(`raw crawl is ${crawl.protocol}, expected ${PROTOCOL}`);
@@ -46,8 +47,7 @@ const sites = crawl.sites.map((site) => {
     lat: site.lat,
     lng: site.lng,
     place: site.place,
-    hosting: site.hosting === "unknown" ? "cdn" : site.hosting,
-    hostingMeasured: site.hosting,
+    hosting: site.hosting,
     grade: annual?.grade ?? null,
     mwh: annual ? annual.operationalKwhYear / 1000 : null,
     tonnes: annual ? annual.tonnesYear : null,
@@ -60,8 +60,6 @@ const sites = crawl.sites.map((site) => {
     pageCount: rank.pageCount,
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,
-    protocol: PROTOCOL,
-    hostingDetected: site.hosting,
     profiles,
   };
 });
@@ -87,7 +85,6 @@ for (const site of ranked) {
 
 const results = {
   product: "Plume",
-  protocol: PROTOCOL,
   edition: "Québec",
   measuredLabel: new Date().toISOString().slice(0, 10),
   preview: false,
@@ -114,5 +111,7 @@ const results = {
 };
 
 mkdirSync(new URL("../data/public", import.meta.url), { recursive: true });
-writeFileSync(new URL("../data/public/results.json", import.meta.url), JSON.stringify(results, null, 2));
+const reasons = Object.fromEntries(crawl.sites.map((site) => [site.slug, reasonFor(site)]));
+const labelledResults = labelResults(results, { protocol: PROTOCOL, reasons });
+writeFileSync(new URL("../data/public/results.json", import.meta.url), JSON.stringify(labelledResults, null, 2));
 console.log(`wrote ${ranked.length}/${sites.length} measured sites, ${totalMwh.toFixed(1)} MWh`);

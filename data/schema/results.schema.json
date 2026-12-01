@@ -1,52 +1,68 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://plume-overload8.vercel.app/schema/results.schema.json",
-  "title": "Plume public results",
+  "$id": "https://plume-overload8.vercel.app/schema/results.schema.v2.json",
+  "title": "Plume public results, schema 2",
+  "$comment": "Every number is a { value, status, source } object. A bare number anywhere is invalid: objects are closed (additionalProperties false) and scripts/validate-schemas.mjs also rejects any number outside a labelled value.",
   "type": "object",
-  "required": ["product", "edition", "measuredLabel", "preview", "method", "totals", "cities", "sites"],
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "product",
+    "edition",
+    "measuredLabel",
+    "preview",
+    "method",
+    "totals",
+    "cities",
+    "sites"
+  ],
   "properties": {
+    "schemaVersion": { "const": "2.0.0" },
     "product": { "type": "string" },
     "edition": { "type": "string" },
+    "protocol": { "$ref": "#/definitions/protocol" },
     "measuredLabel": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "preview": { "type": "boolean" },
-    "protocol": { "$ref": "#/definitions/protocol" },
     "method": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["co2js", "quebecGridGPerKwh", "anchorRank", "anchorVisitsPerMonth"],
       "properties": {
         "co2js": { "type": "string" },
         "compare": { "type": "string" },
-        "quebecGridGPerKwh": { "type": "number", "exclusiveMinimum": 0 },
+        "quebecGridGPerKwh": { "$ref": "#/definitions/positiveNumber" },
         "quebecGridSource": { "type": "string" },
-        "anchorRank": { "type": "integer", "minimum": 1 },
-        "anchorVisitsPerMonth": { "type": "number", "exclusiveMinimum": 0 },
+        "anchorRank": { "$ref": "#/definitions/positiveNumber" },
+        "anchorVisitsPerMonth": { "$ref": "#/definitions/positiveNumber" },
         "crux": { "type": "string" }
       }
     },
     "totals": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["mwh", "tonnes", "houses", "panels", "sites", "measured"],
       "properties": {
-        "mwh": { "type": "number", "minimum": 0 },
-        "tonnes": { "type": "number", "minimum": 0 },
-        "houses": { "type": "number", "minimum": 0 },
-        "panels": { "type": "number", "minimum": 0 },
-        "sites": { "type": "integer", "minimum": 0 },
-        "measured": { "type": "integer", "minimum": 0 }
+        "mwh": { "$ref": "#/definitions/number" },
+        "tonnes": { "$ref": "#/definitions/number" },
+        "houses": { "$ref": "#/definitions/number" },
+        "panels": { "$ref": "#/definitions/number" },
+        "sites": { "$ref": "#/definitions/count" },
+        "measured": { "$ref": "#/definitions/count" }
       }
     },
     "cities": {
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["id", "name", "lat", "lng", "sites", "mwh"],
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
-          "lat": { "type": "number" },
-          "lng": { "type": "number" },
-          "sites": { "type": "integer", "minimum": 0 },
-          "mwh": { "type": "number", "minimum": 0 }
+          "lat": { "$ref": "#/definitions/number" },
+          "lng": { "$ref": "#/definitions/number" },
+          "sites": { "$ref": "#/definitions/count" },
+          "mwh": { "$ref": "#/definitions/number" }
         }
       }
     },
@@ -57,22 +73,68 @@
   },
   "definitions": {
     "protocol": { "type": "string", "pattern": "^PLv[0-9]+$" },
-    "nullableNumber": { "type": ["number", "null"] },
-    "grade": { "enum": ["A+", "A", "B", "C", "D", "E", "F", null] },
+    "status": { "enum": ["measured", "modelled", "assumed"] },
+    "labelled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "source"],
+      "properties": {
+        "value": true,
+        "status": { "$ref": "#/definitions/status" },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "number": {
+      "allOf": [
+        { "$ref": "#/definitions/labelled" },
+        { "type": "object", "properties": { "value": { "type": ["number", "null"] } } }
+      ]
+    },
+    "positiveNumber": {
+      "allOf": [
+        { "$ref": "#/definitions/labelled" },
+        { "type": "object", "properties": { "value": { "type": "number", "exclusiveMinimum": 0 } } }
+      ]
+    },
+    "count": {
+      "allOf": [
+        { "$ref": "#/definitions/labelled" },
+        { "type": "object", "properties": { "value": { "type": ["integer", "null"], "minimum": 0 } } }
+      ]
+    },
+    "grade": {
+      "allOf": [
+        { "$ref": "#/definitions/labelled" },
+        { "type": "object", "properties": { "value": { "enum": ["A+", "A", "B", "C", "D", "E", "F", null] } } }
+      ]
+    },
+    "hosting": {
+      "allOf": [
+        { "$ref": "#/definitions/labelled" },
+        {
+          "type": "object",
+          "properties": { "value": { "enum": ["cdn", "quebec", "unknown"] } },
+          "if": { "type": "object", "properties": { "value": { "const": "unknown" } } },
+          "then": { "type": "object", "properties": { "status": { "const": "assumed" } } }
+        }
+      ]
+    },
     "profile": {
       "type": "object",
-      "required": ["bytesMedian", "mediaBytesMedian", "spread", "unstable", "passes"],
+      "additionalProperties": false,
+      "required": ["bytesMedian", "mediaBytesMedian", "spread", "unstable", "passes", "pageCount"],
       "properties": {
-        "bytesMedian": { "type": ["integer", "null"], "minimum": 0 },
-        "mediaBytesMedian": { "type": ["integer", "null"], "minimum": 0 },
-        "spread": { "type": ["number", "null"], "minimum": 0 },
+        "bytesMedian": { "$ref": "#/definitions/count" },
+        "mediaBytesMedian": { "$ref": "#/definitions/count" },
+        "spread": { "$ref": "#/definitions/number" },
         "unstable": { "type": "boolean" },
-        "passes": { "type": "integer", "minimum": 0 },
-        "pageCount": { "type": "integer", "minimum": 0 }
+        "passes": { "$ref": "#/definitions/count" },
+        "pageCount": { "$ref": "#/definitions/count" }
       }
     },
     "site": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "slug",
         "name",
@@ -80,11 +142,10 @@
         "sector",
         "city",
         "corridor",
+        "place",
         "lat",
         "lng",
-        "place",
         "hosting",
-        "hostingMeasured",
         "grade",
         "mwh",
         "tonnes",
@@ -105,24 +166,22 @@
         "sector": { "type": "string" },
         "city": { "type": "string" },
         "corridor": { "type": "string" },
-        "lat": { "type": "number" },
-        "lng": { "type": "number" },
         "place": { "type": "string" },
-        "hosting": { "enum": ["cdn", "quebec"] },
-        "hostingMeasured": { "enum": ["cdn", "quebec", "unknown"] },
-        "hostingDetected": { "enum": ["cdn", "quebec", "unknown"] },
+        "lat": { "$ref": "#/definitions/number" },
+        "lng": { "$ref": "#/definitions/number" },
+        "hosting": { "$ref": "#/definitions/hosting" },
         "grade": { "$ref": "#/definitions/grade" },
-        "mwh": { "$ref": "#/definitions/nullableNumber" },
-        "tonnes": { "$ref": "#/definitions/nullableNumber" },
-        "orgCad": { "$ref": "#/definitions/nullableNumber" },
-        "visitorCad": { "$ref": "#/definitions/nullableNumber" },
-        "wh": { "$ref": "#/definitions/nullableNumber" },
-        "grams": { "$ref": "#/definitions/nullableNumber" },
-        "bytesMedian": { "type": ["integer", "null"], "minimum": 0 },
-        "bytesHome": { "type": ["integer", "null"], "minimum": 0 },
-        "pageCount": { "type": "integer", "minimum": 0 },
-        "cruxRank": { "type": "integer", "minimum": 1 },
-        "visitsPerMonth": { "$ref": "#/definitions/nullableNumber" },
+        "mwh": { "$ref": "#/definitions/number" },
+        "tonnes": { "$ref": "#/definitions/number" },
+        "orgCad": { "$ref": "#/definitions/number" },
+        "visitorCad": { "$ref": "#/definitions/number" },
+        "wh": { "$ref": "#/definitions/number" },
+        "grams": { "$ref": "#/definitions/number" },
+        "bytesMedian": { "$ref": "#/definitions/count" },
+        "bytesHome": { "$ref": "#/definitions/count" },
+        "pageCount": { "$ref": "#/definitions/count" },
+        "cruxRank": { "$ref": "#/definitions/count" },
+        "visitsPerMonth": { "$ref": "#/definitions/number" },
         "protocol": { "$ref": "#/definitions/protocol" },
         "profiles": {
           "type": "object",
@@ -132,8 +191,14 @@
             "desktop": { "$ref": "#/definitions/profile" },
             "mobile": { "$ref": "#/definitions/profile" }
           }
-        }
-      }
+        },
+        "reason": { "type": "string", "minLength": 1 }
+      },
+      "if": {
+        "type": "object",
+        "properties": { "bytesMedian": { "type": "object", "properties": { "value": { "const": null } } } }
+      },
+      "then": { "type": "object", "required": ["reason"], "properties": { "reason": { "type": "string" } } }
     }
   }
 }

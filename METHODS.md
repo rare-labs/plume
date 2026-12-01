@@ -66,6 +66,18 @@ Each pass records the total, bytes by resource type, video and audio bytes ("med
 - `cap20`: the page was still downloading 20 seconds after the start (the first wait hit its cap). This takes priority, because it means the page never went quiet after load.
 - `cap30`: the page went quiet after load but not after scrolling, so the second wait hit its cap (10 more seconds or 30 seconds from the start, whichever came first). The raw output records which one under `phases.afterScroll` (`cap10` or `cap30`).
 
+## Measured, modelled, assumed
+
+Every number in `data/public/results.json` (schema 2.0.0) is an object `{ value, status, source }`. A bare number is invalid: `npm run schema` rejects it, and so does the CI `schema` job.
+
+- **measured**: read directly by PLv1 or another instrument. Page bytes (desktop and mobile medians, media bytes, spread, passes, page counts), the CrUX popularity rank, hosting when the IP resolves to a known Québec host or a known CDN, and the site and measured counts.
+- **modelled**: computed from measured values by a model. Energy (CO2.js Sustainable Web Design v4), carbon (that energy × Québec grid 41 g/kWh), dollar costs, grades, monthly visits (from the CrUX rank), and the house and solar-panel comparisons.
+- **assumed**: a default or a guess. The visit-model anchor, map coordinates, and hosting we could not identify.
+
+Hosting we cannot identify stays `unknown` with status `assumed`; it is never shown as a CDN in the data. An organization we could not measure has `bytesMedian.value` null and a `reason` (for example a bot wall, or every page below the minimum size).
+
+The public site reads only `.value` and looks the same as before the labels were added.
+
 ## PlumeBot
 
 Plume's crawler identifies itself. Its user agent is a normal Chrome user agent followed by `PlumeBot/1.0 (+https://github.com/rare-labs/plume/blob/main/METHODS.md#plumebot)`, which links to this section.
