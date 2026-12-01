@@ -40,12 +40,16 @@ test("no migration in the public repo contains an email address", async () => {
     assert.doesNotMatch(readFileSync(new URL(file, dir), "utf8"), /[\w.+-]+@[\w-]+\.\w/);
 });
 
-test("admin_pages is dropped and page_measurements.run_id is indexed after the pending migrations", async () => {
+test("the applied migration drops admin_pages and indexes page_measurements.run_id", async () => {
   const { readFileSync } = await import("node:fs");
-  const pending = compareMigrations(repo, applied).pending.map((entry) =>
-    readFileSync(new URL(`../supabase/migrations/${entry.version}_${entry.name}.sql`, import.meta.url), "utf8"),
+  const sql = readFileSync(
+    new URL("../supabase/migrations/20261201031500_drop_admin_pages_index_run_id.sql", import.meta.url),
+    "utf8",
   );
-  const sql = pending.join("\n");
   assert.match(sql, /drop function if exists public\.admin_pages\(text\)/);
   assert.match(sql, /on plume_private\.page_measurements \(run_id\)/);
+  assert.equal(
+    compareMigrations(repo, applied).pending.some((entry) => entry.version === "20261201031500"),
+    false,
+  );
 });

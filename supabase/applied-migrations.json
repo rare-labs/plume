@@ -18,5 +18,15 @@
     "version": "20261130202237",
     "name": "admin_pages_by_latest_run",
     "sha256": "7e987842800177d3f49262cadd947feb1283e5df6b15cad8542051f0c192f110"
+  },
+  {
+    "version": "20261201031500",
+    "name": "drop_admin_pages_index_run_id",
+    "sha256": "0c62b9035d465fb64701256dcae604f1f9b8ec152d0930d9b1bfd3354fb3b165"
+  },
+  {
+    "version": "20261201031600",
+    "name": "raw_crawls",
+    "sha256": "160e10bc1d4b9f5a333b563bf370e2e57dacf55f8bacd5b515936c0b5a78f037"
   }
 ]

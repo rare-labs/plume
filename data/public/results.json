@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "product": "Plume",
   "edition": "Québec",
   "protocol": "PLv1",
@@ -260,6 +260,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 490638,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 4960123,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 5711.026319999999,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 3.2959098288,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://ici.radio-canada.ca/",
+            "wastedBytes": {
+              "value": 668383,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5187633,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://ici.radio-canada.ca/accessibilite-web",
+            "wastedBytes": {
+              "value": 328824,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4375577,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://ici.radio-canada.ca/autochtones",
+            "wastedBytes": {
+              "value": 490638,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4960123,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://ici.radio-canada.ca/jeunesse",
+            "wastedBytes": {
+              "value": 183994,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4196365,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://ici.radio-canada.ca/en-bref",
+            "wastedBytes": {
+              "value": 817554,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5209750,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -413,6 +508,88 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 513613,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 3607496,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 5978.45532,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 3.4502466887999996,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.lapresse.ca/",
+            "wastedBytes": {
+              "value": 898865,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4520786,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.lapresse.ca/renseignements/2023-08-02/fin-de-l-acces-aux-nouvelles-sur-facebook-instagram-et-google/comment-continuer-de-vous-informer-efficacement-et-gratuitement.php",
+            "wastedBytes": {
+              "value": 188144,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2517575,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.lapresse.ca/contribution?utm_campaign=jesoutiens&utm_source=lpca&utm_medium=boutonSectionAccueil&utm_content=",
+            "wastedBytes": {
+              "value": 801614,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5673930,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.lapresse.ca/actualites/",
+            "wastedBytes": {
+              "value": 225611,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2694206,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -566,6 +743,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 551947,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 3278207,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 6424.66308,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 3.7077591671999994,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.ledevoir.com/",
+            "wastedBytes": {
+              "value": 588829,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3925381,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ledevoir.com/opinion",
+            "wastedBytes": {
+              "value": 524554,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3012706,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ledevoir.com/opinion/chroniques",
+            "wastedBytes": {
+              "value": 827210,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3367623,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ledevoir.com/opinion/editoriaux",
+            "wastedBytes": {
+              "value": 551947,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3044005,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ledevoir.com/photos/galeries-photos/les-caricatures-de-godin-et-de-chloe",
+            "wastedBytes": {
+              "value": 458449,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3278207,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -719,6 +991,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 300695,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 1444443,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.20433521317606892,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 3500.0897999999997,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 2.0199487320000005,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.desjardins.com/",
+            "wastedBytes": {
+              "value": 393179,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1579001,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.desjardins.com/a-propos/index.jsp?navigMW=mm",
+            "wastedBytes": {
+              "value": 276820,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1365837,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.desjardins.com/fr/carriere.html?navigMW=mm",
+            "wastedBytes": {
+              "value": 322043,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1444443,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.desjardins.com/fr/conseils.html?navigMW=mm",
+            "wastedBytes": {
+              "value": 289488,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1453733,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.desjardins.com/nous-joindre/index.jsp?idSectionRacine=0&niveauSectionRacine=1&idSectionFocus=0&niveauSectionFocus=2&navigMW=mm",
+            "wastedBytes": {
+              "value": 300695,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1365531,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -872,6 +1239,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 103915,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 5948804,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.01725066714255477,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 241.91412000000003,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 0.13961188079999998,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://montreal.ca/",
+            "wastedBytes": {
+              "value": 273445,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 6307971,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://montreal.ca/en",
+            "wastedBytes": {
+              "value": 191820,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4740565,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://montreal.ca/affaires",
+            "wastedBytes": {
+              "value": 89737,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5948684,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://montreal.ca/amenagement-et-urbanisme",
+            "wastedBytes": {
+              "value": 103915,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5948804,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://montreal.ca/animaux",
+            "wastedBytes": {
+              "value": 96008,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 5949435,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1025,6 +1487,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 107621,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 1497666,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 1252.70844,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 0.7229548296,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.quebec.ca/",
+            "wastedBytes": {
+              "value": 94170,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1409163,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/obtenir-renseignements-entreprise/recherche-registre-entreprises/acceder-registre-entreprises",
+            "wastedBytes": {
+              "value": 103682,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1497666,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences",
+            "wastedBytes": {
+              "value": 107621,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1553455,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.quebec.ca/sante/conseils-et-prevention/vaccination/vaccination-contre-infections-respiratoires",
+            "wastedBytes": {
+              "value": 753235,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2105430,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.quebec.ca/sante/trouver-une-ressource/medecin-de-famille-prendre-rendez-vous-en-ligne",
+            "wastedBytes": {
+              "value": 115065,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1466919,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1178,6 +1735,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 1816694,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 1816694,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.8459355658245932,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 21146.31816,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 12.203823614400001,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.hydroquebec.com/",
+            "wastedBytes": {
+              "value": 1013009,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1514310,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hydroquebec.com/residentiel/#mm-hq-panneau-ec",
+            "wastedBytes": {
+              "value": 1040263,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1490690,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hydroquebec.com/residentiel/espace-clients/",
+            "wastedBytes": {
+              "value": 1816694,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1816694,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/",
+            "wastedBytes": {
+              "value": 7136679,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 7136679,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hydroquebec.com/securite/",
+            "wastedBytes": {
+              "value": 6704764,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 6704764,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1331,6 +1983,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 791287,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 1089102,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.6970254590683507,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 9210.580679999997,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 5.315549551199999,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.mcgill.ca/",
+            "wastedBytes": {
+              "value": 1089102,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1089102,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.mcgill.ca/undergraduate-admissions/programs",
+            "wastedBytes": {
+              "value": 791287,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1276623,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.mcgill.ca/undergraduate-admissions/",
+            "wastedBytes": {
+              "value": 4776112,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4776112,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.mcgill.ca/gradapplicants/programs",
+            "wastedBytes": {
+              "value": 0,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 390126,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.mcgill.ca/gradapplicants/how-apply",
+            "wastedBytes": {
+              "value": 0,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 373111,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1484,6 +2231,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 1106637,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 2352418,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 2576.250936,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 1.1559266119799998,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.ulaval.ca/",
+            "wastedBytes": {
+              "value": 811127,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2352418,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ulaval.ca/nous-joindre",
+            "wastedBytes": {
+              "value": 800417,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2078449,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ulaval.ca/experience-ulaval",
+            "wastedBytes": {
+              "value": 1901103,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2748865,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ulaval.ca/espace-etudiant",
+            "wastedBytes": {
+              "value": 1106637,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2333945,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ulaval.ca/etudes",
+            "wastedBytes": {
+              "value": 2323433,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2434401,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1637,6 +2479,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 2975522,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 3930567,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": 6927.015216,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 3.9976733174400003,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.ville.quebec.qc.ca/",
+            "wastedBytes": {
+              "value": 2787321,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3930567,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ville.quebec.qc.ca/index.aspx",
+            "wastedBytes": {
+              "value": 2734137,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3942901,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ville.quebec.qc.ca/citoyens/index.aspx",
+            "wastedBytes": {
+              "value": 6060386,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 6102734,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ville.quebec.qc.ca/gens_affaires/index.aspx",
+            "wastedBytes": {
+              "value": 2975522,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3733260,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.ville.quebec.qc.ca/touristes/index.aspx",
+            "wastedBytes": {
+              "value": 3620446,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3832692,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -1791,7 +2728,36 @@
           }
         }
       },
-      "reason": "Bot protection (imperva) answers PlumeBot with a challenge page instead of the site."
+      "reason": "Bot protection (imperva) answers PlumeBot with a challenge page instead of the site.",
+      "avoidable": {
+        "bytes": {
+          "value": null,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": null,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": null,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": false,
+        "yearlyKwh": {
+          "value": null,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": null,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": []
+      }
     },
     {
       "slug": "udem",
@@ -1944,6 +2910,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 1341012,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 2334362,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.5597415444721321,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 1560.9379679999997,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 0.7003703372399999,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.umontreal.ca/",
+            "wastedBytes": {
+              "value": 2462826,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2689532,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.umontreal.ca/en/",
+            "wastedBytes": {
+              "value": 2095996,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2359640,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.umontreal.ca/l-udem/",
+            "wastedBytes": {
+              "value": 1341012,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2334362,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.umontreal.ca/admission/",
+            "wastedBytes": {
+              "value": 880134,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1875364,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.umontreal.ca/etudes/",
+            "wastedBytes": {
+              "value": 980046,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1720218,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -2097,6 +3158,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 1535176,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 3644186,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.33850633728079815,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 357.38897280000003,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 0.20625396595200002,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.dialogue.co/",
+            "wastedBytes": {
+              "value": 1644930,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3646018,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.dialogue.co/en/",
+            "wastedBytes": {
+              "value": 1643173,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3644186,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.dialogue.co/en/integrated-health-platform",
+            "wastedBytes": {
+              "value": 1535176,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 3647481,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.dialogue.co/en/why-dialogue",
+            "wastedBytes": {
+              "value": 145581,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1208943,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.dialogue.co/en/our-clients",
+            "wastedBytes": {
+              "value": 311024,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 1267657,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     },
     {
@@ -2250,6 +3406,101 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
         }
+      },
+      "avoidable": {
+        "bytes": {
+          "value": 1176313,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "lhBytes": {
+          "value": 4959535,
+          "status": "measured",
+          "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
+        },
+        "share": {
+          "value": 0.283784739000779,
+          "status": "modelled",
+          "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
+        },
+        "reliable": true,
+        "yearlyKwh": {
+          "value": 27.38456664,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "yearlyTonnes": {
+          "value": 0.0158040004176,
+          "status": "modelled",
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+        },
+        "pages": [
+          {
+            "url": "https://www.hopper.com/",
+            "wastedBytes": {
+              "value": 6724474,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 9288610,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hopper.com/ai",
+            "wastedBytes": {
+              "value": 1176313,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4014259,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hopper.com/deals",
+            "wastedBytes": {
+              "value": 3470876,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 7302300,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hopper.com/trips?platform=hts",
+            "wastedBytes": {
+              "value": 0,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 2761374,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          },
+          {
+            "url": "https://www.hopper.com/deals/flights",
+            "wastedBytes": {
+              "value": 1157226,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            },
+            "totalBytes": {
+              "value": 4959535,
+              "status": "measured",
+              "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1"
+            }
+          }
+        ]
       }
     }
   ]

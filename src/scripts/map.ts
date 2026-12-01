@@ -4,8 +4,20 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
 maplibregl.setWorkerUrl(workerUrl);
 import type { PreviewData, PreviewSite } from "../data/preview";
-import { compact, day, money, num, ordinal } from "../lib/format";
+import type { Status, StatusBook } from "../data/results";
+import { compact, day, money, num, ordinal, percent, sig } from "../lib/format";
 import { getLang, setLang, t, type Lang } from "../i18n";
+
+type MeasuredSite = PreviewSite & {
+  avoidable?: {
+    bytes: number | null;
+    lhBytes: number | null;
+    share: number | null;
+    reliable: boolean;
+    yearlyKwh: number | null;
+    yearlyTonnes: number | null;
+  };
+};
 
 type Lead = "climate" | "energy";
 type View = "list" | "site" | "why";
@@ -14,7 +26,7 @@ const STYLE = "https://tiles.openfreemap.org/styles/positron";
 const HOUSE_KWH = 12_540;
 const GRADES = ["A+", "A", "B", "C", "D", "E", "F"] as const;
 
-export function boot(data: PreviewData) {
+export function boot(data: PreviewData, book: StatusBook = { totals: {}, sites: {} }) {
   const start = readRoute();
   let lead: Lead = start.lead;
   let view: View = start.view;
@@ -91,6 +103,35 @@ export function boot(data: PreviewData) {
     bind();
   }
 
+  function siteStatus(slug: string, key: string): Status | undefined {
+    return book.sites[slug]?.[key];
+  }
+
+  function tag(status: Status | undefined): string {
+    if (!status) return "";
+    const label =
+      status === "measured"
+        ? t(lang, "tagMeasured")
+        : status === "modelled"
+          ? t(lang, "tagModelled")
+          : t(lang, "tagAssumed");
+    const help =
+      status === "measured"
+        ? t(lang, "tagMeasuredHelp")
+        : status === "modelled"
+          ? t(lang, "tagModelledHelp")
+          : t(lang, "tagAssumedHelp");
+    return `<abbr class="status" title="${escapeAttr(`${label}. ${help}`)}">${label}</abbr>`;
+  }
+
+  function legend() {
+    return `<aside class="status-legend" aria-label="${escapeAttr(t(lang, "legendLabel"))}">
+      <p><span class="status">${t(lang, "tagMeasured")}</span> ${t(lang, "tagMeasuredHelp")}</p>
+      <p><span class="status">${t(lang, "tagModelled")}</span> ${t(lang, "tagModelledHelp")}</p>
+      <p><span class="status">${t(lang, "tagAssumed")}</span> ${t(lang, "tagAssumedHelp")}</p>
+    </aside>`;
+  }
+
   function footer() {
     const bytes = new Blob([document.documentElement.outerHTML]).size;
     return `<footer class="panel-foot">
@@ -117,22 +158,22 @@ export function boot(data: PreviewData) {
       <div class="panel-body">
         <section class="kpis">
           <div class="kpi" data-active="${lead === "climate"}">
-            <span class="kpi-label">${t(lang, "carbon")}</span>
+            <span class="kpi-label">${t(lang, "carbon")} ${tag(book.totals.tonnes)}</span>
             <strong>${num(data.totals.tonnes, lang)}</strong>
             <span class="kpi-unit">t CO₂e ${t(lang, "perYear")}</span>
           </div>
           <div class="kpi" data-active="${lead === "energy"}">
-            <span class="kpi-label">${t(lang, "energy")}</span>
+            <span class="kpi-label">${t(lang, "energy")} ${tag(book.totals.mwh)}</span>
             <strong>${num(data.totals.mwh, lang)}</strong>
             <span class="kpi-unit">MWh ${t(lang, "perYear")}</span>
           </div>
           <div class="kpi">
-            <span class="kpi-label">${t(lang, "cost")}</span>
+            <span class="kpi-label">${t(lang, "cost")} ${tag("modelled")}</span>
             <strong>${compactMoney(totalCad)}</strong>
             <span class="kpi-unit">${t(lang, "perYear")}</span>
           </div>
         </section>
-        <p class="equiv">≈ ${num(data.totals.houses, lang)} ${t(lang, "houses")}</p>
+        <p class="equiv">≈ ${num(data.totals.houses, lang)} ${t(lang, "houses")} ${tag(book.totals.houses)}</p>
         <div class="controls">
           ${leadToggle()}
           <label class="search">
@@ -155,13 +196,15 @@ export function boot(data: PreviewData) {
                       const value = valueOf(site);
                       const width = value == null ? 0 : Math.max(3, (value / max) * 100);
                       const place = ranked.findIndex((item) => item.slug === site.slug) + 1;
+                      const line = avoidableLine(site);
                       return `<li><button type="button" class="row" data-site="${site.slug}">
                         <span class="rank">${value == null ? "–" : place}</span>
                         <span class="who">
                           <span class="name">${site.name}</span>
+                          ${line ? `<span class="avoid">${line}</span>` : ""}
                           <span class="track"><i class="${gradeClass(site.grade)}" style="width:${width}%"></i></span>
                         </span>
-                        <span class="num value">${value == null ? `<em>${t(lang, "notMeasured")}</em>` : num(value, lang)}</span>
+                        <span class="num value">${value == null ? `<em>${t(lang, "notMeasured")}</em>` : `${num(value, lang)} ${tag("modelled")}`}</span>
                         <span class="num">${gradeChip(site.grade)}</span>
                       </button></li>`;
                     })
@@ -170,6 +213,7 @@ export function boot(data: PreviewData) {
             }
           </ol>
         </div>
+        ${legend()}
       </div>
       ${footer()}`;
   }
@@ -198,39 +242,69 @@ export function boot(data: PreviewData) {
             ? `<p class="unmeasured">${t(lang, "notMeasured")}</p>`
             : `<section class="kpis two">
                 <div class="kpi" data-active="${lead === "climate"}">
-                  <span class="kpi-label">${t(lang, "carbon")}</span>
+                  <span class="kpi-label">${t(lang, "carbon")} ${tag(siteStatus(site.slug, "tonnes"))}</span>
                   <strong>${num(site.tonnes, lang)}</strong>
                   <span class="kpi-unit">t CO₂e ${t(lang, "perYear")}</span>
                 </div>
                 <div class="kpi" data-active="${lead === "energy"}">
-                  <span class="kpi-label">${t(lang, "energy")}</span>
+                  <span class="kpi-label">${t(lang, "energy")} ${tag(siteStatus(site.slug, "mwh"))}</span>
                   <strong>${num(site.mwh, lang)}</strong>
                   <span class="kpi-unit">MWh ${t(lang, "perYear")}</span>
                 </div>
               </section>
-              <p class="equiv">≈ ${num(houses, lang)} ${t(lang, "houses")}</p>
+              <p class="equiv">≈ ${num(houses, lang)} ${t(lang, "houses")} ${tag("modelled")}</p>
+              ${avoidablePair(site)}
               <section class="costs">
-                <div><span>${t(lang, "orgCost")}</span><strong>${site.orgCad == null ? "—" : money(site.orgCad, lang)}</strong></div>
-                <div><span>${t(lang, "visitorCost")}</span><strong>${site.visitorCad == null ? "—" : money(site.visitorCad, lang)}</strong></div>
+                <div><span>${t(lang, "orgCost")} ${site.orgCad == null ? "" : tag(siteStatus(site.slug, "orgCad"))}</span><strong>${site.orgCad == null ? "—" : money(site.orgCad, lang)}</strong></div>
+                <div><span>${t(lang, "visitorCost")} ${site.visitorCad == null ? "" : tag(siteStatus(site.slug, "visitorCad"))}</span><strong>${site.visitorCad == null ? "—" : money(site.visitorCad, lang)}</strong></div>
               </section>`
         }
         <dl class="facts">
-          <div><dt>${t(lang, "grade")}</dt><dd>${gradeChip(site.grade)}</dd></div>
-          <div><dt>${t(lang, "pageWeight")}</dt><dd>${mb == null ? "—" : `${num(mb, lang)} ${lang === "fr" ? "Mo" : "MB"}`}</dd></div>
-          <div><dt>${t(lang, "visits")}</dt><dd>${site.visitsPerMonth == null ? "—" : `${compact(site.visitsPerMonth, lang)} <small>${t(lang, "estimated")}</small>`}</dd></div>
-          <div><dt>${t(lang, "server")}</dt><dd>${server}</dd></div>
+          <div><dt>${t(lang, "grade")}</dt><dd>${gradeChip(site.grade)} ${site.grade ? tag(siteStatus(site.slug, "grade")) : ""}</dd></div>
+          <div><dt>${t(lang, "pageWeight")}</dt><dd>${mb == null ? "—" : `${num(mb, lang)} ${lang === "fr" ? "Mo" : "MB"} ${tag(siteStatus(site.slug, "bytesMedian"))}`}</dd></div>
+          <div><dt>${t(lang, "visits")}</dt><dd>${site.visitsPerMonth == null ? "—" : `${compact(site.visitsPerMonth, lang)} ${tag(siteStatus(site.slug, "visitsPerMonth"))}`}</dd></div>
+          <div><dt>${t(lang, "server")}</dt><dd>${server} ${tag(siteStatus(site.slug, "hosting"))}</dd></div>
         </dl>
+        ${legend()}
       </div>
       ${footer()}`;
   }
 
+  function avoidableLine(site: PreviewSite): string {
+    const block = (site as MeasuredSite).avoidable;
+    if (!block || block.bytes == null) return "";
+    if (!block.reliable || block.share == null) return t(lang, "notReliable");
+    return `${percent(block.share, lang)} ${t(lang, "avoidableShort")}`;
+  }
+
+  function avoidablePair(site: PreviewSite): string {
+    const block = (site as MeasuredSite).avoidable;
+    if (!block || site.mwh == null) return "";
+    const withheld = block.bytes != null && !block.reliable;
+    const share =
+      block.bytes == null ? "—" : withheld || block.share == null ? t(lang, "notReliable") : percent(block.share, lang);
+    const impactRaw = lead === "climate" ? block.yearlyTonnes : block.yearlyKwh == null ? null : block.yearlyKwh / 1000;
+    const impact = block.bytes == null || impactRaw == null ? "—" : sig(impactRaw, lang);
+    const impactUnit =
+      lead === "climate"
+        ? `t CO₂e ${t(lang, "perYear")} · ${t(lang, "estimate")}`
+        : `MWh ${t(lang, "perYear")} · ${t(lang, "estimate")}`;
+    const shareUnit = block.bytes == null ? "" : withheld ? t(lang, "notReliableHint") : t(lang, "shareOf");
+    return `<section class="kpis two pair">
+      <div class="kpi">
+        <span class="kpi-label">${t(lang, "avoidable")} ${tag(siteStatus(site.slug, "avoidable.share"))}</span>
+        <strong class="${withheld ? "phrase" : ""}">${share}</strong>
+        <span class="kpi-unit">${shareUnit}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">${t(lang, "impact")} ${tag(siteStatus(site.slug, lead === "climate" ? "avoidable.yearlyTonnes" : "avoidable.yearlyKwh"))}</span>
+        <strong>${impact}</strong>
+        <span class="kpi-unit">${block.bytes == null ? "" : impactUnit}</span>
+      </div>
+    </section>`;
+  }
+
   function whyPanel() {
-    const layers: [string, boolean][] = [
-      [t(lang, "layerWeb"), true],
-      [t(lang, "layerCloud"), false],
-      [t(lang, "layerSoftware"), false],
-      [t(lang, "layerAi"), false],
-    ];
     return `
       <div class="panel-body">
         <button type="button" class="back" data-back>
@@ -240,19 +314,10 @@ export function boot(data: PreviewData) {
         <header class="site-head">
           <h1>${t(lang, "why")}</h1>
         </header>
-        <p class="statement">${t(lang, "why1")}</p>
-        <h2 class="section">${t(lang, "layers")}</h2>
-        <ul class="layers">
-          ${layers
-            .map(
-              ([name, live]) =>
-                `<li data-live="${live}"><span class="layer-dot"></span><span>${name}</span><em>${live ? t(lang, "live") : t(lang, "soon")}</em></li>`,
-            )
-            .join("")}
-        </ul>
-        <p class="body">${t(lang, "why2")}</p>
-        <h2 class="section">${t(lang, "method")}</h2>
-        <p class="body muted">${t(lang, "why3")}</p>
+        <p class="body">${t(lang, "methodsLead")}</p>
+        <p class="body">${t(lang, "methodsPrivate")}</p>
+        <p class="body"><a href="https://github.com/rare-labs/plume/issues">${t(lang, "methodsContact")}</a></p>
+        ${legend()}
       </div>
       ${footer()}`;
   }
@@ -401,7 +466,7 @@ export function boot(data: PreviewData) {
       data.cities.forEach((city) => {
         const value = lead === "climate" ? (city.mwh * data.totals.tonnes) / data.totals.mwh : city.mwh;
         const radius = small + (big - small) * Math.sqrt(city.mwh / max);
-        label(city.name, `${num(value, lang)} ${unit()}`, city.lng, city.lat, [radius + 6, 0]);
+        label(city.name, `${num(value, lang)} ${unit()} ${tag("modelled")}`, city.lng, city.lat, [radius + 6, 0]);
       });
       if (legend) legend.hidden = true;
     } else {
@@ -415,7 +480,7 @@ export function boot(data: PreviewData) {
       if (site && view === "site" && site.mwh != null) {
         const value = valueOf(site) ?? 0;
         const radius = small + (big - small) * Math.sqrt(value / max);
-        label(site.name, `${num(value, lang)} ${unit()}`, site.lng, site.lat, [radius + 6, 0]);
+        label(site.name, `${num(value, lang)} ${unit()} ${tag("modelled")}`, site.lng, site.lat, [radius + 6, 0]);
       }
     }
   }
@@ -512,5 +577,5 @@ function gradeColor(grade: string | null): string {
 }
 
 function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }

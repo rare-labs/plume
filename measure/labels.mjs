@@ -1,3 +1,4 @@
+import { emptyAvoidable } from "./avoidable.mjs";
 import {
   ANCHOR_RANK,
   ANCHOR_VISITS_PER_MONTH,
@@ -7,7 +8,7 @@ import {
   QUEBEC_GRID,
 } from "./model.mjs";
 
-export const RESULTS_SCHEMA_VERSION = "2.0.0";
+export const RESULTS_SCHEMA_VERSION = "2.1.0";
 export const STATUSES = ["measured", "modelled", "assumed"];
 
 const CARBON_MODEL = `CO2.js ${CO2JS_VERSION}, Sustainable Web Design v4, device on the Québec grid (${QUEBEC_GRID} g/kWh)`;
@@ -35,6 +36,14 @@ export const SOURCES = {
   panels: `Total electricity ÷ ${PANEL_KWH} kWh, one solar panel's yearly output in Québec`,
   count: "Count of organizations in data/sites.json",
   countMeasured: "Count of organizations with a measured page weight",
+  avoidableBytes:
+    "Lighthouse 12.8.2 wastedBytes summed over the audits named in METHODS.md, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1",
+  lighthouseTotal:
+    "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1",
+  avoidableShare:
+    "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%.",
+  avoidableYear:
+    "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate.",
   grid: "Electricity Maps 2025 yearly average, zone CA-QC, shipped in CO2.js",
   anchor: "Plume visit scenario anchor",
 };
@@ -43,6 +52,23 @@ export const labelled = (value, status, source) => ({ value: value ?? null, stat
 const measured = (value, source) => labelled(value, "measured", source);
 const modelled = (value, source) => labelled(value, "modelled", source);
 const assumed = (value, source) => labelled(value, "assumed", source);
+
+export function labelAvoidable(plain = emptyAvoidable()) {
+  const stamp = plain.measuredOn ? ` Measured ${plain.measuredOn}.` : "";
+  return {
+    bytes: measured(plain.bytes, SOURCES.avoidableBytes + stamp),
+    lhBytes: measured(plain.lhBytes, SOURCES.lighthouseTotal + stamp),
+    share: modelled(plain.share, SOURCES.avoidableShare),
+    reliable: Boolean(plain.reliable),
+    yearlyKwh: modelled(plain.yearlyKwh, SOURCES.avoidableYear),
+    yearlyTonnes: modelled(plain.yearlyTonnes, SOURCES.avoidableYear),
+    pages: (plain.pages ?? []).map((page) => ({
+      url: page.url,
+      wastedBytes: measured(page.wastedBytes, SOURCES.avoidableBytes),
+      totalBytes: measured(page.totalBytes, SOURCES.lighthouseTotal),
+    })),
+  };
+}
 
 export function labelHosting(hosting) {
   if (hosting === "quebec") return measured("quebec", SOURCES.hostingQuebec);
@@ -91,6 +117,7 @@ export function labelSite(site, protocol, reason = null) {
     pageCount: measured(site.pageCount, SOURCES.pageCount(protocol)),
     cruxRank: measured(site.cruxRank, SOURCES.crux),
     visitsPerMonth: modelled(site.visitsPerMonth, SOURCES.visits),
+    avoidable: labelAvoidable(site.avoidable),
   };
   if (protocol) out.protocol = protocol;
   if (site.profiles) {

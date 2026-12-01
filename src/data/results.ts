@@ -25,5 +25,42 @@ export function unwrap(input: unknown): unknown {
 }
 
 export function publicData(results: unknown): PreviewData {
-  return unwrap(results) as PreviewData;
+  const data = unwrap(results) as PreviewData & {
+    method?: unknown;
+    sites: Array<{ reason?: unknown }>;
+  };
+  delete data.method;
+  for (const site of data.sites ?? []) delete site.reason;
+  return data;
+}
+
+export type StatusBook = {
+  totals: Record<string, Status>;
+  sites: Record<string, Record<string, Status>>;
+};
+
+/** Status of each labelled number, keyed so the page can show it without dropping the plain values. */
+export function statusBook(input: unknown): StatusBook {
+  const results = input as {
+    totals: Record<string, Labelled<unknown>>;
+    sites: Array<{ slug: string; avoidable: Record<string, Labelled<unknown>> } & Record<string, Labelled<unknown>>>;
+  };
+  const totals: Record<string, Status> = {};
+  for (const [key, value] of Object.entries(results.totals ?? {})) {
+    if (isLabelled(value)) totals[key] = value.status;
+  }
+  const sites: Record<string, Record<string, Status>> = {};
+  for (const site of results.sites ?? []) {
+    const fields: Record<string, Status> = {};
+    for (const key of ["tonnes", "mwh", "orgCad", "visitorCad", "bytesMedian", "visitsPerMonth", "grade", "hosting"]) {
+      const value = site[key];
+      if (isLabelled(value)) fields[key] = value.status;
+    }
+    for (const key of ["bytes", "lhBytes", "share", "yearlyKwh", "yearlyTonnes"]) {
+      const value = site.avoidable?.[key];
+      if (isLabelled(value)) fields[`avoidable.${key}`] = value.status;
+    }
+    sites[site.slug] = fields;
+  }
+  return { totals, sites };
 }
