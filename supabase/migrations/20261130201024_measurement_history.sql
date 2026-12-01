@@ -1,6 +1,3 @@
--- Private measurement history. Not part of the public site.
--- The measure job writes with the service role. The public site does not read these tables.
-
 create schema if not exists plume_private;
 
 revoke all on schema plume_private from public, anon, authenticated;

@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "test": "node --test \"test/**/*.test.mjs\"",
     "schema": "node scripts/validate-schemas.mjs",
+    "migrations": "node scripts/migrations.mjs",
     "e2e": "playwright test --grep-invert @a11y",
     "a11y": "playwright test --grep @a11y",
     "measure": "node measure/rebuild.mjs"

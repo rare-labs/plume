@@ -51,6 +51,15 @@ The breakdown of why a page is heavy, and the history of daily runs, stay off th
 
 The site is a static Astro build. Connect the GitHub repository to Vercel. Measurement history belongs in Supabase, written by the measure job with a service-role key that is never shipped to the browser. The Supabase project is not linked in this environment yet.
 
+### Database migrations
+
+`supabase/migrations/` holds every migration applied to the Supabase project, under the version it was applied with. `supabase/applied-migrations.json` is a snapshot of the project's applied history (version, name, hash of the SQL). `npm run migrations` fails when the two disagree. A migration newer than the latest applied one is reported as pending.
+
+- With `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` set, the check also compares against the live project. In CI they come from repository secrets of the same names. Without them, the check uses the snapshot only.
+- After applying migrations, refresh the snapshot with `SUPABASE_ACCESS_TOKEN=… SUPABASE_PROJECT_REF=… node scripts/migrations.mjs --write-manifest` and commit it.
+- The admin email seeded by `20261130202226_admin_page_access` is replaced by `'<admin-email>'` in this public repo. The check treats any quoted email as that placeholder.
+- `node measure/raw-to-sql.mjs data/raw/crawl-plv1.json > raw-crawl.sql` writes an insert into `plume_private.raw_crawls`. Run it with the service role.
+
 ## Open
 
 - Daily median of several passes, so a single twitch is not called an improvement.
