@@ -4,7 +4,7 @@
   "title": "Plume discovery candidates",
   "type": "object",
   "additionalProperties": false,
-  "required": ["month", "country", "generatedOn", "cruxFile", "register", "counts", "candidates"],
+  "required": ["month", "country", "generatedOn", "cruxFile", "register", "counts", "quebec", "canada"],
   "properties": {
     "month": { "$ref": "#/$defs/label" },
     "country": { "$ref": "#/$defs/label" },
@@ -22,6 +22,7 @@
         "scored",
         "skippedRobots",
         "skippedUnusable",
+        "unstable",
         "resolved"
       ],
       "properties": {
@@ -32,41 +33,12 @@
         "scored": { "$ref": "#/$defs/count" },
         "skippedRobots": { "$ref": "#/$defs/count" },
         "skippedUnusable": { "$ref": "#/$defs/count" },
+        "unstable": { "$ref": "#/$defs/count" },
         "resolved": { "$ref": "#/$defs/count" }
       }
     },
-    "candidates": {
-      "type": "array",
-      "maxItems": 50,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "origin",
-          "rank",
-          "visitsPerMonth",
-          "bytes",
-          "impact",
-          "yearlyKwh",
-          "yearlyTonnes",
-          "organization",
-          "corporationNumber",
-          "scope"
-        ],
-        "properties": {
-          "origin": { "$ref": "#/$defs/label" },
-          "rank": { "$ref": "#/$defs/label" },
-          "visitsPerMonth": { "$ref": "#/$defs/label" },
-          "bytes": { "$ref": "#/$defs/label" },
-          "impact": { "$ref": "#/$defs/label" },
-          "yearlyKwh": { "$ref": "#/$defs/label" },
-          "yearlyTonnes": { "$ref": "#/$defs/label" },
-          "organization": { "$ref": "#/$defs/label" },
-          "corporationNumber": { "$ref": "#/$defs/label" },
-          "scope": { "$ref": "#/$defs/label" }
-        }
-      }
-    }
+    "quebec": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/candidate" } },
+    "canada": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/candidate" } }
   },
   "$defs": {
     "label": {
@@ -74,7 +46,7 @@
       "additionalProperties": false,
       "required": ["value", "status", "source"],
       "properties": {
-        "value": { "type": ["string", "number"] },
+        "value": { "type": ["string", "number", "boolean"] },
         "status": { "enum": ["measured", "modelled", "assumed"] },
         "source": { "type": "string", "minLength": 1 }
       }
@@ -87,6 +59,40 @@
         "value": { "type": "integer", "minimum": 0 },
         "status": { "enum": ["measured", "modelled", "assumed"] },
         "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "rank",
+        "visitsPerMonth",
+        "bytes",
+        "impact",
+        "yearlyKwh",
+        "yearlyTonnes",
+        "organization",
+        "corporationNumber",
+        "reason",
+        "passes",
+        "spread",
+        "unstable"
+      ],
+      "properties": {
+        "origin": { "$ref": "#/$defs/label" },
+        "rank": { "$ref": "#/$defs/label" },
+        "visitsPerMonth": { "$ref": "#/$defs/label" },
+        "bytes": { "$ref": "#/$defs/label" },
+        "impact": { "$ref": "#/$defs/label" },
+        "yearlyKwh": { "$ref": "#/$defs/label" },
+        "yearlyTonnes": { "$ref": "#/$defs/label" },
+        "organization": { "$ref": "#/$defs/label" },
+        "corporationNumber": { "$ref": "#/$defs/label" },
+        "reason": { "$ref": "#/$defs/label" },
+        "passes": { "$ref": "#/$defs/label" },
+        "spread": { "$ref": "#/$defs/label" },
+        "unstable": { "$ref": "#/$defs/label" }
       }
     }
   }

@@ -5,9 +5,10 @@ import { pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { labelled } from "./labels.mjs";
 import { RequestLedger } from "./ledger.mjs";
+import { sigfigs } from "./avoidable.mjs";
 import { ANCHOR_RANK, ANCHOR_VISITS_PER_MONTH, assessPage, visitsPerMonth } from "./model.mjs";
 import { classifyBotWall } from "./pass.mjs";
-import { CHROME_FLAGS, MIN_PAGE_BYTES, PROFILES, userAgentFor } from "./protocol.mjs";
+import { CHROME_FLAGS, MIN_PAGE_BYTES, PROFILES, median, spread, userAgentFor } from "./protocol.mjs";
 import { fetchRobots, isAllowed } from "./robots.mjs";
 
 /** CrUX rank brackets published for country tables. A value is the top of its bracket. */
@@ -18,7 +19,13 @@ export const RANK_BRACKETS = [
 /** A homepage heavier than this could still beat the current top cut from the next bracket. */
 export const MAX_HOMEPAGE_BYTES = 20_000_000;
 export const CANDIDATE_LIMIT = 50;
+/** Each list re-measures this many leaders three times and publishes the stable top 50. */
+export const REPEAT_POOL = 100;
+export const PROBE_PASSES = 3;
+/** (max − min) / median above this keeps a page out of the published top 50. */
+export const UNSTABLE_SPREAD = 0.2;
 const PROBE_MS = 20_000;
+const REASON_ORDER = ["tld:", "place:", "lang:", "postal:", "address:"];
 
 /**
  * Hostname labels that mark a Québec place. A label, or a hyphen piece of one, must equal the token.
@@ -103,6 +110,100 @@ export function scopeOf(origin, allowlist) {
       if (PLACE_LABELS.includes(part)) return "place";
     }
   }
+  return null;
+}
+
+function reasonRank(reason) {
+  const index = REASON_ORDER.findIndex((prefix) => reason.startsWith(prefix));
+  return index === -1 ? REASON_ORDER.length : index;
+}
+
+/** Hostname signals only. `.qc.ca` and `.quebec` are Québec. A place label must equal the token. */
+export function hostnameQuebecSignals(origin) {
+  const host = new URL(origin).hostname.toLowerCase();
+  const reasons = [];
+  if (host.endsWith(".qc.ca")) reasons.push("tld:qc.ca");
+  else if (host.endsWith(".quebec")) reasons.push("tld:quebec");
+  const labels = fold(host).split(".");
+  const placeLabels = host.endsWith(".quebec") ? labels.slice(0, -1) : labels;
+  for (const label of placeLabels) {
+    for (const part of label.split("-")) {
+      if (PLACE_LABELS.includes(part)) reasons.push(`place:${part}`);
+    }
+  }
+  return [...new Set(reasons)];
+}
+
+function htmlLang(html) {
+  const match = /<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i.exec(String(html));
+  return match ? match[1].trim().toLowerCase() : "";
+}
+
+function postalReason(text) {
+  const match = /\b([HGJ]\d[A-Z])\s?(\d[A-Z]\d)\b/i.exec(String(text));
+  return match ? `postal:${match[1].toUpperCase()} ${match[2].toUpperCase()}` : null;
+}
+
+function addressRegionQc(value) {
+  const region = fold(String(value || ""));
+  return region === "qc" || region === "quebec";
+}
+
+function walkAddress(node, found, depth) {
+  if (!node || depth > 8) return;
+  if (Array.isArray(node)) {
+    for (const item of node) walkAddress(item, found, depth + 1);
+    return;
+  }
+  if (typeof node !== "object") return;
+  if (addressRegionQc(node.addressRegion)) found.address = true;
+  const postal = postalReason(node.postalCode || "");
+  if (postal) found.postal = postal;
+  for (const value of Object.values(node)) {
+    if (value && typeof value === "object") walkAddress(value, found, depth + 1);
+  }
+}
+
+/**
+ * Page signals, and only these: html lang fr or fr-CA, an H/G/J postal code,
+ * or a QC address region. `fr-FR` and other provinces are not Québec.
+ */
+export function pageQuebecSignals(html) {
+  const text = String(html || "");
+  const reasons = [];
+  const lang = htmlLang(text);
+  if (lang === "fr") reasons.push("lang:fr");
+  else if (lang.startsWith("fr-ca")) reasons.push("lang:fr-CA");
+  const found = { address: false, postal: null };
+  const blocks = text.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  for (const block of blocks) {
+    try {
+      walkAddress(JSON.parse(block[1]), found, 0);
+    } catch {
+      continue;
+    }
+  }
+  const postal = found.postal || postalReason(text);
+  if (postal) reasons.push(postal);
+  if (found.address || textAddressQc(text)) reasons.push("address:QC");
+  return reasons;
+}
+
+/** A QC address, not a province abbreviation in a list or a region attribute. */
+function textAddressQc(text) {
+  const postal = "[HGJ]\\d[A-Z]\\s?\\d[A-Z]\\d";
+  if (new RegExp(`\\bQC\\b[\\s,]{0,8}${postal}\\b`, "i").test(text)) return true;
+  if (new RegExp(`\\b${postal}\\b[\\s,]{0,8}QC\\b`, "i").test(text)) return true;
+  return /[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ.'’-]{2,}\s*,\s+QC\b/.test(text);
+}
+
+/** Québec when any documented signal matches. Otherwise a remaining `.ca` origin is Canada. */
+export function classifyOrigin(origin, html) {
+  const reasons = [...hostnameQuebecSignals(origin), ...pageQuebecSignals(html)];
+  const unique = [...new Set(reasons)].sort((a, b) => reasonRank(a) - reasonRank(b) || a.localeCompare(b));
+  if (unique.length) return { list: "quebec", reason: unique.join(" ") };
+  const host = new URL(origin).hostname.toLowerCase();
+  if (host.endsWith(".ca")) return { list: "canada", reason: "tld:ca" };
   return null;
 }
 
@@ -251,53 +352,89 @@ function compareScored(a, b) {
   return b.impact - a.impact || a.rank - b.rank || a.origin.localeCompare(b.origin);
 }
 
-export function buildDocument({ month, cruxFile, generatedOn, counts, candidates }) {
+const REASON_SOURCE =
+  "Québec when the host is .qc.ca or .quebec, a hostname label is a Québec place, the homepage html lang is fr or fr-CA, or the homepage or JSON-LD has a QC address or an H/G/J postal code. Canada is the rest of .ca. Nothing else is inferred.";
+
+function labelCandidate(candidate, sources) {
+  return {
+    origin: measured(candidate.origin, sources.crux),
+    rank: measured(candidate.rank, sources.crux),
+    visitsPerMonth: modelled(candidate.visits, sources.visits),
+    bytes: measured(candidate.bytes, sources.bytes),
+    impact: modelled(candidate.impact, `${sources.visits}, × median homepage bytes`),
+    yearlyKwh: modelled(candidate.yearlyKwh, sources.energy),
+    yearlyTonnes: modelled(candidate.yearlyTonnes, sources.energy),
+    organization: candidate.organization
+      ? measured(candidate.organization, sources.org)
+      : assumed("unknown", sources.org),
+    corporationNumber: candidate.corporationNumber
+      ? measured(candidate.corporationNumber, sources.org)
+      : assumed("unknown", sources.org),
+    reason: measured(candidate.reason, REASON_SOURCE),
+    passes: measured(candidate.passes, sources.bytes),
+    spread: measured(candidate.spread, `(max − min) / median across the passes. Unstable above ${UNSTABLE_SPREAD}.`),
+    unstable: measured(
+      candidate.unstable,
+      `(max − min) / median across the passes. Unstable above ${UNSTABLE_SPREAD}.`,
+    ),
+  };
+}
+
+export function buildDocument({ month, cruxFile, generatedOn, counts, quebec, canada }) {
   const cruxSource = `Chrome UX Report country CA dataset ${month}, ${cruxFile}`;
-  const visitSource = `Central rank of the CrUX bracket, then ${ANCHOR_VISITS_PER_MONTH} × ${ANCHOR_RANK} / central rank visits a month`;
-  const byteSource =
-    "One homepage load as PlumeBot, stopped at the load event, no scroll and no network throttle. Not PLv1.";
-  const energySource =
-    "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled.";
-  const orgSource = `${REGISTER_CREDIT}. Exact legalName or corporation number only; otherwise unknown.`;
+  const sources = {
+    crux: cruxSource,
+    visits: `Central rank of the CrUX bracket, then ${ANCHOR_VISITS_PER_MONTH} × ${ANCHOR_RANK} / central rank visits a month`,
+    bytes: `Median of ${PROBE_PASSES} homepage loads as PlumeBot, each stopped at the load event, no scroll and no network throttle. Not PLv1.`,
+    energy:
+      "CO2.js 0.19.0 Sustainable Web Design v4, device on the Québec grid, data centre and network on the global grid, × bracket visits. Modelled.",
+    org: `${REGISTER_CREDIT}. Exact legalName or corporation number only; otherwise unknown.`,
+  };
   return {
     month: measured(monthLabel(month), cruxSource),
     country: measured("CA", cruxSource),
     generatedOn: measured(generatedOn, "Discovery run, UTC date"),
     cruxFile: measured(cruxFile, cruxSource),
-    register: measured(REGISTER_FILES.join(" "), orgSource),
+    register: measured(REGISTER_FILES.join(" "), sources.org),
     counts: {
       cruxOrigins: measured(counts.cruxOrigins, "Rows in the CrUX country file"),
       eligible: measured(counts.eligible, "Origins in scope and not already in data/sites.json"),
       alreadyMeasured: measured(counts.alreadyMeasured, "In-scope origins already listed in data/sites.json"),
-      probed: measured(counts.probed, "Homepages loaded"),
-      scored: measured(counts.scored, "Loads that returned a usable page"),
+      probed: measured(counts.probed, "Homepage loads, including the repeat passes"),
+      scored: measured(counts.scored, "Origins with a usable median"),
       skippedRobots: measured(counts.skippedRobots, "robots.txt disallows the homepage"),
       skippedUnusable: measured(
         counts.skippedUnusable,
         "Navigation failed, a challenge page, or under the minimum page size",
       ),
+      unstable: measured(
+        counts.unstable,
+        `Passes disagree by more than ${UNSTABLE_SPREAD} and are left out of the top 50`,
+      ),
       resolved: measured(counts.resolved, "Candidates with one exact Corporations Canada match"),
     },
-    candidates: candidates.map((candidate) => ({
-      origin: measured(candidate.origin, cruxSource),
-      rank: measured(candidate.rank, cruxSource),
-      visitsPerMonth: modelled(candidate.visits, visitSource),
-      bytes: measured(candidate.bytes, byteSource),
-      impact: modelled(candidate.impact, `${visitSource}, × homepage bytes`),
-      yearlyKwh: modelled(candidate.yearlyKwh, energySource),
-      yearlyTonnes: modelled(candidate.yearlyTonnes, energySource),
-      organization: candidate.organization
-        ? measured(candidate.organization, orgSource)
-        : assumed("unknown", orgSource),
-      corporationNumber: candidate.corporationNumber
-        ? measured(candidate.corporationNumber, orgSource)
-        : assumed("unknown", orgSource),
-      scope: measured(
-        candidate.scope,
-        "In scope because of the public suffix, a Québec place label, or data/discovery/allowlist.json",
-      ),
-    })),
+    quebec: quebec.map((candidate) => labelCandidate(candidate, sources)),
+    canada: canada.map((candidate) => labelCandidate(candidate, sources)),
   };
+}
+
+function grouped(value) {
+  return Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function table(candidates) {
+  const lines = [
+    "| # | Origin | Rank | Bytes | Impact | t CO₂/year | Reason | Organization |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+  ];
+  candidates.forEach((candidate, index) => {
+    lines.push(
+      `| ${index + 1} | ${candidate.origin.value} | ${candidate.rank.value} | ${candidate.bytes.value} | ${candidate.impact.value} | ${sigfigs(candidate.yearlyTonnes.value)} | ${candidate.reason.value} | ${candidate.organization.value} |`,
+    );
+  });
+  return lines;
 }
 
 export function renderSummary(doc) {
@@ -305,21 +442,22 @@ export function renderSummary(doc) {
     `# Discovery candidates ${doc.month.value}`,
     "",
     `Chrome UX Report, country CA, dataset ${doc.month.value.replace("-", "")}. File: ${doc.cruxFile.value}.`,
-    "Scope is an `https` origin on `.ca` or `.quebec`, a hostname label that is a Québec place, or `data/discovery/allowlist.json`. Origins already in `data/sites.json` are left out.",
-    `The score is modelled: visits at the centre of the CrUX rank bracket (anchor ${ANCHOR_VISITS_PER_MONTH} at rank ${ANCHOR_RANK}) times homepage bytes. Bytes are one PlumeBot load, stopped at the load event, with no scroll. Yearly energy and CO₂ use that same visit estimate and CO2.js, with the data centre on the global grid because hosting is not known.`,
+    "Expansion order is Québec, then Canada, then the world. This file has the first two lists. An origin is Québec only for a documented signal: `.qc.ca` or `.quebec`, a Québec place label in the hostname, homepage `html lang` of `fr` or `fr-CA`, or a QC address or an H, G, or J postal code in the homepage or JSON-LD. Canada is every other `.ca` origin. Origins already in `data/sites.json` are left out.",
+    `Anchor assumption, once: the public model treats rank ${ANCHOR_RANK} as ${grouped(ANCHOR_VISITS_PER_MONTH)} visits a month. Discovery uses the centre of that bracket, so a top-${ANCHOR_RANK} origin is ${grouped(bracketVisits(ANCHOR_RANK))} visits a month, and a coarser bracket uses the same anchor at its own centre. The modelled score is that visit estimate times the median of ${PROBE_PASSES} homepage loads. Yearly CO₂ in the tables is shown to 2 significant figures. The JSON keeps the full value.`,
+    `Each load is PlumeBot, stopped at the load event, with robots.txt respected and no scroll. A page whose passes disagree by more than ${UNSTABLE_SPREAD * 100}% is unstable and stays out of the top ${CANDIDATE_LIMIT}. Hosting is not known, so CO₂ uses the global grid for the data centre.`,
     "The organization is the current federal name only when the homepage states a `legalName` or a corporation number that matches exactly one active Corporations Canada record. Anything else is unknown.",
     "",
-    `Eligible ${doc.counts.eligible.value}, probed ${doc.counts.probed.value}, scored ${doc.counts.scored.value}, robots skips ${doc.counts.skippedRobots.value}, unusable ${doc.counts.skippedUnusable.value}, resolved ${doc.counts.resolved.value}.`,
+    `Eligible ${doc.counts.eligible.value}, loads ${doc.counts.probed.value}, scored ${doc.counts.scored.value}, robots skips ${doc.counts.skippedRobots.value}, unusable ${doc.counts.skippedUnusable.value}, unstable ${doc.counts.unstable.value}, resolved ${doc.counts.resolved.value}.`,
     "",
-    "| # | Origin | Rank | Visits/month | Bytes | Impact | t CO₂/year | Organization |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    "## Québec",
+    "",
+    ...table(doc.quebec),
+    "",
+    "## Canada",
+    "",
+    ...table(doc.canada),
+    "",
   ];
-  doc.candidates.forEach((candidate, index) => {
-    lines.push(
-      `| ${index + 1} | ${candidate.origin.value} | ${candidate.rank.value} | ${candidate.visitsPerMonth.value} | ${candidate.bytes.value} | ${candidate.impact.value} | ${candidate.yearlyTonnes.value} | ${candidate.organization.value} |`,
-    );
-  });
-  lines.push("");
   return lines.join("\n");
 }
 
@@ -388,9 +526,9 @@ async function probeHomepage(browser, origin, userAgent) {
     const botWall = classifyBotWall({ ...shape, headers });
     const claims = extractClaims(shape.html);
     if (navigationError || botWall || bytes < MIN_PAGE_BYTES) {
-      return { ok: false, reason: botWall || navigationError || "small", bytes, claims };
+      return { ok: false, reason: botWall || navigationError || "small", bytes, claims, html: shape.html };
     }
-    return { ok: true, bytes, claims };
+    return { ok: true, bytes, claims, html: shape.html };
   } finally {
     await page.close().catch(() => {});
   }
@@ -415,8 +553,32 @@ function arg(name, fallback) {
   return hit ? hit.slice(name.length + 3) : fallback;
 }
 
+function applyBytes(candidate, samples, passes) {
+  const bytes = Math.round(median(samples));
+  const disagreement = spread(samples);
+  const visits = bracketVisits(candidate.rank);
+  const energy = energyFor(bytes, visits);
+  const unstable = passes > 1 && (samples.length < 2 || (disagreement != null && disagreement > UNSTABLE_SPREAD));
+  return {
+    ...candidate,
+    visits,
+    bytes,
+    passes: samples.length,
+    spread: disagreement ?? 0,
+    unstable,
+    impact: impactOf(visits, bytes),
+    ...energy,
+  };
+}
+
+function publish(list, limit) {
+  return list.filter((candidate) => !candidate.unstable).slice(0, limit);
+}
+
 export async function discover(options) {
   const limit = options.limit ?? CANDIDATE_LIMIT;
+  const pool = options.pool ?? REPEAT_POOL;
+  const passes = options.passes ?? PROBE_PASSES;
   const allowlist = new Set((options.allowlist ?? []).map((origin) => new URL(origin).origin.toLowerCase()));
   const measuredOrigins = new Set((options.sites ?? []).map((site) => new URL(site.origin).origin.toLowerCase()));
   const { cruxOrigins, rows } = await options.readRows();
@@ -438,10 +600,10 @@ export async function discover(options) {
     }
     eligible += 1;
     const list = grouped.get(row.rank) || [];
-    list.push({ origin, rank: row.rank, scope });
+    list.push({ origin, rank: row.rank });
     grouped.set(row.rank, list);
   }
-  const scored = [];
+  const lists = { quebec: [], canada: [] };
   const counts = {
     cruxOrigins,
     eligible,
@@ -450,55 +612,74 @@ export async function discover(options) {
     scored: 0,
     skippedRobots: 0,
     skippedUnusable: 0,
+    unstable: 0,
     resolved: 0,
   };
   const claimsByOrigin = new Map();
-  for (const rank of [...grouped.keys()].sort((a, b) => a - b)) {
-    const floor = scored.length >= limit ? scored[limit - 1].impact : 0;
-    if (!bracketCanBeat(rank, floor, options.maxBytes)) break;
-    const batch = grouped.get(rank);
-    await mapPool(batch, options.concurrency ?? 4, async (candidate) => {
-      const robots = await options.robots(candidate.origin);
-      if (!robots) {
-        counts.skippedRobots += 1;
-        options.log?.(`${candidate.origin} skip robots`);
-        return;
-      }
-      counts.probed += 1;
-      const result = await options.probe(candidate.origin);
-      if (!result?.ok) {
-        counts.skippedUnusable += 1;
-        options.log?.(`${candidate.origin} skip ${result?.reason || "unusable"}`);
-        return;
-      }
-      options.log?.(`${candidate.origin} ${result.bytes}`);
-      const visits = bracketVisits(candidate.rank);
-      const energy = energyFor(result.bytes, visits);
-      claimsByOrigin.set(candidate.origin, result.claims);
-      scored.push({
-        ...candidate,
-        visits,
-        bytes: result.bytes,
-        impact: impactOf(visits, result.bytes),
-        ...energy,
-        organization: null,
-        corporationNumber: null,
-      });
-    });
-    scored.sort(compareScored);
+  async function oneProbe(origin) {
+    const robots = await options.robots(origin);
+    if (!robots) {
+      counts.skippedRobots += 1;
+      options.log?.(`${origin} skip robots`);
+      return null;
+    }
+    counts.probed += 1;
+    const result = await options.probe(origin);
+    if (!result?.ok) {
+      counts.skippedUnusable += 1;
+      options.log?.(`${origin} skip ${result?.reason || "unusable"}`);
+      return null;
+    }
+    return result;
   }
-  scored.sort(compareScored);
-  const top = scored.slice(0, limit);
-  counts.scored = scored.length;
+  for (const rank of [...grouped.keys()].sort((a, b) => a - b)) {
+    const floors = ["quebec", "canada"].map((name) => (lists[name].length >= pool ? lists[name][pool - 1].impact : 0));
+    const bothFull = lists.quebec.length >= pool && lists.canada.length >= pool;
+    if (bothFull && floors.every((floor) => !bracketCanBeat(rank, floor, options.maxBytes))) break;
+    options.log?.(`bracket ${rank} (${grouped.get(rank).length} origins)`);
+    await mapPool(grouped.get(rank), options.concurrency ?? 4, async (candidate) => {
+      const result = await oneProbe(candidate.origin);
+      if (!result) return;
+      const placed = classifyOrigin(candidate.origin, result.html || "");
+      if (!placed) return;
+      claimsByOrigin.set(candidate.origin, result.claims || { legalNames: [], corporationNumbers: [] });
+      lists[placed.list].push(
+        applyBytes({ ...candidate, reason: placed.reason, samples: [result.bytes] }, [result.bytes], 1),
+      );
+      counts.scored += 1;
+      options.log?.(`${candidate.origin} ${placed.list} ${result.bytes} ${placed.reason}`);
+    });
+    lists.quebec.sort(compareScored);
+    lists.canada.sort(compareScored);
+  }
+  for (const name of ["quebec", "canada"]) {
+    const leaders = lists[name].slice(0, pool);
+    if (passes > 1) {
+      await mapPool(leaders, options.concurrency ?? 4, async (candidate) => {
+        const samples = [...candidate.samples];
+        for (let pass = samples.length; pass < passes; pass += 1) {
+          const result = await oneProbe(candidate.origin);
+          if (result) samples.push(result.bytes);
+        }
+        Object.assign(candidate, applyBytes(candidate, samples, passes));
+        options.log?.(`${candidate.origin} median ${candidate.bytes} spread ${candidate.spread.toFixed(3)}`);
+      });
+    }
+    lists[name] = leaders.sort(compareScored);
+  }
+  const quebec = publish(lists.quebec, limit);
+  const canada = publish(lists.canada, limit);
+  counts.unstable = [...lists.quebec, ...lists.canada].filter((candidate) => candidate.unstable).length;
+  const published = [...quebec, ...canada];
   const wantedNames = new Set();
   const wantedIds = new Set();
-  for (const candidate of top) {
+  for (const candidate of published) {
     const claims = claimsByOrigin.get(candidate.origin) || { legalNames: [], corporationNumbers: [] };
     for (const legalName of claims.legalNames) wantedNames.add(normalizeName(legalName));
     for (const corporationNumber of claims.corporationNumbers) wantedIds.add(corporationNumber);
   }
   const indexes = await options.register(wantedNames, wantedIds);
-  for (const candidate of top) {
+  for (const candidate of published) {
     const claims = claimsByOrigin.get(candidate.origin) || { legalNames: [], corporationNumbers: [] };
     const resolved = resolveOrganization(claims, indexes);
     if (!resolved) continue;
@@ -512,7 +693,8 @@ export async function discover(options) {
     cruxFile: options.cruxFile,
     generatedOn,
     counts,
-    candidates: top,
+    quebec,
+    canada,
   });
 }
 
@@ -592,7 +774,7 @@ async function main() {
     const stem = `candidates-${doc.month.value}`;
     writeFileSync(new URL(`${stem}.json`, directory), `${JSON.stringify(doc, null, 2)}\n`);
     writeFileSync(new URL(`${stem}.md`, directory), renderSummary(doc));
-    console.log(`wrote data/discovery/${stem}.json (${doc.candidates.length} candidates)`);
+    console.log(`wrote data/discovery/${stem}.json (québec ${doc.quebec.length}, canada ${doc.canada.length})`);
   } finally {
     await browser.close();
   }
