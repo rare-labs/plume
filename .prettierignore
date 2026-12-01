@@ -1,0 +1,15 @@
+dist/
+.astro/
+.vercel/
+node_modules/
+package-lock.json
+data/raw/
+playwright-report/
+test-results/
+.lighthouseci/
+test/fixtures/**/*.png
+test/fixtures/**/*.jpg
+test/fixtures/**/*.webp
+test/fixtures/**/*.har
+test/fixtures/**/*.bin
+data/public/results.json

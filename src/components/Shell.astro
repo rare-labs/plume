@@ -7,6 +7,7 @@ interface Props {
 }
 const { title = "Plume" } = Astro.props;
 ---
+
 <Base title={title}>
   <div class="app">
     <header class="top">
@@ -18,10 +19,16 @@ const { title = "Plume" } = Astro.props;
         <span class="crumb" data-crumb></span>
       </a>
       <nav>
-        <button type="button" class="nav-link" data-why>Produit</button>
+        <button type="button" class="nav-link" data-why>
+          Produit
+        </button>
         <div class="seg">
-          <button type="button" data-lang="fr">FR</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fr">
+            FR
+          </button>
+          <button type="button" data-lang="en">
+            EN
+          </button>
         </div>
         <div id="account" class="account"></div>
       </nav>
@@ -35,7 +42,8 @@ const { title = "Plume" } = Astro.props;
 <script>
   import { boot } from "../scripts/map";
   import { bootAccount } from "../scripts/account";
+  import type { PreviewData } from "../data/preview";
   import results from "../../data/public/results.json";
-  boot(results);
+  boot(results as PreviewData);
   bootAccount();
 </script>

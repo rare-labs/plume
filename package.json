@@ -9,7 +9,13 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4731",
     "build": "astro build",
-    "test": "node --test test/model.test.mjs",
+    "typecheck": "astro check",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "schema": "node scripts/validate-schemas.mjs",
+    "e2e": "playwright test --grep-invert @a11y",
+    "a11y": "playwright test --grep @a11y",
     "measure": "node measure/rebuild.mjs"
   },
   "type": "module",
@@ -26,7 +32,18 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "ajv": "^8.20.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "puppeteer-core": "^25.19.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -35,12 +35,8 @@ export type PreviewSite = {
 
 const ratio = 49.3 / 64.5;
 
-function row(
-  partial: Omit<PreviewSite, "tonnes"> & { tonnes?: number },
-): PreviewSite {
-  const tonnes =
-    partial.tonnes ??
-    (partial.mwh == null ? null : Math.round(partial.mwh * ratio * 100) / 100);
+function row(partial: Omit<PreviewSite, "tonnes"> & { tonnes?: number }): PreviewSite {
+  const tonnes = partial.tonnes ?? (partial.mwh == null ? null : Math.round(partial.mwh * ratio * 100) / 100);
   return { ...partial, tonnes };
 }
 

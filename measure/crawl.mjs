@@ -117,10 +117,7 @@ for (const site of selected) {
   console.log(`\n${site.slug}`);
   const home = await measureUrl(browser, site.url);
   console.log(`  home ${home.ok ? home.bytes : "FAIL"} ${home.error || ""}`);
-  const inner = [
-    ...pickLinks(site.origin, home.links, extraPages),
-    ...(await sitemapUrls(site.origin, extraPages)),
-  ];
+  const inner = [...pickLinks(site.origin, home.links, extraPages), ...(await sitemapUrls(site.origin, extraPages))];
   const unique = [];
   const seen = new Set([new URL(site.url).pathname]);
   for (const candidate of inner) {

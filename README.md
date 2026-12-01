@@ -14,6 +14,24 @@ npm run dev
 
 The map is at http://127.0.0.1:4731/
 
+## Checks
+
+Each runs as its own required job in `.github/workflows/ci.yml`.
+
+```bash
+npm run typecheck   # astro check, 0 errors
+npm run lint        # eslint . && prettier --check . (npm run format to fix)
+npm test            # node --test "test/**/*.test.mjs"
+npm run schema      # data/public/results.json and data/sites.json against data/schema/
+npm run build
+npx playwright install chromium
+npm run e2e         # Playwright, serves the built dist/ with astro preview on port 4817
+npm run a11y        # axe on / and /sites/bombardier against e2e/a11y-baseline.json
+npx lhci autorun    # Lighthouse on dist/, budgets warn only
+```
+
+`npm run e2e` and `npm run a11y` need `npm run build` first. The a11y job fails only on serious or critical violations missing from `e2e/a11y-baseline.json`. After fixing one, regenerate the baseline with `UPDATE_A11Y_BASELINE=1 npx playwright test e2e/a11y.spec.ts --workers=1`.
+
 ## Re-measure
 
 ```bash

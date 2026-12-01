@@ -7,7 +7,7 @@ const supabase = createClient(
 );
 
 export function bootAccount() {
-  const root = document.querySelector<HTMLElement>("#account");
+  const root = document.querySelector<HTMLElement>("#account") as HTMLElement;
   if (!root) return;
   let user: User | null = null;
   let open = false;

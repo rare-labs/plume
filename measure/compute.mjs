@@ -71,7 +71,8 @@ const results = {
   preview: false,
   method: {
     co2js: CO2JS_VERSION,
-    compare: "Median transferred bytes across the homepage and a small basket of interior pages, multiplied by a visit scenario set by the origin's CrUX Canada rank.",
+    compare:
+      "Median transferred bytes across the homepage and a small basket of interior pages, multiplied by a visit scenario set by the origin's CrUX Canada rank.",
     quebecGridGPerKwh: QUEBEC_GRID,
     quebecGridSource: "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
     anchorRank: ANCHOR_RANK,
