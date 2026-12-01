@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import Ajv from "ajv";
 import { checkResults } from "./results-check.mjs";
 
@@ -21,7 +21,7 @@ report(
   checkResults(await readJson("data/public/results.json")),
 );
 
-const ajv = new Ajv({ allErrors: true, strict: true });
+const ajv = new Ajv({ allErrors: true, strict: true, allowUnionTypes: true });
 const validateSites = ajv.compile(await readJson("data/schema/sites.schema.json"));
 report(
   "data/sites.json",
@@ -32,5 +32,22 @@ report(
         (error) => `${error.instancePath || "/"} ${error.message} ${JSON.stringify(error.params)}`,
       ),
 );
+
+const validateDiscovery = ajv.compile(await readJson("data/schema/discovery.schema.json"));
+const discoveryFiles = (await readdir(new URL("../data/discovery", import.meta.url)))
+  .filter((name) => /^candidates-\d{4}-\d{2}\.json$/.test(name))
+  .sort();
+for (const name of discoveryFiles) {
+  const dataPath = `data/discovery/${name}`;
+  report(
+    dataPath,
+    "data/schema/discovery.schema.json",
+    validateDiscovery(await readJson(dataPath))
+      ? []
+      : (validateDiscovery.errors ?? []).map(
+          (error) => `${error.instancePath || "/"} ${error.message} ${JSON.stringify(error.params)}`,
+        ),
+  );
+}
 
 process.exit(failed ? 1 : 0);

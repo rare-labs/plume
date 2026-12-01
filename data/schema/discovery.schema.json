@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plume-overload8.vercel.app/schema/discovery.schema.json",
+  "title": "Plume discovery candidates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["month", "country", "generatedOn", "cruxFile", "register", "counts", "quebec", "canada"],
+  "properties": {
+    "month": { "$ref": "#/$defs/label" },
+    "country": { "$ref": "#/$defs/label" },
+    "generatedOn": { "$ref": "#/$defs/label" },
+    "cruxFile": { "$ref": "#/$defs/label" },
+    "register": { "$ref": "#/$defs/label" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cruxOrigins",
+        "eligible",
+        "alreadyMeasured",
+        "probed",
+        "scored",
+        "skippedRobots",
+        "skippedUnusable",
+        "unstable",
+        "resolved"
+      ],
+      "properties": {
+        "cruxOrigins": { "$ref": "#/$defs/count" },
+        "eligible": { "$ref": "#/$defs/count" },
+        "alreadyMeasured": { "$ref": "#/$defs/count" },
+        "probed": { "$ref": "#/$defs/count" },
+        "scored": { "$ref": "#/$defs/count" },
+        "skippedRobots": { "$ref": "#/$defs/count" },
+        "skippedUnusable": { "$ref": "#/$defs/count" },
+        "unstable": { "$ref": "#/$defs/count" },
+        "resolved": { "$ref": "#/$defs/count" }
+      }
+    },
+    "quebec": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/candidate" } },
+    "canada": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/candidate" } }
+  },
+  "$defs": {
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "source"],
+      "properties": {
+        "value": { "type": ["string", "number", "boolean"] },
+        "status": { "enum": ["measured", "modelled", "assumed"] },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "source"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 0 },
+        "status": { "enum": ["measured", "modelled", "assumed"] },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "rank",
+        "visitsPerMonth",
+        "bytes",
+        "impact",
+        "yearlyKwh",
+        "yearlyTonnes",
+        "organization",
+        "corporationNumber",
+        "reason",
+        "passes",
+        "spread",
+        "unstable"
+      ],
+      "properties": {
+        "origin": { "$ref": "#/$defs/label" },
+        "rank": { "$ref": "#/$defs/label" },
+        "visitsPerMonth": { "$ref": "#/$defs/label" },
+        "bytes": { "$ref": "#/$defs/label" },
+        "impact": { "$ref": "#/$defs/label" },
+        "yearlyKwh": { "$ref": "#/$defs/label" },
+        "yearlyTonnes": { "$ref": "#/$defs/label" },
+        "organization": { "$ref": "#/$defs/label" },
+        "corporationNumber": { "$ref": "#/$defs/label" },
+        "reason": { "$ref": "#/$defs/label" },
+        "passes": { "$ref": "#/$defs/label" },
+        "spread": { "$ref": "#/$defs/label" },
+        "unstable": { "$ref": "#/$defs/label" }
+      }
+    }
+  }
+}
