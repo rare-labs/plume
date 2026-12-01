@@ -59,7 +59,9 @@ test("measured bytes, modelled carbon, assumed defaults", () => {
   assert.equal(radio.bytesMedian.status, "measured");
   assert.equal(radio.mwh.status, "modelled");
   assert.equal(radio.tonnes.status, "modelled");
-  assert.match(radio.tonnes.source, /CO2\.js 0\.19\.0, Sustainable Web Design v4.*41 g\/kWh/);
+  assert.match(radio.tonnes.source, /CO2\.js 0\.19\.0, Sustainable Web Design v4.*1\.9 g CO2 eq\/kWh/);
+  assert.equal(results.method.quebecGridGPerKwh.value, 1.9);
+  assert.equal(results.method.quebecGridGPerKwh.status, "measured");
   assert.equal(results.method.anchorVisitsPerMonth.status, "assumed");
 });
 

@@ -1,9 +1,9 @@
 import { co2 } from "@tgwf/co2";
-import { yearly2025 } from "@tgwf/co2/data/electricity-maps";
+import { DEFAULT_GRID, deviceIntensity, serverIntensity, VISITOR_REGION } from "./grid.mjs";
 
 export const CO2JS_VERSION = "0.19.0";
-export const QUEBEC_GRID = yearly2025.data["CA-QC"].carbonIntensity.value;
-export const GLOBAL_GRID = 494;
+export const QUEBEC_GRID = deviceIntensity(VISITOR_REGION).value;
+export const GLOBAL_GRID = DEFAULT_GRID.value;
 export const ANCHOR_RANK = 1000;
 export const ANCHOR_VISITS_PER_MONTH = 5_000_000;
 export const HOUSE_SPACE_HEAT_KWH = 12_540;
@@ -43,13 +43,14 @@ export function cloudfrontUsdPerMonth(gb) {
   return cost;
 }
 
-export function assessPage(bytes, hosting) {
-  const dataCenterGrid = hosting === "quebec" ? QUEBEC_GRID : GLOBAL_GRID;
+export function assessPage(bytes, hosting, { deviceRegion = VISITOR_REGION } = {}) {
+  const device = deviceIntensity(deviceRegion);
+  const server = serverIntensity(hosting);
   const options = {
     gridIntensity: {
-      device: { value: QUEBEC_GRID },
-      dataCenter: { value: dataCenterGrid },
-      network: { value: GLOBAL_GRID },
+      device: { value: device.value },
+      dataCenter: { value: server.value },
+      network: { value: DEFAULT_GRID.value },
     },
   };
   const regional = model.perByte(bytes, false, true, false, options);
@@ -62,6 +63,8 @@ export function assessPage(bytes, hosting) {
     regionalGrams: regional.total,
     deviceKwh: energy.device,
     dataCenterKwh: energy.dataCenter,
+    deviceGrid: device,
+    serverGrid: server,
   };
 }
 

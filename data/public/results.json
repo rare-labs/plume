@@ -9,11 +9,11 @@
     "co2js": "0.19.0",
     "compare": "Median transferred bytes across the homepage and a small basket of interior pages (PLv1 desktop, see METHODS.md), multiplied by a visit scenario set by the origin's CrUX Canada rank.",
     "quebecGridGPerKwh": {
-      "value": 41,
-      "status": "modelled",
-      "source": "Electricity Maps 2025 yearly average, zone CA-QC, shipped in CO2.js"
+      "value": 1.9,
+      "status": "measured",
+      "source": "Environment and Climate Change Canada. 2025. National Inventory Report 1990–2023: Greenhouse Gas Sources and Sinks in Canada. Part 3, Annex 13, Electricity in Canada: Summary and Intensity Tables, Table A13–6, consumption intensity, 2023 (preliminary), 1.9 g CO2 eq/kWh electricity consumed. https://publications.gc.ca/collections/collection_2025/eccc/En81-4-2023-3-eng.pdf"
     },
-    "quebecGridSource": "CO2.js 0.19.0 Electricity Maps yearly 2025 zone CA-QC",
+    "quebecGridSource": "Environment and Climate Change Canada. 2025. National Inventory Report 1990–2023: Greenhouse Gas Sources and Sinks in Canada. Part 3, Annex 13, Electricity in Canada: Summary and Intensity Tables, Table A13–6, consumption intensity, 2023 (preliminary), 1.9 g CO2 eq/kWh electricity consumed. https://publications.gc.ca/collections/collection_2025/eccc/En81-4-2023-3-eng.pdf",
     "anchorRank": {
       "value": 1000,
       "status": "assumed",
@@ -30,12 +30,12 @@
     "mwh": {
       "value": 315.87085414152,
       "status": "modelled",
-      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
     },
     "tonnes": {
-      "value": 180.6374745699768,
+      "value": 175.40154378526054,
       "status": "modelled",
-      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+      "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
     },
     "houses": {
       "value": 25.189063328669857,
@@ -80,7 +80,7 @@
       "mwh": {
         "value": 246.95176205351999,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       }
     },
     {
@@ -104,7 +104,7 @@
       "mwh": {
         "value": 68.919092088,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       }
     }
   ],
@@ -130,7 +130,7 @@
       "hosting": {
         "value": "unknown",
         "status": "assumed",
-        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+        "source": "No declared server region. An IP geolocation of the origin or of a CDN edge is not one. The data centre uses the global grid, 494 g/kWh."
       },
       "grade": {
         "value": "F",
@@ -140,12 +140,12 @@
       "mwh": {
         "value": 80.68197323999999,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 46.5626480616,
+        "value": 45.26175521472,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 46802.70116496,
@@ -160,12 +160,12 @@
       "wh": {
         "value": 1.344699554,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.77604413436,
+        "value": 0.754362586912,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 6931441,
@@ -281,12 +281,12 @@
         "yearlyKwh": {
           "value": 5711.026319999999,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 3.2959098288,
+          "value": 3.20382688896,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -388,12 +388,12 @@
       "mwh": {
         "value": 56.9866464,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 32.887757376,
+        "value": 31.9689211392,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 32881.5745056,
@@ -408,12 +408,12 @@
       "wh": {
         "value": 0.9497774400000001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.5481292896000001,
+        "value": 0.53281535232,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 4895760,
@@ -529,12 +529,12 @@
         "yearlyKwh": {
           "value": 5978.45532,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 3.4502466887999996,
+          "value": 3.35385180096,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -613,7 +613,7 @@
       "hosting": {
         "value": "unknown",
         "status": "assumed",
-        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+        "source": "No declared server region. An IP geolocation of the origin or of a CDN edge is not one. The data centre uses the global grid, 494 g/kWh."
       },
       "grade": {
         "value": "F",
@@ -623,12 +623,12 @@
       "mwh": {
         "value": 53.10704604,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 30.6487880136,
+        "value": 29.79250533312,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 30602.28929616,
@@ -643,12 +643,12 @@
       "wh": {
         "value": 0.885117434,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.51081313356,
+        "value": 0.496541755552,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 4562461,
@@ -764,12 +764,12 @@
         "yearlyKwh": {
           "value": 6424.66308,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 3.7077591671999994,
+          "value": 3.6041697542399995,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -871,12 +871,12 @@
       "mwh": {
         "value": 17.12915628,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 9.8854656552,
+        "value": 9.60928008384,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 9239.240334690001,
@@ -891,12 +891,12 @@
       "wh": {
         "value": 0.285485938,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.16475776092,
+        "value": 0.160154668064,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 1471577,
@@ -1012,12 +1012,12 @@
         "yearlyKwh": {
           "value": 3500.0897999999997,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 2.0199487320000005,
+          "value": 1.9635142944,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -1119,12 +1119,12 @@
       "mwh": {
         "value": 14.023464599999999,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 8.093129364,
+        "value": 7.8670190688,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 7300.59234705,
@@ -1139,12 +1139,12 @@
       "wh": {
         "value": 1.16862205,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.674427447,
+        "value": 0.6555849224,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 6023825,
@@ -1260,12 +1260,12 @@
         "yearlyKwh": {
           "value": 241.91412000000003,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 0.13961188079999998,
+          "value": 0.13571132736,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -1367,12 +1367,12 @@
       "mwh": {
         "value": 27.455081760000006,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 15.844695638400003,
+        "value": 15.402017825280003,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 15531.628055040002,
@@ -1387,12 +1387,12 @@
       "wh": {
         "value": 0.45758469600000007,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.26407826064000006,
+        "value": 0.256700297088,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 2358684,
@@ -1508,12 +1508,12 @@
         "yearlyKwh": {
           "value": 1252.70844,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 0.7229548296,
+          "value": 0.7027565203200001,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -1615,12 +1615,12 @@
       "mwh": {
         "value": 24.99755184,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 14.426422185600002,
+        "value": 14.023368875520001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 14087.816559360002,
@@ -1635,12 +1635,12 @@
       "wh": {
         "value": 0.416625864,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.24044036976000002,
+        "value": 0.233722814592,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 2147556,
@@ -1756,12 +1756,12 @@
         "yearlyKwh": {
           "value": 21146.31816,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 12.203823614400001,
+          "value": 11.862866484480001,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -1863,12 +1863,12 @@
       "mwh": {
         "value": 13.214123759999998,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 7.6260479183999985,
+        "value": 7.41298720128,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 6795.38218698,
@@ -1883,12 +1883,12 @@
       "wh": {
         "value": 0.22023539599999997,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.12710079863999998,
+        "value": 0.12354978668799999,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 1135234,
@@ -2004,12 +2004,12 @@
         "yearlyKwh": {
           "value": 9210.580679999997,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 5.315549551199999,
+          "value": 5.1670408070399985,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -2111,12 +2111,12 @@
       "mwh": {
         "value": 10.104390672,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 4.53369425796,
+        "value": 4.2587662880520005,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 5034.4550337288,
@@ -2131,12 +2131,12 @@
       "wh": {
         "value": 0.842032556,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.37780785483,
+        "value": 0.354897190671,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 4340374,
@@ -2252,12 +2252,12 @@
         "yearlyKwh": {
           "value": 2576.250936,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 1.1559266119799998,
+          "value": 1.085830011126,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -2359,12 +2359,12 @@
       "mwh": {
         "value": 14.230463376,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 8.21259113184,
+        "value": 7.983143248128001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 7429.805997948,
@@ -2379,12 +2379,12 @@
       "wh": {
         "value": 1.185871948,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.68438259432,
+        "value": 0.6652619373440001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 6112742,
@@ -2500,12 +2500,12 @@
         "yearlyKwh": {
           "value": 6927.015216,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 3.9976733174400003,
+          "value": 3.885984123648,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -2597,7 +2597,7 @@
       "hosting": {
         "value": "unknown",
         "status": "assumed",
-        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+        "source": "No declared server region. An IP geolocation of the origin or of a CDN edge is not one. The data centre uses the global grid, 494 g/kWh."
       },
       "grade": {
         "value": null,
@@ -2607,12 +2607,12 @@
       "mwh": {
         "value": null,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
         "value": null,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": null,
@@ -2627,12 +2627,12 @@
       "wh": {
         "value": null,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
         "value": null,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": null,
@@ -2749,12 +2749,12 @@
         "yearlyKwh": {
           "value": null,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
           "value": null,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": []
       }
@@ -2790,12 +2790,12 @@
       "mwh": {
         "value": 2.7886762800000007,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 1.2512387979000001,
+        "value": 1.1753623662300003,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 337.3101046620001,
@@ -2810,12 +2810,12 @@
       "wh": {
         "value": 0.4647793800000001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.20853979965000002,
+        "value": 0.19589372770500002,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 2395770,
@@ -2931,12 +2931,12 @@
         "yearlyKwh": {
           "value": 1560.9379679999997,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 0.7003703372399999,
+          "value": 0.6578991461879999,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -3038,12 +3038,12 @@
       "mwh": {
         "value": 1.0557822216,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 0.6093060697440001,
+        "value": 0.5922829419648001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 0,
@@ -3058,12 +3058,12 @@
       "wh": {
         "value": 0.879818518,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.5077550581200001,
+        "value": 0.4935691183040001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 4535147,
@@ -3179,12 +3179,12 @@
         "yearlyKwh": {
           "value": 357.38897280000003,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 0.20625396595200002,
+          "value": 0.2004915293184,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {
@@ -3276,7 +3276,7 @@
       "hosting": {
         "value": "unknown",
         "status": "assumed",
-        "source": "No CDN header and no confirmed location; the carbon model uses the global grid for the data centre"
+        "source": "No declared server region. An IP geolocation of the origin or of a CDN edge is not one. The data centre uses the global grid, 494 g/kWh."
       },
       "grade": {
         "value": "F",
@@ -3286,12 +3286,12 @@
       "mwh": {
         "value": 0.09649767192,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "tonnes": {
-        "value": 0.05569009973280001,
+        "value": 0.05413419912575999,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6), × visits"
       },
       "orgCad": {
         "value": 0,
@@ -3306,12 +3306,12 @@
       "wh": {
         "value": 0.8041472660000001,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "grams": {
-        "value": 0.46408416444,
+        "value": 0.45111832604799995,
         "status": "modelled",
-        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
+        "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6)"
       },
       "bytesMedian": {
         "value": 4145089,
@@ -3427,12 +3427,12 @@
         "yearlyKwh": {
           "value": 27.38456664,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "yearlyTonnes": {
-          "value": 0.0158040004176,
+          "value": 0.01536245956992,
           "status": "modelled",
-          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0 Sustainable Web Design v4, Québec grid 41 g/kWh. Estimate."
+          "source": "Avoidable bytes × the CrUX visit scenario × CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec consumption intensity (1.9 g CO2 eq/kWh, ECCC NIR 1990–2023 Table A13–6). Estimate."
         },
         "pages": [
           {

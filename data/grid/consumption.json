@@ -1,0 +1,31 @@
+{
+  "inventory": "Environment and Climate Change Canada. 2025. National Inventory Report 1990–2023: Greenhouse Gas Sources and Sinks in Canada.",
+  "part": "Part 3, Annex 13, Electricity in Canada: Summary and Intensity Tables",
+  "year": 2023,
+  "preliminary": true,
+  "unit": "g CO2 eq/kWh electricity consumed",
+  "url": "https://publications.gc.ca/collections/collection_2025/eccc/En81-4-2023-3-eng.pdf",
+  "regions": [
+    { "code": "CA", "name": "Canada", "table": "A13–1", "value": 110, "status": "measured" },
+    { "code": "CA-NL", "name": "Newfoundland and Labrador", "table": "A13–2", "value": 17, "status": "measured" },
+    {
+      "code": "CA-PE",
+      "name": "Prince Edward Island",
+      "table": "A13–5",
+      "value": 230,
+      "status": "modelled",
+      "note": "Table A13–3 withholds Prince Edward Island's consumption intensity because most of its electricity is imported from New Brunswick, and says to use Table A13–5."
+    },
+    { "code": "CA-NS", "name": "Nova Scotia", "table": "A13–4", "value": 580, "status": "measured" },
+    { "code": "CA-NB", "name": "New Brunswick", "table": "A13–5", "value": 230, "status": "measured" },
+    { "code": "CA-QC", "name": "Québec", "table": "A13–6", "value": 1.9, "status": "measured" },
+    { "code": "CA-ON", "name": "Ontario", "table": "A13–7", "value": 59, "status": "measured" },
+    { "code": "CA-MB", "name": "Manitoba", "table": "A13–8", "value": 2.5, "status": "measured" },
+    { "code": "CA-SK", "name": "Saskatchewan", "table": "A13–9", "value": 630, "status": "measured" },
+    { "code": "CA-AB", "name": "Alberta", "table": "A13–10", "value": 440, "status": "measured" },
+    { "code": "CA-BC", "name": "British Columbia", "table": "A13–11", "value": 18, "status": "measured" },
+    { "code": "CA-YT", "name": "Yukon", "table": "A13–12", "value": 70, "status": "measured" },
+    { "code": "CA-NT", "name": "Northwest Territories", "table": "A13–13", "value": 420, "status": "measured" },
+    { "code": "CA-NU", "name": "Nunavut", "table": "A13–14", "value": 800, "status": "measured" }
+  ]
+}
