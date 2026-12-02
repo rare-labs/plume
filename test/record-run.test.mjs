@@ -137,6 +137,33 @@ test("a crawl-only rebuild keeps the published avoidable block", () => {
   assert.equal(replaced.sites[0].avoidable.bytes.value, 4);
 });
 
+test("a carried avoidable block keeps its pages and retargets the share at the new median", () => {
+  const previous = {
+    sites: [
+      {
+        slug: "example",
+        avoidable: {
+          bytes: { value: 100, status: "measured", source: "kept" },
+          share: { value: 0.5, status: "modelled", source: "kept" },
+          reliable: true,
+          pages: [{ url: "https://example.ca/", wastedBytes: { value: 100 }, totalBytes: { value: 1000 } }],
+        },
+      },
+    ],
+  };
+  const next = { sites: [{ slug: "example", bytesMedian: { value: 1000 }, avoidable: { bytes: { value: null } } }] };
+  carryAvoidable(next, previous, false);
+  assert.equal(next.sites[0].avoidable.bytes.value, 100);
+  assert.equal(next.sites[0].avoidable.pages[0].url, "https://example.ca/");
+  assert.equal(next.sites[0].avoidable.reliable, true);
+  assert.equal(next.sites[0].avoidable.share.value, 0.1);
+  const far = { sites: [{ slug: "example", bytesMedian: { value: 2000 }, avoidable: {} }] };
+  carryAvoidable(far, previous, false);
+  assert.equal(far.sites[0].avoidable.reliable, false);
+  assert.equal(far.sites[0].avoidable.share.value, null);
+  assert.equal(far.sites[0].avoidable.bytes.value, 100);
+});
+
 test("missing secrets warn and do not fail", () => {
   const warning = missingSecretsWarning({});
   assert.match(warning, new RegExp(SECRET_URL));

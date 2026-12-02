@@ -227,6 +227,15 @@
         "cruxRank": { "$ref": "#/definitions/count" },
         "visitsPerMonth": { "$ref": "#/definitions/number" },
         "avoidable": { "$ref": "#/definitions/avoidable" },
+        "basket": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "urls"],
+          "properties": {
+            "seed": { "type": ["string", "null"] },
+            "urls": { "type": "array", "items": { "type": "string" } }
+          }
+        },
         "protocol": { "$ref": "#/definitions/protocol" },
         "profiles": {
           "type": "object",

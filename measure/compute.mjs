@@ -87,6 +87,10 @@ const sites = crawl.sites.map((site) => {
     pageCount: rank.pageCount,
     cruxRank: site.cruxRank,
     visitsPerMonth: annual?.visitsPerMonth ?? null,
+    basket: {
+      seed: site.sample?.seed ?? null,
+      urls: (site.pages ?? []).map((page) => page.url).filter((url) => typeof url === "string"),
+    },
     profiles,
     avoidable: summarizeAvoidable(
       lighthouseBySlug.get(site.slug),

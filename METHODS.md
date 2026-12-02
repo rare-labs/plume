@@ -123,6 +123,18 @@ Plume's crawler identifies itself. Its user agent is a normal Chrome user agent 
 - **Bot protection.** Some sites sit behind bot-protection services (Imperva, Cloudflare, DataDome, PerimeterX, Akamai) that answer a declared bot with a challenge page instead of the site. A pass is treated as blocked, not measured, when the page carries one of these services' markers and has no navigation and almost no text (at most 2 links and 400 characters). A real page served through the same service has links and text and is measured normally. A blocked homepage means the site is not measured (`blockedBy` in the raw run); Plume does not fall back to a disguised user agent.
 - **Contact.** To ask a question, report a problem or ask to be excluded, open an issue at https://github.com/rare-labs/plume/issues. To block PlumeBot, add `User-agent: PlumeBot` and `Disallow: /` to your robots.txt.
 
+## Nightly crawl
+
+The published file changes through a pull request, not a push to `main`. Each night at 08:00 UTC the workflow runs the PLv1 crawl, rebuilds `results.json`, and appends the crawl to `plume_private.runs` and `plume_private.page_measurements`. Those tables reject updates and deletes, so a night is a new row. The job stops before the crawl when `SUPABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY` is missing. A local run that should keep the result and skip history passes `--no-history`; the scheduled job and a job started by hand refuse that flag.
+
+The new file is committed on `data/nightly-YYYY-MM-DD`, using the measured date, and opened as a pull request into `main`. One such pull request stays open: the same night's branch is updated, and an older `data/nightly-*` pull request is closed as superseded. The body lists every organization: Wh/visit before and after, grade before and after, the basket seed, and the page URLs added or removed. A row is marked when Wh/visit moves by more than 25% or the grade changes. A new or removed organization is marked too. A basket that changes while the grade and the energy stay put is listed and is not marked. The first line of the body is an HTML comment, `plume-data-diff`, with the date, the label, and the marked slugs. The pull request is labelled `data-flagged` or `data-clean`.
+
+A night that does not run Lighthouse keeps the avoidable pages already published and recomputes the share against that night's PLv1 median. The share is withheld when the two totals disagree by more than 20 %.
+
+The basket seed is the site slug, a colon, and the UTC month, as under PlumeBot. The page URLs are stored on each site as `basket` in `results.json` from the night this starts. Until a previous file has that field, the table says the previous pages were not saved and fills the previous seed from the previous measured date. `basket` is not shown on the site.
+
+A pull request opened with the default workflow token does not start the checks. The repository secret `DATA_PR_TOKEN` (a fine-grained personal access token or a GitHub App token with Contents and Pull requests write on this repository) is what opens the pull request when it is set, so the checks run. Issues write is needed only when `data-flagged` and `data-clean` do not already exist. When the secret is absent, the nightly job runs the schema check and the unit tests before opening the pull request, and the body says the remaining checks have to be started by hand. This repository does not create that secret.
+
 ## Example: Bombardier
 
 BOMBARDIER_EXAMPLE

@@ -86,6 +86,24 @@ test("schema rejects unknown hosting that claims to be measured, and an unmeasur
   assert.notDeepEqual(checkResults(reasonless), []);
 });
 
+test("an optional basket of strings stays on the site and still validates", () => {
+  const plain = {
+    slug: "radio-canada",
+    hosting: "cdn",
+    bytesMedian: 1,
+    grade: "C",
+    mwh: 1,
+    pageCount: 2,
+    cruxRank: 1000,
+    basket: { seed: "radio-canada:2026-12", urls: ["https://ici.radio-canada.ca/info"] },
+  };
+  const labelled = labelSite(plain, "PLv1");
+  assert.deepEqual(labelled.basket, plain.basket);
+  const withBasket = copy();
+  withBasket.sites[0].basket = plain.basket;
+  assert.deepEqual(checkResults(withBasket), []);
+});
+
 test("a site whose every page is split says why it is unmeasured", () => {
   const page = { profiles: { desktop: { ok: true, split: true, error: null } } };
   assert.match(reasonFor({ slug: "x", pages: [page, page] }), /two different versions/);

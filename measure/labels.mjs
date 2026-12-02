@@ -119,6 +119,12 @@ export function labelSite(site, protocol, reason = null) {
     visitsPerMonth: modelled(site.visitsPerMonth, SOURCES.visits),
     avoidable: labelAvoidable(site.avoidable),
   };
+  if (site.basket) {
+    out.basket = {
+      seed: site.basket.seed ?? null,
+      urls: Array.isArray(site.basket.urls) ? site.basket.urls.filter((url) => typeof url === "string") : [],
+    };
+  }
   if (protocol) out.protocol = protocol;
   if (site.profiles) {
     out.profiles = {

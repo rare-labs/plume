@@ -1,57 +1,74 @@
 name: nightly crawl
 
-# 08:00 UTC every day.
-# America/Toronto is UTC−5 in winter and UTC−4 in summer. GitHub cron is UTC and does not follow DST,
-# so this is 3:00 AM EST and 4:00 AM EDT. 08:00 UTC is the winter time on purpose.
+# 08:00 UTC is 03:00 in Montréal while clocks are on standard time, and 04:00 while
+# they are on daylight time. Winter time is the one that matters: the crawl has to
+# finish before anyone reads the morning numbers.
 on:
   schedule:
     - cron: "0 8 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Do not crawl. Fail if the Supabase secrets are missing, and print the data pull request body."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pull-requests: write
+  issues: write
 
 jobs:
   crawl:
-    name: crawl
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.DATA_PR_TOKEN != '' && secrets.DATA_PR_TOKEN || github.token }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+
+      - name: Install
+        run: npm ci
+
       - name: Chrome
-        run: google-chrome --version
-      - name: Plume Page Load v1 crawl
-        run: node measure/nightly.mjs
+        run: node scripts/chrome.mjs --version
+
+      - name: Crawl, rebuild, and append
+        run: node measure/nightly.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           PLUME_REGION: github-actions
           GITHUB_SHA: ${{ github.sha }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      - name: Commit the regenerated results.json
-        if: success()
-        continue-on-error: true
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/public/results.json
-          if git diff --cached --quiet; then
-            echo "results.json unchanged"
-            exit 0
-          fi
-          git commit -m "Nightly crawl"
-          git push || echo "Warning: could not push results.json. The artifact still has the regenerated file."
-      - name: Upload the crawl and the regenerated results.json
+
+      - name: Open or update the data pull request
+        if: success() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.DATA_PR_TOKEN != '' && secrets.DATA_PR_TOKEN || github.token }}
+          PLUME_DATA_PR_TOKEN: ${{ secrets.DATA_PR_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: node measure/data-pr.mjs
+
+      - name: Print the data pull request body
+        if: inputs.dry_run == true
+        env:
+          PLUME_DATA_PR_TOKEN: ${{ secrets.DATA_PR_TOKEN }}
+        run: node measure/data-pr.mjs --dry-run
+
+      - name: Upload the crawl and the rebuilt results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nightly-crawl-${{ github.run_id }}
-          if-no-files-found: warn
-          retention-days: 30
+          name: nightly-${{ github.run_id }}
           path: |
             data/raw/crawl-plv1.json
             data/public/results.json
+          retention-days: 30
+          if-no-files-found: warn

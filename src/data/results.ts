@@ -30,7 +30,10 @@ export function publicData(results: unknown): PreviewData {
     sites: Array<{ reason?: unknown }>;
   };
   delete data.method;
-  for (const site of data.sites ?? []) delete site.reason;
+  for (const site of data.sites ?? []) {
+    delete site.reason;
+    delete (site as { basket?: unknown }).basket;
+  }
   return data;
 }
 
