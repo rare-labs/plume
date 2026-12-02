@@ -6,114 +6,114 @@ Anchor assumption, once: the public model treats rank 1000 as 5,000,000 visits a
 Each load is PlumeBot, stopped at the load event, with robots.txt respected and no scroll. A page whose passes disagree by more than 20% is unstable and stays out of the top 50. Hosting is not known, so CO₂ uses the global grid for the data centre.
 The organization is the current federal name only when the homepage states a `legalName` or a corporation number that matches exactly one active Corporations Canada record. Anything else is unknown.
 
-Eligible 140283, loads 2681, scored 1833, robots skips 263, unusable 470, unstable 59, resolved 1.
+Eligible 140283, loads 2683, scored 1852, robots skips 261, unusable 457, unstable 58, resolved 2.
 
 ## Québec
 
-| #   | Origin                                                       | Rank  | Bytes    | Impact          | t CO₂/year | Reason                            | Organization |
-| --- | ------------------------------------------------------------ | ----- | -------- | --------------- | ---------- | --------------------------------- | ------------ |
-| 1   | https://www.alloprof.qc.ca                                   | 1000  | 18599707 | 185997070000000 | 250        | tld:qc.ca lang:fr                 | unknown      |
-| 2   | https://www.recettes.qc.ca                                   | 1000  | 11334593 | 113345930000000 | 150        | tld:qc.ca                         | unknown      |
-| 3   | https://moodle.sainteanne.ca                                 | 5000  | 54835687 | 91392829945229  | 120        | lang:fr                           | unknown      |
-| 4   | https://www.viarail.ca                                       | 1000  | 7426336  | 74263360000000  | 100        | postal:G1K 3X2                    | unknown      |
-| 5   | https://mediat.ca                                            | 5000  | 37713232 | 62855399237744  | 84         | lang:fr postal:J9T 2M3 address:QC | unknown      |
-| 6   | https://www.centris.ca                                       | 1000  | 6072965  | 60729650000000  | 82         | lang:fr                           | unknown      |
-| 7   | https://www.noovomoi.ca                                      | 1000  | 5866884  | 58668840000000  | 79         | lang:fr-CA                        | unknown      |
-| 8   | https://www.blackcircles.ca                                  | 1000  | 5370468  | 53704680000000  | 72         | postal:J4V 2H6                    | unknown      |
-| 9   | https://www.salutbonjour.ca                                  | 1000  | 5329158  | 53291580000000  | 72         | lang:fr                           | unknown      |
-| 10  | https://www.metro.ca                                         | 1000  | 5054392  | 50543920000000  | 68         | lang:fr-CA                        | unknown      |
-| 11  | https://www.rds.ca                                           | 1000  | 5045424  | 50454240000000  | 68         | lang:fr-CA                        | unknown      |
-| 12  | https://www.985fm.ca                                         | 1000  | 4434872  | 44348720000000  | 60         | lang:fr                           | unknown      |
-| 13  | https://www.royallepage.ca                                   | 1000  | 4175770  | 41757700000000  | 56         | address:QC                        | unknown      |
-| 14  | https://www.7jours.ca                                        | 1000  | 3442141  | 34421410000000  | 46         | lang:fr                           | unknown      |
-| 15  | https://www.bnc.ca                                           | 1000  | 3066964  | 30669640000000  | 41         | lang:fr                           | unknown      |
-| 16  | https://www.retroaction.ca                                   | 1000  | 2785923  | 27859230000000  | 37         | lang:fr                           | unknown      |
-| 17  | https://intelcom.ca                                          | 1000  | 2707818  | 27078180000000  | 36         | address:QC                        | unknown      |
-| 18  | https://ena.etsmtl.ca                                        | 1000  | 2643094  | 26430940000000  | 36         | lang:fr                           | unknown      |
-| 19  | https://www.bathandbodyworks.ca                              | 1000  | 2630486  | 26304860000000  | 35         | postal:H4R 3B2                    | unknown      |
-| 20  | https://www.newlook.ca                                       | 10000 | 39089322 | 26059561029774  | 35         | postal:H7Y 0A6 address:QC         | unknown      |
-| 21  | https://www.canac.ca                                         | 1000  | 2541371  | 25413710000000  | 34         | lang:fr postal:G2E 5W2 address:QC | unknown      |
-| 22  | https://www.journalexpress.ca                                | 5000  | 12859088 | 21431817619696  | 29         | lang:fr-CA                        | unknown      |
-| 23  | https://ena01.uqam.ca                                        | 1000  | 2002472  | 20024720000000  | 27         | lang:fr                           | unknown      |
-| 24  | https://www.24heures.ca                                      | 10000 | 29075213 | 19383485025071  | 26         | lang:fr                           | unknown      |
-| 25  | https://moodle.frab.ca                                       | 5000  | 11324438 | 18874067108146  | 25         | lang:fr                           | unknown      |
-| 26  | https://referencesfrancisation.immigration-quebec.gouv.qc.ca | 5000  | 10335608 | 17226016778536  | 23         | tld:qc.ca place:quebec lang:fr    | unknown      |
-| 27  | https://www.gatineau.ca                                      | 5000  | 10218980 | 17031636739660  | 23         | place:gatineau lang:fr-CA         | unknown      |
-| 28  | https://www.brunet.ca                                        | 5000  | 10160991 | 16934988386997  | 23         | lang:fr                           | unknown      |
-| 29  | https://fr.leons.ca                                          | 5000  | 10157723 | 16929541719241  | 23         | lang:fr postal:J2A 1B4            | unknown      |
-| 30  | https://forces.ca                                            | 5000  | 9885300  | 16475503295100  | 22         | address:QC                        | unknown      |
-| 31  | https://saaqclic.saaq.gouv.qc.ca                             | 1000  | 1574827  | 15748270000000  | 21         | tld:qc.ca lang:fr                 | unknown      |
-| 32  | https://montreal.citynews.ca                                 | 5000  | 9100825  | 15168044700275  | 20         | place:montreal                    | unknown      |
-| 33  | https://journallesoir.ca                                     | 5000  | 8920750  | 14867919640250  | 20         | lang:fr-CA                        | unknown      |
-| 34  | https://cvm.omnivox.ca                                       | 10000 | 22061052 | 14707375353684  | 20         | lang:fr postal:H2X 1X6 address:QC | unknown      |
-| 35  | https://moodle.uontario.ca                                   | 5000  | 8439328  | 14065549479776  | 19         | lang:fr                           | unknown      |
-| 36  | https://bonpourtoi.ca                                        | 5000  | 8381734  | 13969559460578  | 19         | lang:fr-CA                        | unknown      |
-| 37  | https://saaq.gouv.qc.ca                                      | 1000  | 1317192  | 13171920000000  | 18         | tld:qc.ca                         | unknown      |
-| 38  | https://workauthority.ca                                     | 5000  | 7673502  | 12789172557834  | 17         | address:QC                        | unknown      |
-| 39  | https://monportail.uqam.ca                                   | 5000  | 7364891  | 12274820788297  | 16         | lang:fr                           | unknown      |
-| 40  | https://www.roomies.ca                                       | 1000  | 1172955  | 11729550000000  | 16         | postal:H3H 2T5 address:QC         | unknown      |
-| 41  | https://www.cage.ca                                          | 10000 | 16823364 | 11215581607788  | 15         | lang:fr                           | unknown      |
-| 42  | https://www.remax-quebec.com                                 | 5000  | 6606395  | 11010660535465  | 15         | place:quebec lang:fr              | unknown      |
-| 43  | https://cmaisonneuve.omnivox.ca                              | 5000  | 6567684  | 10946142189228  | 15         | lang:fr postal:H1X 2A2 address:QC | unknown      |
-| 44  | https://www.batonrouge.ca                                    | 10000 | 16331298 | 10887537443766  | 15         | lang:fr-CA                        | unknown      |
-| 45  | https://champlaincollege-st-lambert.omnivox.ca               | 10000 | 16033223 | 10688820677741  | 14         | lang:fr postal:J4P 3P2 address:QC | unknown      |
-| 46  | https://authentification.quebec.ca                           | 1000  | 984469   | 9844690000000   | 13         | place:quebec lang:fr              | unknown      |
-| 47  | https://www.retraitequebec.gouv.qc.ca                        | 5000  | 5622276  | 9370461874092   | 13         | tld:qc.ca lang:fr                 | unknown      |
-| 48  | https://www.lavoixdelest.ca                                  | 5000  | 5553915  | 9256526851305   | 12         | lang:fr                           | unknown      |
-| 49  | https://www.ordrepsy.qc.ca                                   | 10000 | 13800714 | 9200480600238   | 12         | tld:qc.ca                         | unknown      |
-| 50  | https://cfl.ca                                               | 5000  | 5367304  | 8945508455768   | 12         | postal:J5Z 6U8                    | unknown      |
+| # | Origin | Rank | Bytes | Impact | t CO₂/year | Reason | Organization |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | https://chl.ca | 1000 | 20913235 | 209132350000000 | 280 | address:QC | unknown |
+| 2 | https://www.alloprof.qc.ca | 1000 | 18571218 | 185712180000000 | 250 | tld:qc.ca lang:fr | unknown |
+| 3 | https://www.recettes.qc.ca | 1000 | 11457520 | 114575200000000 | 150 | tld:qc.ca | unknown |
+| 4 | https://www.leons.ca | 1000 | 10182060 | 101820600000000 | 140 | postal:J2A 1B4 | unknown |
+| 5 | https://moodle.sainteanne.ca | 5000 | 54835865 | 91393126611955 | 120 | lang:fr | unknown |
+| 6 | https://www.sail.ca | 1000 | 8075534 | 80755340000000 | 110 | postal:H7P 4J7 address:QC | unknown |
+| 7 | https://www.viarail.ca | 1000 | 7331657 | 73316570000000 | 99 | postal:G1K 3X2 | unknown |
+| 8 | https://dragonflyshipping.ca | 1000 | 6810841 | 68108410000000 | 92 | address:QC | unknown |
+| 9 | https://intelcom.ca | 1000 | 6787464 | 67874640000000 | 91 | address:QC | unknown |
+| 10 | https://mediat.ca | 5000 | 37725681 | 62876147575227 | 84 | lang:fr postal:J9T 2M3 address:QC | unknown |
+| 11 | https://www.centris.ca | 1000 | 6062311 | 60623110000000 | 81 | lang:fr | unknown |
+| 12 | https://www.simons.ca | 1000 | 5855513 | 58555130000000 | 79 | address:QC | unknown |
+| 13 | https://www.noovomoi.ca | 1000 | 5620249 | 56202490000000 | 76 | lang:fr-CA | unknown |
+| 14 | https://www.rds.ca | 1000 | 5093662 | 50936620000000 | 68 | lang:fr-CA | unknown |
+| 15 | https://www.metro.ca | 1000 | 5082673 | 50826730000000 | 68 | lang:fr-CA | unknown |
+| 16 | https://www.salutbonjour.ca | 1000 | 5007045 | 50070450000000 | 67 | lang:fr | unknown |
+| 17 | https://www.blackcircles.ca | 1000 | 4519589 | 45195890000000 | 61 | postal:J4V 2H6 | unknown |
+| 18 | https://www.985fm.ca | 1000 | 4349768 | 43497680000000 | 58 | lang:fr | unknown |
+| 19 | https://www.7jours.ca | 1000 | 3469748 | 34697480000000 | 47 | lang:fr | unknown |
+| 20 | https://www.bnc.ca | 1000 | 3068290 | 30682900000000 | 41 | lang:fr | unknown |
+| 21 | https://www.autotrader.ca | 1000 | 2884534 | 28845340000000 | 39 | postal:J4B 5Z5 | unknown |
+| 22 | https://www.bathandbodyworks.ca | 1000 | 2721407 | 27214070000000 | 37 | postal:H4R 3B2 | unknown |
+| 23 | https://ena.etsmtl.ca | 1000 | 2643212 | 26432120000000 | 36 | lang:fr | unknown |
+| 24 | https://meteo.gc.ca | 1000 | 2156131 | 21561310000000 | 29 | lang:fr | unknown |
+| 25 | https://www.gatineau.ca | 5000 | 12930270 | 21550454310090 | 29 | place:gatineau lang:fr-CA | unknown |
+| 26 | https://saaq.gouv.qc.ca | 1000 | 1975817 | 19758170000000 | 27 | tld:qc.ca lang:fr | unknown |
+| 27 | https://www.24heures.ca | 10000 | 29567258 | 19711515189086 | 26 | lang:fr | unknown |
+| 28 | https://www.journalexpress.ca | 5000 | 11552869 | 19254785517623 | 26 | lang:fr-CA | unknown |
+| 29 | https://moodle.frab.ca | 5000 | 11324572 | 18874290441524 | 25 | lang:fr | unknown |
+| 30 | https://ena01.uqam.ca | 1000 | 1881218 | 18812180000000 | 25 | lang:fr | unknown |
+| 31 | https://referencesfrancisation.immigration-quebec.gouv.qc.ca | 5000 | 10335226 | 17225380111742 | 23 | tld:qc.ca place:quebec lang:fr | unknown |
+| 32 | https://fr.leons.ca | 5000 | 10222390 | 17037320074130 | 23 | lang:fr postal:J2A 1B4 | unknown |
+| 33 | https://www.brunet.ca | 5000 | 10159892 | 16933156719964 | 23 | lang:fr | unknown |
+| 34 | https://saaqclic.saaq.gouv.qc.ca | 1000 | 1574343 | 15743430000000 | 21 | tld:qc.ca lang:fr | unknown |
+| 35 | https://journallesoir.ca | 5000 | 8965920 | 14943202988640 | 20 | lang:fr-CA | unknown |
+| 36 | https://cvm.omnivox.ca | 10000 | 22039066 | 14692718013022 | 20 | lang:fr postal:H2X 1X6 address:QC | unknown |
+| 37 | https://moodle.uontario.ca | 5000 | 8467968 | 14113282822656 | 19 | lang:fr | unknown |
+| 38 | https://montreal.citynews.ca | 5000 | 8225387 | 13708981075129 | 18 | place:montreal | unknown |
+| 39 | https://bonpourtoi.ca | 5000 | 7798006 | 12996679266002 | 17 | lang:fr-CA | unknown |
+| 40 | https://workauthority.ca | 5000 | 7346843 | 12244740782281 | 16 | address:QC | unknown |
+| 41 | https://arsenalsports.ca | 5000 | 7246907 | 12078180748969 | 16 | lang:fr postal:J4P 2J6 address:QC | ARSENAL MEDIA INC. |
+| 42 | https://gvq.ca | 10000 | 17911297 | 11940870637099 | 16 | postal:G1V 2L2 address:QC | unknown |
+| 43 | https://www.batonrouge.ca | 10000 | 17294746 | 11529836431582 | 15 | lang:fr-CA | unknown |
+| 44 | https://www.bell.ca | 1000 | 1108952 | 11089520000000 | 15 | postal:H3E 3B3 | unknown |
+| 45 | https://cmaisonneuve.omnivox.ca | 5000 | 6564021 | 10940037188007 | 15 | lang:fr postal:H1X 2A2 address:QC | unknown |
+| 46 | https://www.remax-quebec.com | 5000 | 6559249 | 10932083853083 | 15 | place:quebec lang:fr | unknown |
+| 47 | https://champlaincollege-st-lambert.omnivox.ca | 10000 | 15985331 | 10656892661777 | 14 | lang:fr postal:J4P 3P2 address:QC | unknown |
+| 48 | https://authentification.quebec.ca | 1000 | 982651 | 9826510000000 | 13 | place:quebec lang:fr | unknown |
+| 49 | https://www.retraitequebec.gouv.qc.ca | 5000 | 5751899 | 9586500250633 | 13 | tld:qc.ca lang:fr | unknown |
+| 50 | https://www.ordrepsy.qc.ca | 10000 | 13811865 | 9207914603955 | 12 | tld:qc.ca | unknown |
 
 ## Canada
 
-| #   | Origin                                 | Rank  | Bytes    | Impact          | t CO₂/year | Reason | Organization    |
-| --- | -------------------------------------- | ----- | -------- | --------------- | ---------- | ------ | --------------- |
-| 1   | https://www.tdsb.on.ca                 | 1000  | 37532376 | 375323760000000 | 500        | tld:ca | unknown         |
-| 2   | https://poshmark.ca                    | 1000  | 28839317 | 288393170000000 | 390        | tld:ca | unknown         |
-| 3   | https://www.walmartphotocentre.ca      | 1000  | 26271191 | 262711910000000 | 350        | tld:ca | unknown         |
-| 4   | https://betty.ca                       | 1000  | 19637049 | 196370490000000 | 260        | tld:ca | unknown         |
-| 5   | https://www.cargurus.ca                | 1000  | 19297128 | 192971280000000 | 260        | tld:ca | unknown         |
-| 6   | https://chl.ca                         | 1000  | 18350182 | 183501820000000 | 250        | tld:ca | unknown         |
-| 7   | https://oldnavy.gapcanada.ca           | 1000  | 9963240  | 99632400000000  | 130        | tld:ca | unknown         |
-| 8   | https://tires.costco.ca                | 1000  | 9770107  | 97701070000000  | 130        | tld:ca | unknown         |
-| 9   | https://www.alc.ca                     | 1000  | 8670823  | 86708230000000  | 120        | tld:ca | unknown         |
-| 10  | https://www.tangerine.ca               | 1000  | 8491238  | 84912380000000  | 110        | tld:ca | unknown         |
-| 11  | https://www.llbean.ca                  | 1000  | 8086500  | 80865000000000  | 110        | tld:ca | unknown         |
-| 12  | https://www.kia.ca                     | 1000  | 7542840  | 75428400000000  | 100        | tld:ca | KIA CANADA INC. |
-| 13  | https://www.canadapost-postescanada.ca | 1000  | 7286647  | 72866470000000  | 98         | tld:ca | unknown         |
-| 14  | https://www.bnnbloomberg.ca            | 1000  | 6870788  | 68707880000000  | 92         | tld:ca | unknown         |
-| 15  | https://canadashops.ca                 | 5000  | 36419116 | 60698538806372  | 82         | tld:ca | unknown         |
-| 16  | https://healthyhunger.ca               | 1000  | 6059973  | 60599730000000  | 81         | tld:ca | unknown         |
-| 17  | https://www.tsc.ca                     | 1000  | 5713319  | 57133190000000  | 77         | tld:ca | unknown         |
-| 18  | https://www.audible.ca                 | 1000  | 5690301  | 56903010000000  | 76         | tld:ca | unknown         |
-| 19  | https://store.401games.ca              | 1000  | 5688228  | 56882280000000  | 76         | tld:ca | unknown         |
-| 20  | https://www.vevor.ca                   | 1000  | 5652061  | 56520610000000  | 76         | tld:ca | unknown         |
-| 21  | https://well.ca                        | 1000  | 5628941  | 56289410000000  | 76         | tld:ca | unknown         |
-| 22  | https://www.ctvnews.ca                 | 1000  | 5272043  | 52720430000000  | 71         | tld:ca | unknown         |
-| 23  | https://www.capitalone.ca              | 1000  | 4946350  | 49463500000000  | 66         | tld:ca | unknown         |
-| 24  | https://www.sunwing.ca                 | 1000  | 4891549  | 48915490000000  | 66         | tld:ca | unknown         |
-| 25  | https://students.senecapolytechnic.ca  | 5000  | 28290494 | 47150832763498  | 63         | tld:ca | unknown         |
-| 26  | https://www.canadaluggagedepot.ca      | 5000  | 27610524 | 46017549203508  | 62         | tld:ca | unknown         |
-| 27  | https://www.indigo.ca                  | 1000  | 4515704  | 45157040000000  | 61         | tld:ca | unknown         |
-| 28  | https://www.kijiji.ca                  | 1000  | 4482051  | 44820510000000  | 60         | tld:ca | unknown         |
-| 29  | https://cheknews.ca                    | 1000  | 4301036  | 43010360000000  | 58         | tld:ca | unknown         |
-| 30  | https://ib.servus.ca                   | 1000  | 4264958  | 42649580000000  | 57         | tld:ca | unknown         |
-| 31  | https://www.jysk.ca                    | 1000  | 4252741  | 42527410000000  | 57         | tld:ca | unknown         |
-| 32  | https://www.oscarplusmcmaster.ca       | 5000  | 25185777 | 41976303395259  | 56         | tld:ca | unknown         |
-| 33  | https://www.costco.ca                  | 1000  | 4081958  | 40819580000000  | 55         | tld:ca | unknown         |
-| 34  | https://standardbredcanada.ca          | 1000  | 4064282  | 40642820000000  | 55         | tld:ca | unknown         |
-| 35  | https://www.canadianappliance.ca       | 1000  | 3908092  | 39080920000000  | 53         | tld:ca | unknown         |
-| 36  | https://www.costcobusinesscentre.ca    | 1000  | 3857011  | 38570110000000  | 52         | tld:ca | unknown         |
-| 37  | https://moodle.tru.ca                  | 1000  | 3817017  | 38170170000000  | 51         | tld:ca | unknown         |
-| 38  | https://houseofcards.ca                | 5000  | 22302829 | 37171389100943  | 50         | tld:ca | unknown         |
-| 39  | https://powersports.honda.ca           | 10000 | 55614770 | 37076531871590  | 50         | tld:ca | unknown         |
-| 40  | https://www.wayfair.ca                 | 1000  | 3632767  | 36327670000000  | 49         | tld:ca | unknown         |
-| 41  | https://shop.staplescopyandprint.ca    | 5000  | 20736246 | 34560416912082  | 46         | tld:ca | unknown         |
-| 42  | https://www.staplescopyandprint.ca     | 5000  | 20676132 | 34460226892044  | 46         | tld:ca | unknown         |
-| 43  | https://courselink.uoguelph.ca         | 1000  | 3294221  | 32942210000000  | 44         | tld:ca | unknown         |
-| 44  | https://www.sportsnet.ca               | 1000  | 3279388  | 32793880000000  | 44         | tld:ca | unknown         |
-| 45  | https://www.crlaurence.ca              | 10000 | 48422388 | 32281608140796  | 43         | tld:ca | unknown         |
-| 46  | https://www.brightpics.ca              | 5000  | 18688274 | 31147129562758  | 42         | tld:ca | unknown         |
-| 47  | https://thegundealer.ca                | 5000  | 17802567 | 29670950934189  | 40         | tld:ca | unknown         |
-| 48  | https://www.autotrader.ca              | 1000  | 2922831  | 29228310000000  | 39         | tld:ca | unknown         |
-| 49  | https://hockeysuperleague.ca           | 10000 | 43157018 | 28771359719006  | 39         | tld:ca | unknown         |
-| 50  | https://www.fidelity.ca                | 5000  | 16805372 | 28008958935124  | 38         | tld:ca | unknown         |
+| # | Origin | Rank | Bytes | Impact | t CO₂/year | Reason | Organization |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | https://poshmark.ca | 1000 | 33425003 | 334250030000000 | 450 | tld:ca | unknown |
+| 2 | https://www.walmartphotocentre.ca | 1000 | 25979046 | 259790460000000 | 350 | tld:ca | unknown |
+| 3 | https://www.wayfair.ca | 1000 | 19914676 | 199146760000000 | 270 | tld:ca | unknown |
+| 4 | https://www.cargurus.ca | 1000 | 19628614 | 196286140000000 | 260 | tld:ca | unknown |
+| 5 | https://betty.ca | 1000 | 13599966 | 135999660000000 | 180 | tld:ca | unknown |
+| 6 | https://www.tdsb.on.ca | 1000 | 12579576 | 125795760000000 | 170 | tld:ca | unknown |
+| 7 | https://tires.costco.ca | 1000 | 9773219 | 97732190000000 | 130 | tld:ca | unknown |
+| 8 | https://www.alc.ca | 1000 | 8508546 | 85085460000000 | 110 | tld:ca | unknown |
+| 9 | https://www.oddbunch.ca | 5000 | 50068079 | 83446815022693 | 110 | tld:ca | unknown |
+| 10 | https://www.tangerine.ca | 1000 | 8221334 | 82213340000000 | 110 | tld:ca | unknown |
+| 11 | https://www.llbean.ca | 1000 | 8071308 | 80713080000000 | 110 | tld:ca | unknown |
+| 12 | https://www.canadapost-postescanada.ca | 1000 | 7638446 | 76384460000000 | 100 | tld:ca | unknown |
+| 13 | https://www.bestbuy.ca | 1000 | 7625541 | 76255410000000 | 100 | tld:ca | unknown |
+| 14 | https://www.kia.ca | 1000 | 7402727 | 74027270000000 | 99 | tld:ca | KIA CANADA INC. |
+| 15 | https://careers.loblaw.ca | 5000 | 42577486 | 70962490859162 | 95 | tld:ca | unknown |
+| 16 | https://www.bnnbloomberg.ca | 1000 | 6487541 | 64875410000000 | 87 | tld:ca | unknown |
+| 17 | https://store.401games.ca | 1000 | 6474611 | 64746110000000 | 87 | tld:ca | unknown |
+| 18 | https://healthyhunger.ca | 1000 | 6059904 | 60599040000000 | 81 | tld:ca | unknown |
+| 19 | https://www.walmart.ca | 1000 | 6044354 | 60443540000000 | 81 | tld:ca | unknown |
+| 20 | https://www.audible.ca | 1000 | 5757143 | 57571430000000 | 77 | tld:ca | unknown |
+| 21 | https://well.ca | 1000 | 5676722 | 56767220000000 | 76 | tld:ca | unknown |
+| 22 | https://www.sunwing.ca | 1000 | 5255402 | 52554020000000 | 71 | tld:ca | unknown |
+| 23 | https://www.olg.ca | 1000 | 5192845 | 51928450000000 | 70 | tld:ca | unknown |
+| 24 | https://www.ctvnews.ca | 1000 | 5180223 | 51802230000000 | 70 | tld:ca | unknown |
+| 25 | https://powersports.honda.ca | 10000 | 75083508 | 50055697027836 | 67 | tld:ca | unknown |
+| 26 | https://www.toyota.ca | 1000 | 4971838 | 49718380000000 | 67 | tld:ca | unknown |
+| 27 | https://www.capitalone.ca | 1000 | 4943944 | 49439440000000 | 66 | tld:ca | unknown |
+| 28 | https://www.kijiji.ca | 1000 | 4865069 | 48650690000000 | 65 | tld:ca | unknown |
+| 29 | https://www.costco.ca | 1000 | 4786940 | 47869400000000 | 64 | tld:ca | unknown |
+| 30 | https://www.canadaluggagedepot.ca | 5000 | 27925504 | 46542515975168 | 63 | tld:ca | unknown |
+| 31 | https://www.tsc.ca | 1000 | 4484521 | 44845210000000 | 60 | tld:ca | unknown |
+| 32 | https://www.jysk.ca | 1000 | 4466082 | 44660820000000 | 60 | tld:ca | unknown |
+| 33 | https://standardbredcanada.ca | 1000 | 4340122 | 43401220000000 | 58 | tld:ca | unknown |
+| 34 | https://www.indigo.ca | 1000 | 4323001 | 43230010000000 | 58 | tld:ca | unknown |
+| 35 | https://ib.servus.ca | 1000 | 4270467 | 42704670000000 | 57 | tld:ca | unknown |
+| 36 | https://www.skechers.ca | 1000 | 4245695 | 42456950000000 | 57 | tld:ca | unknown |
+| 37 | https://www.oscarplusmcmaster.ca | 5000 | 25149976 | 41916635049992 | 56 | tld:ca | unknown |
+| 38 | https://www.canadianappliance.ca | 1000 | 4175105 | 41751050000000 | 56 | tld:ca | unknown |
+| 39 | https://www.realcanadiansuperstore.ca | 1000 | 4166437 | 41664370000000 | 56 | tld:ca | unknown |
+| 40 | https://www.costcobusinesscentre.ca | 1000 | 4088030 | 40880300000000 | 55 | tld:ca | unknown |
+| 41 | https://www.nofrills.ca | 1000 | 4029734 | 40297340000000 | 54 | tld:ca | unknown |
+| 42 | https://moodle.tru.ca | 1000 | 3816958 | 38169580000000 | 51 | tld:ca | unknown |
+| 43 | https://houseofcards.ca | 5000 | 22300177 | 37166969100059 | 50 | tld:ca | unknown |
+| 44 | https://shop.staplescopyandprint.ca | 5000 | 20753388 | 34588986917796 | 46 | tld:ca | unknown |
+| 45 | https://www.staplescopyandprint.ca | 5000 | 20670636 | 34451066890212 | 46 | tld:ca | unknown |
+| 46 | https://durhamcollege.ca | 5000 | 20616319 | 34360538538773 | 46 | tld:ca | unknown |
+| 47 | https://www.crlaurence.ca | 10000 | 48418551 | 32279050139517 | 43 | tld:ca | unknown |
+| 48 | https://students.senecapolytechnic.ca | 5000 | 19329967 | 32216618109989 | 43 | tld:ca | unknown |
+| 49 | https://www.fidelity.ca | 5000 | 18373141 | 30621907791047 | 41 | tld:ca | unknown |
+| 50 | https://courselink.uoguelph.ca | 1000 | 3039849 | 30398490000000 | 41 | tld:ca | unknown |
