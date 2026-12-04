@@ -687,11 +687,11 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": null,
+          "value": 0.14774176969878663,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
-        "reliable": false,
+        "reliable": true,
         "yearlyKwh": {
           "value": 6424.66308,
           "status": "modelled",
@@ -935,7 +935,7 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.20433521317606892,
+          "value": 0.1857986198646558,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
@@ -1183,7 +1183,7 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.01725066714255477,
+          "value": 0.017317963068233425,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
@@ -1679,11 +1679,11 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.8459355658245932,
+          "value": null,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
-        "reliable": true,
+        "reliable": false,
         "yearlyKwh": {
           "value": 21146.31816,
           "status": "modelled",
@@ -1927,11 +1927,11 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.6970254590683507,
+          "value": null,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
-        "reliable": true,
+        "reliable": false,
         "yearlyKwh": {
           "value": 9210.580679999997,
           "status": "modelled",
@@ -2175,11 +2175,11 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": null,
+          "value": 0.4230778053295469,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
-        "reliable": false,
+        "reliable": true,
         "yearlyKwh": {
           "value": 2576.250936,
           "status": "modelled",
@@ -2854,7 +2854,7 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.5597415444721321,
+          "value": 0.5660922633483234,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
@@ -3102,11 +3102,11 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.33850633728079815,
+          "value": null,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },
-        "reliable": true,
+        "reliable": false,
         "yearlyKwh": {
           "value": 357.38897280000003,
           "status": "modelled",
@@ -3350,7 +3350,7 @@
           "source": "Lighthouse 12.8.2 total-byte-weight, desktop, PlumeBot, DevTools network and 30 s cut-off aligned with PLv1 Measured 2026-12-01."
         },
         "share": {
-          "value": 0.283784739000779,
+          "value": 0.20831538065261515,
           "status": "modelled",
           "source": "Median avoidable bytes divided by the PLv1 desktop median. Null when those totals differ by more than 20%."
         },

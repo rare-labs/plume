@@ -8,11 +8,44 @@ import { isSplit } from "./protocol.mjs";
 export const SECRET_URL = "SUPABASE_URL";
 export const SECRET_KEY = "SUPABASE_SERVICE_ROLE_KEY";
 
+export function missingSecretNames(env = process.env) {
+  return [SECRET_URL, SECRET_KEY].filter((name) => !String(env[name] ?? "").trim());
+}
+
 export function missingSecretsWarning(env = process.env) {
-  const missing = [SECRET_URL, SECRET_KEY].filter((name) => !env[name]);
+  const missing = missingSecretNames(env);
   if (!missing.length) return null;
   const verb = missing.length === 1 ? "is" : "are";
   return `Warning: ${missing.join(" and ")} ${verb} not set. The crawl was not appended to Supabase. History stays empty until those repository secrets exist. The crawl result is still in the job artifact.`;
+}
+
+/**
+ * A scheduled or hand-started nightly run must append. Local runs skip history only with --no-history.
+ * @returns {{ ok: boolean, skip: boolean, message: string | null }}
+ */
+export function historyGate({ env = process.env, eventName = "", noHistory = false } = {}) {
+  const scheduled = eventName === "schedule" || eventName === "workflow_dispatch";
+  if (scheduled && noHistory) {
+    return {
+      ok: false,
+      skip: false,
+      message:
+        "--no-history is not allowed when the nightly workflow is scheduled or started by hand. The run has to append to Supabase.",
+    };
+  }
+  const warning = missingSecretsWarning(env);
+  if (!warning) return { ok: true, skip: false, message: null };
+  if (!scheduled && noHistory) return { ok: true, skip: true, message: warning };
+  const missing = missingSecretNames(env);
+  const verb = missing.length === 1 ? "is" : "are";
+  const pronoun = missing.length === 1 ? "it" : "them";
+  return {
+    ok: false,
+    skip: false,
+    message:
+      `${missing.join(" and ")} ${verb} not set. A nightly run must append the crawl to Supabase and will not continue without ${pronoun}. ` +
+      "Set the missing repository secret. A local run that should skip history has to pass --no-history.",
+  };
 }
 
 /** One insertable run row and one page row per pass. Skipped URLs are excluded rows. */
