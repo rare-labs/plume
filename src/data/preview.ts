@@ -28,7 +28,7 @@ export type PreviewSite = {
   visitsPerMonth?: number | null;
   orgCad?: number | null;
   visitorCad?: number | null;
-  wh?: number;
+  wh?: number | null;
   mb?: number;
   visits?: string;
 };

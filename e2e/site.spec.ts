@@ -1,18 +1,45 @@
 import results from "../data/public/results.json" with { type: "json" };
 import { expect, test } from "./fixtures";
 
+function byVisitEnergy(sites: typeof results.sites) {
+  return [...sites].sort((a, b) => {
+    const left = a.wh.value;
+    const right = b.wh.value;
+    if (left == null && right == null) return 0;
+    if (left == null) return 1;
+    if (right == null) return -1;
+    return right - left;
+  });
+}
+
 test.describe("home", () => {
-  test("renders the ranking of 14 organizations", async ({ page }) => {
+  test("ranks by energy per visit and keeps the year in a scenario", async ({ page }) => {
     await page.goto("/");
-    const rows = page.locator("ol.rows li");
-    await expect(rows).toHaveCount(14);
-    await expect(page.locator("ol.rows li button.row")).toHaveCount(14);
-    for (const site of results.sites) {
-      const row = page.locator("ol.rows li button.row", { hasText: site.name });
-      await expect(row).toHaveCount(1);
-      if (site.bytesMedian.value == null) await expect(row).toContainText("Not measured");
+    const ordered = byVisitEnergy(results.sites);
+    const rows = page.locator("ol.rows li button.row");
+    await expect(rows).toHaveCount(ordered.length);
+    for (let index = 0; index < ordered.length; index += 1) {
+      const site = ordered[index];
+      const row = rows.nth(index);
+      await expect(row).toContainText(site.name);
+      if (site.wh.value == null) await expect(row).toContainText("Not measured");
       else await expect(row).not.toContainText("Not measured");
     }
+    await expect(rows.last()).toContainText("Not measured");
+    await expect(rows.last()).not.toContainText("0");
+
+    const panelText = await page.locator("#panel").innerText();
+    const scenario = page.locator("#panel section.scenario");
+    await expect(scenario.getByRole("heading", { level: 2, name: "Yearly scenario" })).toBeVisible();
+    const scenarioText = await scenario.innerText();
+    expect(scenarioText.indexOf("Yearly scenario")).toBeLessThan(scenarioText.indexOf("180"));
+    expect(scenarioText.indexOf("Yearly scenario")).toBeLessThan(scenarioText.indexOf("320"));
+    await expect(scenario).toContainText("assumed");
+    await expect(scenario).toContainText("modelled");
+    expect(panelText.indexOf(ordered[0].name)).toBeLessThan(panelText.indexOf("Yearly scenario"));
+    await expect(page.locator("#panel")).not.toContainText("$");
+    await expect(page.locator("#panel")).not.toContainText("houses heated");
+    await expect(page.locator("#panel .kpi", { hasText: "Cost" })).toHaveCount(0);
   });
 });
 
@@ -58,6 +85,13 @@ test.describe("labels", () => {
       await expect(panel.locator("section.pair")).toContainText("%");
     }
     await expect(panel.locator("abbr.status").first()).toBeVisible();
+    await expect(panel.locator("section.visit")).toContainText("1.3");
+    await expect(panel.locator("section.scenario .kpi").first()).toContainText("47");
+    await expect(panel.locator(".costs")).toContainText("$47,000");
+    await expect(panel.locator(".costs")).toContainText("$3,700");
+    await expect(panel.locator(".costs > div")).toHaveCount(2);
+    await expect(panel).not.toContainText("houses heated");
+    await expect(panel.getByRole("heading", { level: 2, name: "Yearly scenario" })).toBeVisible();
   });
 });
 
@@ -81,6 +115,9 @@ test.describe("language toggle", () => {
     await page.locator('header [data-lang="fr"]').click();
     await expect(why).toHaveText("Méthode");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await expect(page.locator("section.scenario h2")).toHaveText("Scénario annuel");
+    await expect(page.locator("#panel")).not.toContainText("maisons chauffées");
+    await expect(page.locator("#panel")).not.toContainText("$");
     await expect(page.locator('header [data-lang="fr"]')).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => localStorage.getItem("plume-lang"))).toBe("fr");
 

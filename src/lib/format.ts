@@ -1,4 +1,4 @@
-import { sigfigs } from "../../measure/avoidable.mjs";
+import { formatMoney, formatSig } from "./sig.mjs";
 
 type Lang = "en" | "fr";
 
@@ -17,11 +17,7 @@ export function num(value: number | null | undefined, lang: Lang): string {
 }
 
 export function money(value: number, lang: Lang): string {
-  return new Intl.NumberFormat(locale(lang), {
-    style: "currency",
-    currency: "CAD",
-    maximumFractionDigits: 0,
-  }).format(value);
+  return formatMoney(value, lang);
 }
 
 export function compact(value: number, lang: Lang): string {
@@ -35,14 +31,7 @@ export function day(iso: string, lang: Lang): string {
 }
 
 export function sig(value: number | null | undefined, lang: Lang): string {
-  const rounded = sigfigs(value, 2);
-  if (rounded == null || !Number.isFinite(rounded)) return "—";
-  const abs = Math.abs(rounded);
-  const digits = abs === 0 ? 0 : Math.max(0, 1 - Math.floor(Math.log10(abs)));
-  return new Intl.NumberFormat(locale(lang), {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(rounded);
+  return formatSig(value, lang);
 }
 
 export function percent(value: number | null | undefined, lang: Lang): string {

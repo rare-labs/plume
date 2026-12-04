@@ -84,6 +84,8 @@ Every number in `data/public/results.json` (schema 2.1.0) is an object `{ value,
 
 Hosting we cannot identify stays `unknown` with status `assumed`; it is never shown as a CDN in the data. An organization we could not measure has `bytesMedian.value` null and a `reason` (for example a bot wall, or every page below the minimum size).
 
+The public ranking orders organizations by watt-hours per visit (`wh`), the Sustainable Web Design v4 energy of the measured median page, and shows the grade beside it. Yearly tonnes, megawatt-hours and dollars are a scenario: the visit count comes from the popularity rank, and a model turns that into a year. Dollars stay split between the organization and its visitors. The page does not add those two into one cost, and it does not show a count of heated houses. `totals.houses` still divides electricity by 12,540 kWh, a single figure with no published low and high bound, so that comparison stays in the data file and off the page.
+
 The public site shows the status next to the number.
 
 ## Avoidable share

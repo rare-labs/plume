@@ -52,7 +52,17 @@ export function statusBook(input: unknown): StatusBook {
   const sites: Record<string, Record<string, Status>> = {};
   for (const site of results.sites ?? []) {
     const fields: Record<string, Status> = {};
-    for (const key of ["tonnes", "mwh", "orgCad", "visitorCad", "bytesMedian", "visitsPerMonth", "grade", "hosting"]) {
+    for (const key of [
+      "tonnes",
+      "mwh",
+      "orgCad",
+      "visitorCad",
+      "bytesMedian",
+      "visitsPerMonth",
+      "grade",
+      "hosting",
+      "wh",
+    ]) {
       const value = site[key];
       if (isLabelled(value)) fields[key] = value.status;
     }
