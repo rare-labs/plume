@@ -1,10 +1,8 @@
-import { createClient, type User } from "@supabase/supabase-js";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getLang, t } from "../i18n";
 
-const supabase = createClient(
-  "https://hhsihmvcvcdursghvjva.supabase.co",
-  "sb_publishable_KHvPaOSQBKzG-GD_AjhPUg_ofCP62-8",
-);
+const SUPABASE_URL = "https://hhsihmvcvcdursghvjva.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KHvPaOSQBKzG-GD_AjhPUg_ofCP62-8";
 
 export function bootAccount() {
   const root = document.querySelector<HTMLElement>("#account") as HTMLElement;
@@ -16,12 +14,6 @@ export function bootAccount() {
     const lang = getLang();
     if (!user) {
       root.innerHTML = `<button type="button" class="signin" data-signin>${t(lang, "signIn")}</button>`;
-      root.querySelector<HTMLButtonElement>("[data-signin]")?.addEventListener("click", () => {
-        void supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: location.href },
-        });
-      });
       return;
     }
     const person = profile(user);
@@ -50,7 +42,7 @@ export function bootAccount() {
     });
     root.querySelector<HTMLButtonElement>("[data-signout]")?.addEventListener("click", () => {
       open = false;
-      void supabase.auth.signOut();
+      void connect().then((supabase) => supabase.auth.signOut());
     });
   }
 
@@ -60,15 +52,49 @@ export function bootAccount() {
     render();
   });
   document.addEventListener("plume-lang", render);
-  supabase.auth.onAuthStateChange((_event, session) => {
-    user = session?.user ?? null;
-    open = false;
-    render();
+  render();
+  if (hasStoredSession()) void connect();
+
+  let connecting: Promise<SupabaseClient> | null = null;
+  function connect() {
+    connecting ??= import("@supabase/supabase-js").then(({ createClient }) => {
+      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+      supabase.auth.onAuthStateChange((_event, session) => {
+        user = session?.user ?? null;
+        open = false;
+        render();
+      });
+      void supabase.auth.getSession().then(({ data }) => {
+        user = data.session?.user ?? null;
+        render();
+      });
+      return supabase;
+    });
+    return connecting;
+  }
+
+  root.addEventListener("click", (event) => {
+    const signIn = (event.target as Element | null)?.closest("[data-signin]");
+    if (!signIn) return;
+    void connect().then((supabase) =>
+      supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: location.href },
+      }),
+    );
   });
-  void supabase.auth.getSession().then(({ data }) => {
-    user = data.session?.user ?? null;
-    render();
-  });
+}
+
+function hasStoredSession() {
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index) || "";
+      if (key.startsWith("sb-") && key.endsWith("-auth-token")) return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
 }
 
 function profile(user: User) {
