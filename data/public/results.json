@@ -3,7 +3,7 @@
   "product": "Plume",
   "edition": "Québec",
   "protocol": "PLv1",
-  "measuredLabel": "2026-12-29",
+  "measuredLabel": "2026-12-30",
   "preview": false,
   "method": {
     "co2js": "0.19.0",
@@ -28,22 +28,22 @@
   },
   "totals": {
     "mwh": {
-      "value": 318.5164494696,
+      "value": 317.8509313056,
       "status": "modelled",
       "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
     },
     "tonnes": {
-      "value": 182.92666400195395,
+      "value": 182.538233344764,
       "status": "modelled",
       "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
     },
     "houses": {
-      "value": 25.400035842870814,
+      "value": 25.346964218947367,
       "status": "modelled",
       "source": "Total electricity ÷ 12540 kWh, one Québec house's yearly space heating"
     },
     "panels": {
-      "value": 669.1522047680672,
+      "value": 667.7540573647059,
       "status": "modelled",
       "source": "Total electricity ÷ 476 kWh, one solar panel's yearly output in Québec"
     },
@@ -78,7 +78,7 @@
         "source": "Count of organizations with a measured page weight"
       },
       "mwh": {
-        "value": 253.3675417416,
+        "value": 253.7669974416,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       }
@@ -102,7 +102,7 @@
         "source": "Count of organizations with a measured page weight"
       },
       "mwh": {
-        "value": 65.148907728,
+        "value": 64.083933864,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       }
@@ -138,42 +138,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 122.67274944000002,
+        "value": 124.40035824000002,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 70.7960877696,
+        "value": 71.7931139616,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 70551.18047232002,
+        "value": 71312.41477872,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 5636.370203136001,
+        "value": 5715.747593856001,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 2.044545824,
+        "value": 2.073339304,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 1.17993479616,
+        "value": 1.1965518993600002,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 10538896,
+        "value": 10687316,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 18896140,
+        "value": 19165396,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -291,7 +291,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 10538896,
+            "value": 10687316,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -301,13 +301,13 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.07070629643552115,
+            "value": 0.1687249770367385,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
-          "unstable": false,
+          "unstable": true,
           "passes": {
-            "value": 3,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -324,7 +324,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 12405416,
+            "value": 13221955,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -334,13 +334,13 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.07088800326378217,
+            "value": 0.25093334944157053,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
-          "unstable": false,
+          "unstable": true,
           "passes": {
-            "value": 3,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -386,42 +386,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 32.40113892,
+        "value": 31.38398916,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 18.699131512799998,
+        "value": 18.112120754400003,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 18437.46213168,
+        "value": 17839.881404640004,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 1488.715422048,
+        "value": 1441.9810607040001,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.540018982,
+        "value": 0.5230664859999999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.31165219188,
+        "value": 0.30186867924000005,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 2783603,
+        "value": 2696219,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 17863745,
+        "value": 17501622,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -526,7 +526,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 2783603,
+            "value": 2696219,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -536,7 +536,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.005036997014301249,
+            "value": 0.01803785226645165,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -559,7 +559,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 2773428,
+            "value": 2758793,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -569,7 +569,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.011516324527877493,
+            "value": 0.02656736478924962,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -621,42 +621,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 48.5053932,
+        "value": 48.035591159999996,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 27.993112487999998,
+        "value": 27.72198343439999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 27898.7945328,
+        "value": 27622.783412639998,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 2228.6477980800005,
+        "value": 2207.062089504,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.8084232199999999,
+        "value": 0.800593186,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.4665518748,
+        "value": 0.46203305723999993,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 4167130,
+        "value": 4126769,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 8240091,
+        "value": 7932594,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -774,7 +774,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 4167130,
+            "value": 4126769,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -784,7 +784,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.0028799439229493947,
+            "value": 0.0007407732296137729,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -807,7 +807,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 5249812,
+            "value": 5456158,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -817,7 +817,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.007369406752089408,
+            "value": 0.0059085532347120445,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -869,42 +869,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 18.348294960000004,
+        "value": 18.35839848,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 10.5890469264,
+        "value": 10.594877803200001,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 10000.256234580003,
+        "value": 10006.563096540003,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 843.0379482240002,
+        "value": 843.5021685120001,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.30580491600000004,
+        "value": 0.30597330800000005,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.17648411544,
+        "value": 0.17658129672,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 1576314,
+        "value": 1577182,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 1704651,
+        "value": 1715601,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -1022,7 +1022,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 1576314,
+            "value": 1577182,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1032,7 +1032,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.003907660103298777,
+            "value": 0.01783689797336327,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1055,7 +1055,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 1638152,
+            "value": 1637682,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1065,7 +1065,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.007526075465380339,
+            "value": 0.0029748712829161077,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1117,42 +1117,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 13.669434,
+        "value": 13.669578335999999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 7.888813560000001,
+        "value": 7.888896858239999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 7079.597869500001,
+        "value": 7079.6879675280015,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 628.0611696000001,
+        "value": 628.0678013184,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 1.1391195,
+        "value": 1.1391315279999998,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.65740113,
+        "value": 0.6574080715199999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 5871750,
+        "value": 5871812,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 6225152,
+        "value": 6225319,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -1270,7 +1270,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 5871750,
+            "value": 5871812,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1280,7 +1280,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.00011658493576898695,
+            "value": 0.00010055709594962122,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1303,7 +1303,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 5871793,
+            "value": 5872000,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1313,7 +1313,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.00008668000755427335,
+            "value": 0.00009990588511972571,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1365,42 +1365,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 27.44244072,
+        "value": 27.460529280000003,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 15.837400324799995,
+        "value": 15.8478394752,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 15524.201378879998,
+        "value": 15534.82850112,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 1260.8811319679999,
+        "value": 1261.7122360320004,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.457374012,
+        "value": 0.4576754880000001,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.26395667207999995,
+        "value": 0.26413065792,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 2357598,
+        "value": 2359152,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 1496047,
+        "value": 1494706,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -1518,7 +1518,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 2357598,
+            "value": 2359152,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1528,7 +1528,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.016828144577659125,
+            "value": 0.015418653887983285,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1551,7 +1551,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 2376299,
+            "value": 2376304,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1561,7 +1561,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.015628310062590276,
+            "value": 0.015560997403084172,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1613,42 +1613,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 28.521422159999997,
+        "value": 28.545959279999995,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 16.460094974400004,
+        "value": 16.4742556752,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 16158.108536639998,
+        "value": 16172.524221119998,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 1310.456435904,
+        "value": 1311.5838280320002,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.475357036,
+        "value": 0.475765988,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.27433491624,
+        "value": 0.27457092792,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 2450294,
+        "value": 2452402,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 2089647,
+        "value": 2089495,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -1766,7 +1766,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 2450294,
+            "value": 2452402,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1776,7 +1776,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.3241923323073346,
+            "value": 0.24214741587851346,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -1799,7 +1799,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 2416525,
+            "value": 2416691,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1809,7 +1809,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.30884329451774695,
+            "value": 0.3448939700074036,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -1861,42 +1861,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 4.260856919999999,
+        "value": 4.3817499600000005,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 2.4589976327999996,
+        "value": 2.5287666263999995,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 1206.5361164100002,
+        "value": 1282.00048083,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 195.771001248,
+        "value": 201.32560022400003,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.071014282,
+        "value": 0.07302916599999999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.040983293879999994,
+        "value": 0.042146110439999995,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 366053,
+        "value": 376439,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 1474384,
+        "value": 1520758,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -2014,7 +2014,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 366053,
+            "value": 376439,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2024,7 +2024,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.07779747741447277,
+            "value": 0.09332505783445241,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2047,7 +2047,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 358290,
+            "value": 375236,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2057,7 +2057,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.08682127284438362,
+            "value": 0.00020178041543026707,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2109,42 +2109,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 4.11519396,
+        "value": 4.17675792,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 1.8464281352999998,
+        "value": 1.8740509956,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 1189.017191634,
+        "value": 1228.5450937680005,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 189.07831382400002,
+        "value": 191.90695564800004,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.34293282999999997,
+        "value": 0.34806316000000004,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.15386901127499997,
+        "value": 0.15617091630000002,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 1767695,
+        "value": 1794140,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 2942392,
+        "value": 2943396,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -2262,7 +2262,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 1767695,
+            "value": 1794140,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2272,7 +2272,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.011023684131822,
+            "value": 0.0757383068958989,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2295,7 +2295,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 1658173,
+            "value": 1658350,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2305,7 +2305,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.00046316035781549935,
+            "value": 0.0004297674506954635,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2357,42 +2357,42 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 15.242978088,
+        "value": 14.088248183999998,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 8.79692694192,
+        "value": 8.130516838559998,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 8061.842211174001,
+        "value": 7341.0318296820005,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 700.3598427072,
+        "value": 647.3041701696,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 1.270248174,
+        "value": 1.1740206819999999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.7330772451600001,
+        "value": 0.6775430698799999,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 6547671,
+        "value": 6051653,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 7724090,
+        "value": 7132641,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -2510,7 +2510,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 6547671,
+            "value": 6051653,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2520,7 +2520,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.13394691154556718,
+            "value": 0.0198490304913682,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2543,7 +2543,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 6288113,
+            "value": 3895192,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2553,23 +2553,23 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.06335737676028114,
+            "value": 0.01850717499933251,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "unstable": false,
           "passes": {
-            "value": 5,
+            "value": 3,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 4,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "excludedPages": {
-            "value": 1,
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
@@ -2783,47 +2783,47 @@
         "source": "Server confirmed in Québec and no CDN in the response headers"
       },
       "grade": {
-        "value": "F",
+        "value": "E",
         "status": "modelled",
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 2.841613836,
+        "value": 2.813930424,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 1.2749911152300002,
+        "value": 1.26256996782,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "orgCad": {
-        "value": 371.29931738939996,
+        "value": 353.52484023959994,
         "status": "modelled",
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 130.56190251840002,
+        "value": 129.28994962560003,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.47360230600000003,
+        "value": 0.468988404,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.212498519205,
+        "value": 0.21042832797,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 2441249,
+        "value": 2417466,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 4524358,
+        "value": 4519907,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
@@ -2941,7 +2941,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 2441249,
+            "value": 2417466,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2951,7 +2951,7 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.029261709750036342,
+            "value": 0.02130513486906488,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -2974,7 +2974,7 @@
         },
         "mobile": {
           "bytesMedian": {
-            "value": 2371120,
+            "value": 2362372,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -2984,7 +2984,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.02706227569577588,
+            "value": 0.018979606090236068,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -3031,17 +3031,17 @@
         "source": "CDN found in the homepage response headers"
       },
       "grade": {
-        "value": "D",
+        "value": "E",
         "status": "modelled",
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 0.3714486959999999,
+        "value": 0.44103517679999993,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 0.21436802064,
+        "value": 0.25452731131199996,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
@@ -3051,32 +3051,32 @@
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 17.066727302399997,
+        "value": 20.26397500992,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 0.30954057999999995,
+        "value": 0.36752931399999994,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.1786400172,
+        "value": 0.21210609276,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 1595570,
+        "value": 1894481,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 4495444,
+        "value": 4493030,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "pageCount": {
-        "value": 4,
+        "value": 5,
         "status": "measured",
         "source": "Pages measured with PLv1"
       },
@@ -3189,7 +3189,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 1595570,
+            "value": 1894481,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -3199,30 +3199,30 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.039416526976448846,
+            "value": 1.5948652955611589,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
-          "unstable": false,
+          "unstable": true,
           "passes": {
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 4,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "excludedPages": {
-            "value": 1,
+            "value": 0,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
           "bytesMedian": {
-            "value": 1535966,
+            "value": 1568227,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -3232,7 +3232,7 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.025442185497860093,
+            "value": 0.047164247503264534,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -3284,12 +3284,12 @@
         "source": "CO2.js 0.19.0 Sustainable Web Design v4 rating of the median page"
       },
       "mwh": {
-        "value": 0.12348456959999998,
+        "value": 0.09480570480000002,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
       "tonnes": {
-        "value": 0.071264600064,
+        "value": 0.054713642831999997,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh), × visits"
       },
@@ -3299,32 +3299,32 @@
         "source": "CloudFront CAD bandwidth bands and Hydro-Québec rate M for a Québec server, × visits"
       },
       "visitorCad": {
-        "value": 5.6736704102400015,
+        "value": 4.3559800531200015,
         "status": "modelled",
         "source": "Hydro-Québec rate D for the visitor's device energy, × visits"
       },
       "wh": {
-        "value": 1.02903808,
+        "value": 0.7900475400000001,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "grams": {
-        "value": 0.5938716672000001,
+        "value": 0.45594702360000006,
         "status": "modelled",
         "source": "CO2.js 0.19.0, Sustainable Web Design v4, device on the Québec grid (41 g/kWh)"
       },
       "bytesMedian": {
-        "value": 5304320,
+        "value": 4072410,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "bytesHome": {
-        "value": 17373185,
+        "value": 16684079,
         "status": "measured",
         "source": "PLv1 desktop median transfer, METHODS.md"
       },
       "pageCount": {
-        "value": 4,
+        "value": 5,
         "status": "measured",
         "source": "Pages measured with PLv1"
       },
@@ -3437,7 +3437,7 @@
       "profiles": {
         "desktop": {
           "bytesMedian": {
-            "value": 5304320,
+            "value": 4072410,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
@@ -3447,30 +3447,30 @@
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.13939833139404204,
+            "value": 3.0786247483169844,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
-          "unstable": false,
+          "unstable": true,
           "passes": {
             "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 4,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           },
           "excludedPages": {
-            "value": 1,
+            "value": 0,
             "status": "measured",
             "source": "PLv1 desktop median transfer, METHODS.md"
           }
         },
         "mobile": {
           "bytesMedian": {
-            "value": 3566357,
+            "value": 4170851,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
@@ -3480,23 +3480,23 @@
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "spread": {
-            "value": 0.08101264119099687,
+            "value": 0.7577633437396829,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
-          "unstable": false,
+          "unstable": true,
           "passes": {
             "value": 5,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "pageCount": {
-            "value": 3,
+            "value": 5,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           },
           "excludedPages": {
-            "value": 2,
+            "value": 0,
             "status": "measured",
             "source": "PLv1 mobile median transfer, METHODS.md"
           }
